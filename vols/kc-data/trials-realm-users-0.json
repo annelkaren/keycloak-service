@@ -1,0 +1,100 @@
+{
+  "realm" : "trials-realm",
+  "users" : [ {
+    "id" : "6b13785f-d213-4585-a76b-437ffe57c9c7",
+    "username" : "admin",
+    "firstName" : "Admin",
+    "lastName" : "Juzgados",
+    "email" : "admin@jnsrjzgo.dev",
+    "emailVerified" : true,
+    "attributes" : {
+      "locale" : [ "es" ],
+      "curp" : [ "JIGJ821007HPLMLN01" ]
+    },
+    "createdTimestamp" : 1721032503318,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "1ff4ae03-846c-4ac2-8b06-fbffb7fa5a11",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1721447679755,
+      "secretData" : "{\"value\":\"lNujFEume/1AhWSaLGw5CfZH32slvy0Hy7PaMgmqxW8=\",\"salt\":\"3KIikGZUNIqB0PLx7xet0A==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-trials-realm", "IMPLEMENTADOR" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "1f269ebb-86e9-4942-a981-707fe189e1a9",
+    "username" : "anibaldemar",
+    "firstName" : "Anibal",
+    "lastName" : "De Mar",
+    "email" : "adm@jnsrzgo.dev",
+    "emailVerified" : false,
+    "attributes" : {
+      "locale" : [ "es" ]
+    },
+    "createdTimestamp" : 1721033383054,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "a2c1c27b-8200-49df-8cc6-d6bc25a89f69",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1721033501888,
+      "secretData" : "{\"value\":\"J421RuyU05p0Eso37T3OwkP/xgV1du8Ij+VGfjM7QjQ=\",\"salt\":\"I1sqEyi7iDujXVvT22VMkg==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-trials-realm", "IMPLEMENTADOR", "JUEZ" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "922bbb44-be9c-44f3-9f95-8ac230ee39b3",
+    "username" : "julitodiaz",
+    "firstName" : "Julito",
+    "lastName" : "Diaz",
+    "emailVerified" : false,
+    "attributes" : {
+      "locale" : [ "es" ]
+    },
+    "createdTimestamp" : 1721033539743,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "74ea60d4-97d0-4004-933d-da1d3ff5b684",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1721033551362,
+      "secretData" : "{\"value\":\"dgdYo7PQdQfxxXMuy7uHC1oEpHiTce/ln46Aq5KZY1I=\",\"salt\":\"XdWNWHHoAeJoDi/oD7U2oA==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "SECRETARIO", "default-roles-trials-realm" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "60e495fd-1830-4431-a571-fb6e2c3cc092",
+    "username" : "service-account-trials-service",
+    "emailVerified" : false,
+    "createdTimestamp" : 1721001046292,
+    "enabled" : true,
+    "totp" : false,
+    "serviceAccountClientId" : "trials-service",
+    "credentials" : [ ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-trials-realm" ],
+    "clientRoles" : {
+      "realm-management" : [ "realm-admin", "manage-users" ],
+      "trials-service" : [ "uma_protection" ]
+    },
+    "notBefore" : 0,
+    "groups" : [ ]
+  } ]
+}

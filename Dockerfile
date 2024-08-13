@@ -1,0 +1,9 @@
+FROM quay.io/keycloak/keycloak:25.0.2
+
+ARG BOOTSTRAP_THEME_BASE_DIR=/opt/keycloak/themes/bootstrap
+
+ARG BOOTSTRAP_THEME_LOCAL_ROOT_DIR=themes/bootstrap
+
+RUN mkdir ${BOOTSTRAP_THEME_BASE_DIR}
+
+COPY ${BOOTSTRAP_THEME_LOCAL_ROOT_DIR} ${BOOTSTRAP_THEME_BASE_DIR}

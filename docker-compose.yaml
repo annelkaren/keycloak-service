@@ -1,0 +1,38 @@
+version: "3"
+services:
+  postgres:
+    image: 'postgres:16'
+    environment:
+      POSTGRES_DB: trialsdb
+      POSTGRES_USER: trialsusr
+      POSTGRES_PASSWORD: "Chang3Me!"
+    ports:
+      - '5432:5432'
+    volumes:
+      - ./vols/pg-data:/var/lib/postgresql/data
+      - ./vols/setup.sql:/docker-entrypoint-initdb.d/setup.sql
+    networks:
+      - trials-network
+
+  keycloak-server:
+    build: .
+    depends_on:
+      - postgres
+    command: start-dev --import-realm
+    environment:
+      KEYCLOAK_ADMIN: adminkc
+      KEYCLOAK_ADMIN_PASSWORD: asdQWE123!
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres/trialsdb
+      KC_DB_SCHEMA: keycloak
+      KC_DB_USERNAME: trialsusr
+      KC_DB_PASSWORD: "Chang3Me!"
+    volumes:
+      - ./vols/kc-data:/opt/keycloak/data/import
+    ports:
+      - '8080:8080'
+    networks:
+      - trials-network
+
+networks:
+  trials-network:
