@@ -55,7 +55,11 @@
         "composite": false,
         "clientRole": false,
         "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
-        "attributes": {}
+        "attributes": {
+          "client-role": [
+            "true"
+          ]
+        }
       },
       {
         "id": "87092e5a-1647-4ca6-bfaf-e614be0df525",
@@ -103,7 +107,11 @@
         "composite": false,
         "clientRole": false,
         "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
-        "attributes": {}
+        "attributes": {
+          "client-role": [
+            "true"
+          ]
+        }
       },
       {
         "id": "5837c55a-aa6e-45ae-b5db-6aa5508acbad",
@@ -112,7 +120,11 @@
         "composite": false,
         "clientRole": false,
         "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
-        "attributes": {}
+        "attributes": {
+          "client-role": [
+            "true"
+          ]
+        }
       }
     ],
     "client": {
@@ -1275,7 +1287,8 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"core-materias\"]",
-              "scopes": "[\"PUT\",\"DELETE\",\"POST\"]"
+              "scopes": "[\"PUT\",\"DELETE\",\"POST\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
