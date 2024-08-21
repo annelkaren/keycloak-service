@@ -854,7 +854,7 @@
       "attributes": {
         "client.secret.creation.time": "1721446647",
         "client.introspection.response.allow.jwt.claim.enabled": "false",
-        "login_theme": "keycloak",
+        "login_theme": "material",
         "post.logout.redirect.uris": "+",
         "oauth2.device.authorization.grant.enabled": "false",
         "use.jwks.url": "false",
@@ -2116,7 +2116,7 @@
     "strictTransportSecurity": "max-age=31536000; includeSubDomains"
   },
   "smtpServer": {},
-  "loginTheme": "keycloak",
+  "loginTheme": "material",
   "accountTheme": "keycloak.v3",
   "adminTheme": "keycloak.v2",
   "emailTheme": "keycloak",
