@@ -1,4 +1,4 @@
-FROM quay.io/keycloak/keycloak:25.0.2
+FROM quay.io/keycloak/keycloak:25.0.4
 
 ARG BOOTSTRAP_THEME_BASE_DIR=/opt/keycloak/themes/bootstrap
 

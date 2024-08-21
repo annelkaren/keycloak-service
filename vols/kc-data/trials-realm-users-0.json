@@ -8,8 +8,7 @@
     "email" : "admin@jnsrjzgo.dev",
     "emailVerified" : true,
     "attributes" : {
-      "locale" : [ "es" ],
-      "curp" : [ "JIGJ821007HPLMLN01" ]
+      "locale" : [ "es" ]
     },
     "createdTimestamp" : 1721032503318,
     "enabled" : true,
