@@ -64,17 +64,6 @@ body {
 }
 
 .login-main-text{
-/*codigo eduardo*/
-/*
-    margin: 10px 0;
-    width: 100%;
-    padding: 12px 15px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 16px;
-    transition: border 0.3s;
-*/
-
     margin-top: 20%;
     padding: 60px;
     color: #fff;
@@ -88,23 +77,23 @@ body {
 .pf-c-form-control{
     margin: 10px 0;
         width: 100%;
-        padding: 12px 15px; /* Espaciado dentro de los campos */
+        padding: 12px 15px;
         border: 1px solid #ccc;
         border-radius: 4px;
         font-size: 16px;
-        transition: border 0.3s; /* Transición suave */
+        transition: border 0.3s;
 }
 
 pf-c-button.pf-m-primary{
 margin-top: 20px;
-    padding: 12px; /* Espaciado dentro del botón */
+    padding: 12px;
     width: 100%;
 
-    background-color: rgb(46, 125, 50); /* Color del botón */
+    background-color: rgb(46, 125, 50);
     color: white;
     border: none;
     border-radius: 4px;
     cursor: pointer;
     font-size: 16px;
-    transition: background-color 0.3s; /* Transición suave */
+    transition: background-color 0.3s;
 }
