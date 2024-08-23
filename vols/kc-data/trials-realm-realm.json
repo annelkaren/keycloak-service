@@ -1172,6 +1172,34 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "core-listavalor",
+            "ownerManagedAccess": false,
+            "displayName": "Lista Valor",
+            "attributes": {
+              "menu": [
+                "true"
+              ]
+            },
+            "uris": [
+              "/api/core/listavalor/*"
+            ],
+            "scopes": [
+              {
+                "name": "DELETE"
+              },
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              },
+              {
+                "name": "PUT"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -1418,6 +1446,30 @@
             "config": {
               "resources": "[\"core-recursos\"]",
               "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-listavalor",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-listavalor\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-core-listavalor",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-listavalor\"]",
+              "scopes": "[\"POST\",\"DELETE\",\"PUT\"]",
               "applyPolicies": "[\"implementador-policy\"]"
             }
           }
