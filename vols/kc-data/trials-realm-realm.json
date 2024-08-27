@@ -1200,6 +1200,21 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "core-especialidad",
+            "ownerManagedAccess": false,
+            "displayName": "Especialidad",
+            "attributes": {},
+            "uris": [
+              "/api/core/especialidades/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -1470,6 +1485,19 @@
             "config": {
               "resources": "[\"core-listavalor\"]",
               "scopes": "[\"POST\",\"DELETE\",\"PUT\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-especialidad",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "defaultResourceType": "",
+              "resources": "[\"core-especialidad\"]",
+              "scopes": "[\"GET\"]",
               "applyPolicies": "[\"implementador-policy\"]"
             }
           }
