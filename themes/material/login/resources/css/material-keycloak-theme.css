@@ -1,6 +1,9 @@
 @import url('https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i');
 @import url('https://fonts.googleapis.com/icon?family=Material+Icons');
 
+@import url('https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
 body {
     background: #d2d6de;
     font-family: 'Roboto', sans-serif;
@@ -10,8 +13,6 @@ body {
     margin-bottom: 15px;
 }
 
-/* without this, the fields all expand
-   when the MDC JavaScript is run. */
 .mdc-text-field {
     margin-top: 16px;
 }
@@ -31,13 +32,7 @@ body {
     margin-top: 7%;
     color: rgb(68, 68, 68);
 }
-
-#kc-content {
-    background: white;
-    padding: 20px;
-    box-shadow: 0 5px 6px -3px rgba(0, 0, 0, 0.2),
-        0 9px 12px 1px rgba(0, 0, 0, 0.14), 0 3px 16px 2px rgba(0, 0, 0, 0.12);
-}
+x
 
 #kc-reset-password-form #kc-form-options {
     float: left;
@@ -159,4 +154,59 @@ hr {
     white-space: pre;
     min-height: 1.2em;
     padding: 0px 2px 1px;
+}
+
+
+
+
+/* FORM */
+form#kc-form-login {
+    margin: 0 auto;
+    max-width: 400px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+input.mdc-text-field__input {
+    background-color: #fff;
+    color: #000;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 8px;
+}
+
+input.mdc-text-field__input:-webkit-autofill {
+    background-color: #fff !important;
+    /* estos dos ponen el campo en blanco */
+    /* -webkit-box-shadow: 0 0 0px 1000px white inset; */
+    /* box-shadow: 0 0 0px 1000px white inset; */
+
+    -webkit-text-fill-color: #000 !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+.mdc-text-field--outlined .mdc-notched-outline {
+    border-radius: 8px;
+    /* border-color: #ccc; */
+}
+
+.mdc-text-field--outlined:hover .mdc-notched-outline {
+    border-color: #6200ea;
+}
+
+.mdc-button.mdc-button--raised {
+    background: linear-gradient(90deg, #6200ea, #bb86fc);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    padding: 10px 20px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    font-size: 16px;
+}
+
+.mdc-button.mdc-button--raised:hover {
+    background: linear-gradient(90deg, #3700b3, #6200ea);
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
 }
