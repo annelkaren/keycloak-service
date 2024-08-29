@@ -15,7 +15,7 @@ services:
       - trials-network
 
   keycloak-server:
-    build: .
+    image: quay.io/keycloak/keycloak:25.0.4
     depends_on:
       - postgres
     command: start-dev --import-realm
@@ -28,6 +28,7 @@ services:
       KC_DB_USERNAME: trialsusr
       KC_DB_PASSWORD: "Chang3Me!"
     volumes:
+      - ./themes:/opt/keycloak/themes
       - ./vols/kc-data:/opt/keycloak/data/import
     ports:
       - '8080:8080'

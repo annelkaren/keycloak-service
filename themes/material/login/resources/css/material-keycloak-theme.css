@@ -1,44 +1,52 @@
-@import url('https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i');
-@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import url('https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i'); 
+/* Importa la fuente "Roboto" desde Google Fonts en varios grosores. */
+
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons'); 
+/* Importa los iconos de Material Design desde Google Fonts. */
 
 body {
-    background: #d2d6de;
-    font-family: 'Roboto', sans-serif;
+    background: #d2d6de;  /* Establece un fondo gris claro para el cuerpo de la página. */
+    font-family: 'Roboto', sans-serif;  /* Aplica la fuente "Roboto" a todo el documento. */
 }
+   
 
-.title {
-    margin-bottom: 15px;
+
+title {
+    margin-bottom: 15px; /* Añade un margen inferior de 15px al título. */
+    font-size: 36px;  /* Establece el tamaño de la fuente del título a 36px. */
+    font-weight: 600;   /* Establece negrita para el título. */
+    color: #000000;  /* Establece el color del texto del título en negro. */
+    padding: 10px; /* Añade un espaciado interno de 10px alrededor del título. */
+    text-align: center;  /* Centra el texto dentro del título. */
+    border-radius: 8px;   /* Redondea los bordes del título. */
+  
 }
-
-/* without this, the fields all expand
-   when the MDC JavaScript is run. */
 .mdc-text-field {
-    margin-top: 16px;
+    margin-top: 16px;  /* Añade un margen superior de 16px a los campos de texto de Material Design. */
 }
 
 #kc-header,
 #kc-content {
     margin-left: auto;
-    margin-right: auto;
+    margin-right: auto;  /* Centra horizontalmente los elementos #kc-header y #kc-content. */
 }
 
 #kc-header {
-    width: 90%;
-    font-size: 35px;
-    text-align: center;
-    margin-bottom: 25px;
-    font-weight: 300;
-    margin-top: 7%;
-    color: rgb(68, 68, 68);
+    width: 90%;   /* Establece el ancho del encabezado al 90% de su elemento contenedor. */
+    font-size: 35px;  /* Establece el tamaño de la fuente en el encabezado a 35px. */
+    text-align: center; /* Centra el texto en el encabezado. */
+    margin-bottom: 25px; /* Añade un margen inferior de 25px al encabezado. */
+    font-weight: 300; /* Establece una fuente para el encabezado. */
+    margin-top: 7%;/* Añade un margen superior del 7% al encabezado. */
+    color: rgb(68, 68, 68); /* Establece el color del texto en el encabezado a un gris oscuro. */
 }
 
+/* Tamaño del contenido del formulario */
 #kc-content {
-    background: white;
-    padding: 20px;
-    box-shadow: 0 5px 6px -3px rgba(0, 0, 0, 0.2),
-        0 9px 12px 1px rgba(0, 0, 0, 0.14), 0 3px 16px 2px rgba(0, 0, 0, 0.12);
+    padding: 20px;  /* Coloca las opciones del formulario a la izquierda, permitiendo que otros elementos floten a su alrededor. */
 }
 
+ /* Coloca las opciones del formulario de registro a la izquierda. */
 #kc-reset-password-form #kc-form-options {
     float: left;
 }
@@ -58,105 +66,162 @@ body {
 .clearfix {
     float: none;
     clear: both;
-}
+}  /* Esta clase se utiliza para evitar problemas de diseño al hacer que el contenedor reconozca los elementos flotantes dentro de él. */
 
 hr {
     margin-top: 20px;
     margin-bottom: 20px;
     border: 0;
     border-top: 1px solid rgba(0, 0, 0, 0.24);
-}
+}  /* Establece un separador horizontal con márgenes y un color de borde ligero. */
 
 @media (max-width: 768px) {
     #kc-content {
         width: 90%;
-    }
+    }/* Ajusta el ancho del contenido al 90% en pantallas más pequeñas. */
 }
 
 @media (min-width: 769px) {
     #kc-content {
         width: 360px;
-    }
+    }  /* Establece el ancho del contenido a 360px en pantallas más grandes. */
 }
 
 .mdc-text-field {
     width: 100%;
-}
+} /* Establece el ancho de los campos de texto al 100% de su contenedor. */
 
 #kc-form-login #kc-form-options {
     margin-top: 15px;
-}
+} /* Añade un margen superior de 15px a las opciones del formulario de inicio de sesión. */
 
 #kc-login {
     float: right;
-}
+}  /* Coloca el botón de inicio de sesión a la derecha de su contenedor. */ 
 
 #kc-error-message p {
     margin: 0;
-}
+} /* Elimina el margen de los párrafos dentro del mensaje de error. */
 
 .remember-me-checkbox {
     float: left;
-}
+}/* Coloca la casilla de "Recordar" a la izquierda de su contenedor. */
 
 .register .register-field {
     margin-bottom: 15px;
-}
+}  /* Añade un margen inferior de 15px a los campos de registro. */
 
 .register .register-button-container {
     margin-top: 20px;
-}
+}  /* Añade un margen superior de 20px al contenedor de botones de registro. */
 
 .reset-password .reset-password-field {
     margin-bottom: 15px;
-}
+} /* Añade un margen inferior de 15px a los campos de restablecimiento de contraseña. */
 
 .update-password .update-password-field {
     margin-bottom: 15px;
-}
+} /* Añade un margen inferior de 15px a los campos de actualización de contraseña. */
 
 .update-password .update-password-button-container {
     margin-top: 20px;
-}
+}  /* Añade un margen superior de 20px al contenedor de botones de actualización de contraseña. */
 
 .config-totp .config-totp-button-container {
     margin-top: 15px;
-}
+} /* Añade un margen superior de 15px al contenedor de botones de configuración TOTP. */
 
 .totp .totp-button-container {
     margin-top: 15px;
-}
+}    /* Añade un margen superior de 15px al contenedor de botones TOTP. */
 
 .update-profile .update-profile-field {
     margin-top: 15px;
-}
+} /* Añade un margen superior de 15px a los campos de actualización de perfil. */
 
 .update-profile .update-profile-button-container {
     margin-top: 20px;
-}
+} /* Añade un margen superior de 20px al contenedor de botones de actualización de perfil. */
 
 .template .language-picker {
-    position: relative;
-    margin: 0 auto;
-    margin-top: 30px;
-    margin-bottom: 20px;
-    width: 195px;
+   
+    position: relative; /* Posiciona el selector de idioma de manera relativa. */
+    margin: 0 auto;  /* Centra el selector de idioma horizontalmente. */
+    margin-top: 30px; /* Añade un margen superior de 30px al selector de idioma. */
+    margin-bottom: 20px; /* Añade un margen inferior de 20px al selector de idioma. */
+    width: 195px;/* Establece un ancho fijo para el selector de idioma. */
+    display: flex;/* Utiliza flexbox para alinear sus hijos. */
+    align-items: center; /* Alinea verticalmente los elementos dentro del contenedor. */
+    justify-content: center;/* Centra horizontalmente los elementos dentro del contenedor. */
 }
 
 .template .language-picker .language-icon {
-    float: left;
-    color: rgba(0, 0, 0, 0.54);
+  
+    color: rgba(0, 0, 0, 0.54);  /* Establece un color gris muy claro para el icono del idioma. */
+    margin-right: 10px; /* Añade un margen a la derecha del icono de idioma. */
 }
 
 .template .language-picker .mdc-select {
-    float: right;
-    margin-top: -25px;
+    
+    width: auto; /* Establece el ancho automático para el selector de idioma. */
+    margin-top: 0; /* Elimina el margen superior del selector de idioma. */
 }
+.template .language-picker .mdc-select__native-control {
+    padding-left: 5px;
+}  /* Añade un espaciado interno a la izquierda del control nativo del selector de idioma. */
+
 
 .template .language-picker .mdc-select option {
-    font-weight: normal;
-    display: block;
-    white-space: pre;
-    min-height: 1.2em;
-    padding: 0px 2px 1px;
+    font-weight: normal; /* Establece un peso de fuente normal para las opciones del selector de idioma. */
+    display: block; /* Muestra las opciones del selector como bloques. */
+    white-space: pre;  /* Conserva el espacio en blanco de las opciones. */
+    min-height: 1.2em; /* Establece una altura mínima de 1.2em para las opciones del selector. */
+    padding: 0px 2px 1px; /* Añade espaciado interno a las opciones del selector. */
+}
+
+
+
+/* FORM */
+input.mdc-text-field__input {
+    background-color: #fff;  /* Establece el fondo blanco para los campos de texto. */
+    color: #000;  /* Establece el color del texto en negro. */  
+    padding: 10px;  /* Añade un espaciado interno de 10px. */ 
+    font-size: 16px;  /* Establece el tamaño de la fuente en los campos de texto a 16px. */
+    border-radius: 8px;  /* Redondea los bordes de los campos de texto. */
+}
+
+input.mdc-text-field__input:-webkit-autofill {
+    background-color: #fff !important;  /* Establece el fondo blanco para la función de autocompletar en navegadores WebKit. */ 
+    -webkit-text-fill-color: #000 !important;  /* Establece el color del texto en negro para la función de autocompletar en navegadores WebKit. */ 
+    transition: background-color 5000s ease-in-out 0s;  /* Asegura que el fondo no cambie al autocompletar. */
+}
+
+.mdc-text-field--outlined .mdc-notched-outline {
+    border-radius: 8px;   /* Redondea los bordes del contorno de los campos de texto. */
+}
+
+.mdc-text-field--outlined:hover .mdc-notched-outline {
+    border-color: #6200ea;  /* Cambia el color del borde al pasar el ratón por encima. */
+}
+
+.mdc-button.mdc-button--raised {
+    background-color: #6200ea;  /* Establece un fondo morado para los botones elevados. */
+    
+    border: none; /* Elimina el borde del botón. */
+    
+    border-radius: 8px; /* Redondea los bordes del botón. */
+    
+    color: #ffffff;  /* Establece el color del texto en blanco en el botón. */
+    
+    padding: 10px 20px;   /* Añade espaciado interno de 10px en la parte superior/inferior y 20px en los lados. */
+    
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);  /* Añade una sombra ligera al botón. */
+    
+    font-size: 16px;  /* Establece el tamaño de la fuente en los botones a 16px. */
+}
+
+.mdc-button.mdc-button--raised:hover {
+    background-color: #3700b3;  /* Cambia el color de fondo a un morado más oscuro al pasar el ratón. */
+    
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);  /* Añade una sombra más pronunciada al pasar el ratón. */
 }

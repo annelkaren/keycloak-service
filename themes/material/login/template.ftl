@@ -1,3 +1,4 @@
+
 <#macro registrationLayout bodyClass="" displayInfo=false displayMessage=true>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" class="${properties.kcHtmlClass!}">
@@ -54,7 +55,7 @@
                                 <#if message.type = 'warning'><span class="${properties.kcFeedbackWarningIcon!}"></span></#if>
                                 <#if message.type = 'error'><span class="${properties.kcFeedbackErrorIcon!}"></span></#if>
                                 <#if message.type = 'info'><span class="${properties.kcFeedbackInfoIcon!}"></span></#if>
-                                <span class="kc-feedback-text">${message.summary}</span>
+                                <span class="kc-feedback-text">Credenciales inválidas. Por favor, inténtalo de nuevo.</span>
                             </div>
                         </div>
                     </#if>
@@ -74,7 +75,7 @@
                     </#if>
                 </div>
             </div>
-
+<#-- 
             <#if realm.internationalizationEnabled>
                 <div id="kc-locale" class="${properties.kcLocaleClass!}">
                     <div id="kc-locale-wrapper" class="${properties.kcLocaleWrapperClass!}">
@@ -93,11 +94,13 @@
                                         
                                     </#list>
                                 </select>
-                                <#--  <label class="mdc-floating-label mdc-floating-label--float-above">Language!</label>  -->
+                                  esto es para agregar el label de language al escoger uno nuevo
+                                  <label class="mdc-floating-label mdc-floating-label--float-above">Language!</label>  
+
                                 <div class="mdc-line-ripple"></div>
                             </div>
-
-                            <#--  <div class="form-inline">
+                              este es otro diseño para mostrar los language
+                             <div class="form-inline">
                                 <div class="form-group">
                                     <label for="language-picker-dropdown" class="language-picker-dropdown-label">
                                         <i class="fa fa-2x fa-globe"></i>
@@ -115,13 +118,13 @@
 
                                     
                                 </div>
-                            </div>  -->
+                            </div>  
 
                         </div>
                     </div>
                 </div>
             </#if>
-
+                 -->
         </div>
     </div>
 </body>
