@@ -49,6 +49,15 @@
   "roles": {
     "realm": [
       {
+        "id": "59e0296e-c272-4488-9291-bf4f72c06b63",
+        "name": "OFICIAL_MAYOR",
+        "description": "Oficial mayor",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
+        "attributes": {}
+      },
+      {
         "id": "bf3221b6-834d-454a-9a6d-4e175d784046",
         "name": "SECRETARIO",
         "description": "Secretario",
@@ -95,6 +104,15 @@
         "id": "05f8c78a-01d7-4526-ad43-ca8bbf9842f7",
         "name": "uma_authorization",
         "description": "${role_uma_authorization}",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
+        "attributes": {}
+      },
+      {
+        "id": "462389db-c81a-439b-b3db-a0a2e44b0953",
+        "name": "CAPTURISTA",
+        "description": "Capturista",
         "composite": false,
         "clientRole": false,
         "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
@@ -1275,6 +1293,34 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "core-tipojuicio",
+            "ownerManagedAccess": false,
+            "displayName": "tipojuicio",
+            "attributes": {
+              "menu": [
+                "false"
+              ]
+            },
+            "uris": [
+              "/api/core/tipojuicio/*"
+            ],
+            "scopes": [
+              {
+                "name": "DELETE"
+              },
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              },
+              {
+                "name": "PUT"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -1309,6 +1355,28 @@
             "config": {
               "fetchRoles": "false",
               "roles": "[{\"id\":\"SECRETARIO\",\"required\":false}]"
+            }
+          },
+          {
+            "name": "capturista-policy",
+            "description": "",
+            "type": "role",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "fetchRoles": "false",
+              "roles": "[{\"id\":\"CAPTURISTA\",\"required\":false}]"
+            }
+          },
+          {
+            "name": "oficial_mayor-policy",
+            "description": "",
+            "type": "role",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "fetchRoles": "false",
+              "roles": "[{\"id\":\"OFICIAL_MAYOR\",\"required\":false}]"
             }
           },
           {
@@ -1607,6 +1675,30 @@
               "resources": "[\"core-especialidad\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-tipojuicio",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-tipojuicio\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\",\"oficial_mayor-policy\"]"
+            }
+          },
+          {
+            "name": "manage-core-tipojuicio",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-tipojuicio\"]",
+              "scopes": "[\"PUT\",\"POST\",\"DELETE\"]",
+              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\",\"oficial_mayor-policy\"]"
             }
           }
         ],
