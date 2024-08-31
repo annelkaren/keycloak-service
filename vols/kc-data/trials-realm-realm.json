@@ -1093,21 +1093,49 @@
             ],
             "icon_uri": ""
           },
+          {
+            "name": "core-sedes",
+            "ownerManagedAccess": false,
+            "displayName": "Sedes",
+            "attributes": {
+              "menu": [
+                "true"
+              ]
+            },
+            "uris": [
+              "/api/core/sedes/*"
+            ],
+            "scopes": [
               {
-      "name": "core-tiposistema",
-      "ownerManagedAccess": false,
-      "displayName": "Tipo Sistema",
-      "attributes": {},
-      "uris": [
-        "/api/core/tiposistema/*"
-      ],
-      "scopes": [
-        {
-          "name": "GET"
-        }
-      ],
-      "icon_uri": ""
-    },
+                "name": "DELETE"
+              },
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              },
+              {
+                "name": "PUT"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "core-tiposistema",
+            "ownerManagedAccess": false,
+            "displayName": "Tipo Sistema",
+            "attributes": {},
+            "uris": [
+              "/api/core/tiposistema/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
           {
             "name": "core-roles",
             "ownerManagedAccess": false,
@@ -1134,50 +1162,50 @@
             "icon_uri": ""
           },
           {
-      "name": "core-tipooficialia",
-      "ownerManagedAccess": false,
-      "displayName": "Tipo Oficialia",
-      "attributes": {},
-      "uris": [
-        "/api/core/tipooficialia/*"
-      ],
-      "scopes": [
-        {
-          "name": "GET"
-        }
-      ],
-      "icon_uri": ""
-    },
-     {
-      "name": "core-estadocivil",
-      "ownerManagedAccess": false,
-      "displayName": "Estado Civil",
-      "attributes": {},
-      "uris": [
-        "/api/core/estadocivil/*"
-      ],
-      "scopes": [
-        {
-          "name": "GET"
-        }
-      ],
-      "icon_uri": ""
-    },
-    {
-      "name": "core-organismos",
-      "ownerManagedAccess": false,
-      "displayName": "Organismos",
-      "attributes": {},
-      "uris": [
-        "/api/core/organismos/*"
-      ],
-      "scopes": [
-        {
-          "name": "GET"
-        }
-      ],
-      "icon_uri": ""
-    },
+            "name": "core-tipooficialia",
+            "ownerManagedAccess": false,
+            "displayName": "Tipo Oficialia",
+            "attributes": {},
+            "uris": [
+              "/api/core/tipooficialia/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "core-estadocivil",
+            "ownerManagedAccess": false,
+            "displayName": "Estado Civil",
+            "attributes": {},
+            "uris": [
+              "/api/core/estadocivil/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "core-organismos",
+            "ownerManagedAccess": false,
+            "displayName": "Organismos",
+            "attributes": {},
+            "uris": [
+              "/api/core/organismos/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
           {
             "name": "core-usuarios",
             "ownerManagedAccess": false,
@@ -1391,54 +1419,54 @@
               "applyPolicies": "[\"secretario-policy\",\"implementador-policy\",\"juez-policy\"]"
             }
           },
-              {
-      	"name": "read-core-tiposistema",
-      	"description": "",
-      	"type": "scope",
-      	"logic": "POSITIVE",
-      	"decisionStrategy": "AFFIRMATIVE",
-      	"config": {
-        	"resources": "[\"core-tiposistema\"]",
-        	"scopes": "[\"GET\"]",
-        	"applyPolicies": "[\"implementador-policy\"]"
-      		}
-    	},
-    	{
-      "name": "read-core-tipooficialia",
-      "description": "",
-      "type": "scope",
-      "logic": "POSITIVE",
-      "decisionStrategy": "AFFIRMATIVE",
-      "config": {
-        "resources": "[\"core-tipooficialia\"]",
-        "scopes": "[\"GET\"]",
-        "applyPolicies": "[\"implementador-policy\"]"
-      }
-    },
-    {
-      "name": "read-core-estadocivil",
-      "description": "",
-      "type": "scope",
-      "logic": "POSITIVE",
-      "decisionStrategy": "AFFIRMATIVE",
-      "config": {
-        "resources": "[\"core-estadocivil\"]",
-        "scopes": "[\"GET\"]",
-        "applyPolicies": "[\"implementador-policy\"]"
-      }
-    },
-    {
-      "name": "read-core-organismos",
-      "description": "",
-      "type": "scope",
-      "logic": "POSITIVE",
-      "decisionStrategy": "AFFIRMATIVE",
-      "config": {
-        "resources": "[\"core-organismos\"]",
-        "scopes": "[\"GET\"]",
-        "applyPolicies": "[\"implementador-policy\"]"
-      }
-    },
+          {
+            "name": "read-core-tiposistema",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-tiposistema\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-tipooficialia",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-tipooficialia\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-estadocivil",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-estadocivil\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-organismos",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-organismos\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
           {
             "name": "manage-core-juzgados",
             "description": "",
@@ -1699,6 +1727,30 @@
               "resources": "[\"core-tipojuicio\"]",
               "scopes": "[\"PUT\",\"POST\",\"DELETE\"]",
               "applyPolicies": "[\"implementador-policy\",\"capturista-policy\",\"oficial_mayor-policy\"]"
+            }
+          },
+          {
+            "name": "manage-core-sedes",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-sedes\"]",
+              "scopes": "[\"DELETE\",\"POST\",\"PUT\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-sedes",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-sedes\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           }
         ],
