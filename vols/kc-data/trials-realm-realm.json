@@ -1349,6 +1349,21 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "core-distritos",
+            "ownerManagedAccess": false,
+            "displayName": "Distritos",
+            "attributes": {},
+            "uris": [
+              "/api/core/distritos/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -1749,6 +1764,18 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"core-sedes\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-distritos",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-distritos\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"implementador-policy\"]"
             }
