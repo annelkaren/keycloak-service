@@ -965,7 +965,7 @@
             "displayName": "Materias",
             "attributes": {
               "menu": [
-                "true"
+                "false"
               ]
             },
             "uris": [
@@ -1068,7 +1068,7 @@
             "displayName": "Tipo Partes",
             "attributes": {
               "menu": [
-                "true"
+                "false"
               ]
             },
             "uris": [
@@ -1142,7 +1142,7 @@
             "displayName": "Roles",
             "attributes": {
               "menu": [
-                "true"
+                "false"
               ]
             },
             "uris": [
