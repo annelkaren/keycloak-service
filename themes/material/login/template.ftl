@@ -31,6 +31,12 @@
             <script src="${script}" type="text/javascript"></script>
         </#list>
     </#if>
+    <script type="text/javascript">
+    document.addEventListener("DOMContentLoaded", function() {
+        document.getElementById("kc-form-login").reset(); // Resetea el formulario
+    });
+</script>
+
 </head>
 
 <body class="${properties.kcBodyClass!} template">
@@ -127,6 +133,25 @@
                  -->
         </div>
     </div>
+    <script type="text/javascript">
+    
+    document.addEventListener("DOMContentLoaded", function() {
+        const form = document.getElementById("kc-form-login");
+    if (form) {
+      
+      
+          form.querySelectorAll('input[type="text"], input[type="password"]').forEach(input => {
+            input.value = ' ';
+        });
+
+        form.reset();
+        
+    }
+    });
+
+</script>
+
 </body>
+
 </html>
 </#macro>
