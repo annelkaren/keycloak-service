@@ -1404,6 +1404,21 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "core-documentos",
+            "ownerManagedAccess": false,
+            "displayName": "Documentos",
+            "attributes": {},
+            "uris": [
+              "/api/core/documentos/*"
+            ],
+            "scopes": [
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -1817,6 +1832,18 @@
             "config": {
               "resources": "[\"core-sedes\"]",
               "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-core-documentos",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-documentos\"]",
+              "scopes": "[\"POST\"]",
               "applyPolicies": "[\"implementador-policy\"]"
             }
           },
