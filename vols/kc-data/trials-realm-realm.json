@@ -1063,6 +1063,21 @@
             "icon_uri": ""
           },
           {
+            "name": "core-escolaridad",
+            "ownerManagedAccess": false,
+            "displayName": "Escolaridad",
+            "attributes": {},
+            "uris": [
+              "/api/core/escolaridades/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "core-tipopartes",
             "ownerManagedAccess": false,
             "displayName": "Tipo Partes",
@@ -1432,6 +1447,18 @@
               "resources": "[\"core-juzgados\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"secretario-policy\",\"implementador-policy\",\"juez-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-escolaridades",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-escolaridad\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
