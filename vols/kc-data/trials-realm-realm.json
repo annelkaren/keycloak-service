@@ -1137,6 +1137,31 @@
             "icon_uri": ""
           },
           {
+            "name": "core-salas",
+            "ownerManagedAccess": false,
+            "displayName": "Salas",
+            "attributes": {
+              "menu": [
+                "true"
+              ]
+            },
+            "uris": [
+              "/api/core/salas/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              },
+              {
+                "name": "PUT"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "core-tiposistema",
             "ownerManagedAccess": false,
             "displayName": "Tipo Sistema",
@@ -1791,6 +1816,28 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"core-sedes\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-core-salas",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "scopes": "[\"PUT\",\"DELETE\",\"POST\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-salas",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"implementador-policy\"]"
             }
