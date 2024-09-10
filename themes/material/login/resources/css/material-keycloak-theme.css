@@ -190,6 +190,7 @@ input.mdc-text-field__input {
     border-radius: 8px;  /* Redondea los bordes de los campos de texto. */
 }
 
+
 input.mdc-text-field__input:-webkit-autofill {
     background-color: #fff !important;  /* Establece el fondo blanco para la función de autocompletar en navegadores WebKit. */ 
     -webkit-text-fill-color: #000 !important;  /* Establece el color del texto en negro para la función de autocompletar en navegadores WebKit. */ 
@@ -225,3 +226,5 @@ input.mdc-text-field__input:-webkit-autofill {
     
     box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);  /* Añade una sombra más pronunciada al pasar el ratón. */
 }
+
+
