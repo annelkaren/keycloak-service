@@ -1162,6 +1162,21 @@
             "icon_uri": ""
           },
           {
+            "name": "core-bloques",
+            "ownerManagedAccess": false,
+            "displayName": "Bloques",
+            "attributes": {},
+            "uris": [
+              "/api/core/bloques/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "core-tiposistema",
             "ownerManagedAccess": false,
             "displayName": "Tipo Sistema",
@@ -1856,6 +1871,18 @@
             "config": {
               "scopes": "[\"PUT\",\"DELETE\",\"POST\"]",
               "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-core-bloques",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "defaultResourceType": "",
+              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\"]",
+              "scopes": "[\"GET\"]"
             }
           },
           {
