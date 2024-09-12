@@ -1869,18 +1869,19 @@
             "logic": "POSITIVE",
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
+              "resources": "[\"core-salas\"]",
               "scopes": "[\"PUT\",\"DELETE\",\"POST\"]",
               "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
-            "name": "manage-core-bloques",
+            "name": "read-core-bloques",
             "description": "",
             "type": "scope",
             "logic": "POSITIVE",
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
-              "defaultResourceType": "",
+              "resources": "[\"core-bloques\"]",
               "applyPolicies": "[\"implementador-policy\",\"capturista-policy\"]",
               "scopes": "[\"GET\"]"
             }
@@ -1892,6 +1893,7 @@
             "logic": "POSITIVE",
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
+              "resources": "[\"core-salas\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"implementador-policy\"]"
             }
