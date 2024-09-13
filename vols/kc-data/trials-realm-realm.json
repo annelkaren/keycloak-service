@@ -1421,16 +1421,35 @@
             "icon_uri": ""
           },
           {
-            "name": "core-documentos",
+            "name": "workflow-demanda",
             "ownerManagedAccess": false,
-            "displayName": "Documentos",
-            "attributes": {},
+            "displayName": "Demanda",
+            "attributes": {
+              "menu": [
+                "true"
+              ]
+            },
             "uris": [
-              "/api/core/documentos/*"
+              "/api/workflow/demanda/*"
             ],
             "scopes": [
               {
                 "name": "POST"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "workflow-sello",
+            "ownerManagedAccess": false,
+            "displayName": "Sello",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/documentos/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
               }
             ],
             "icon_uri": ""
@@ -1851,18 +1870,6 @@
             }
           },
           {
-            "name": "manage-core-documentos",
-            "description": "",
-            "type": "scope",
-            "logic": "POSITIVE",
-            "decisionStrategy": "AFFIRMATIVE",
-            "config": {
-              "resources": "[\"core-documentos\"]",
-              "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"implementador-policy\"]"
-            }
-          },
-          {
             "name": "manage-core-salas",
             "description": "",
             "type": "scope",
@@ -1906,6 +1913,30 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"core-distritos\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-core-demandas",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-demanda\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-sello",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-sello\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"implementador-policy\"]"
             }
