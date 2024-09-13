@@ -1918,7 +1918,7 @@
             }
           },
           {
-            "name": "manage-core-demandas",
+            "name": "manage-workflow-demandas",
             "description": "",
             "type": "scope",
             "logic": "POSITIVE",
@@ -1930,7 +1930,7 @@
             }
           },
           {
-            "name": "read-core-sello",
+            "name": "read-workflow-sello",
             "description": "",
             "type": "scope",
             "logic": "POSITIVE",
