@@ -1453,6 +1453,28 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "bandeja-entrada",
+            "ownerManagedAccess": false,
+            "displayName": "Entrada",
+            "attributes": {
+              "menu": [
+                "true"
+              ],
+              "parent": [
+                "bandeja"
+              ]
+            },
+            "uris": [
+              "/api/bandeja/entrada/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -1937,6 +1959,18 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"workflow-sello\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-bandeja",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"bandeja-entrada\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"implementador-policy\"]"
             }
