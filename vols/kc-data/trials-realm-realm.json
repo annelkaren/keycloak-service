@@ -1475,6 +1475,36 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "workflow-bandeja-entrada",
+            "ownerManagedAccess": false,
+            "displayName": "bandeja-entrada",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/bandeja/entrada"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "workflow-bandeja-entrada-status",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-bandeja-entrada-status",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/bandeja/entrada/{id}/status/{estatus}"
+            ],
+            "scopes": [
+              {
+                "name": "PATCH"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -1974,6 +2004,30 @@
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"implementador-policy\"]"
             }
+          },
+          {
+            "name": "read-workflow-bandeja-entrada",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-entrada\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-bandeja-entrada-status",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-entrada-status\"]",
+              "scopes": "[\"PATCH\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
           }
         ],
         "scopes": [
@@ -1995,6 +2049,10 @@
           },
           {
             "name": "OPTIONS",
+            "iconUri": ""
+          },
+          {
+            "name": "PATCH",
             "iconUri": ""
           }
         ],
