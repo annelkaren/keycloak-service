@@ -1475,6 +1475,43 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "core-digitalizacion",
+            "ownerManagedAccess": false,
+            "displayName": "Digitalización",
+            "attributes": {
+              "menu": [
+                "true"
+              ]
+            },
+            "uris": [
+              "/api/core/digitalizacion/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "workflow-digitalizacion",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-digitalizacion",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/documentos/digitalizacion/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -1973,6 +2010,29 @@
               "resources": "[\"bandeja-entrada\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-digitalizacion",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-digitalizacion",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-digitalizacion\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"capturista-policy\",\"implementador-policy\"]"
             }
           }
         ],
