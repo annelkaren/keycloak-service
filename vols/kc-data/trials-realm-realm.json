@@ -1440,12 +1440,12 @@
             "icon_uri": ""
           },
           {
-            "name": "workflow-sello",
+            "name": "sello",
             "ownerManagedAccess": false,
             "displayName": "Sello",
             "attributes": {},
             "uris": [
-              "/api/workflow/documentos/*"
+              "/api/workflow/documentos/{id}/sello"
             ],
             "scopes": [
               {
@@ -1475,14 +1475,14 @@
               }
             ],
             "icon_uri": ""
-          },
+          }, 
           {
             "name": "core-digitalizacion",
             "ownerManagedAccess": false,
             "displayName": "Digitalización",
             "attributes": {
               "menu": [
-                "true"
+                "false"
               ]
             },
             "uris": [
@@ -1509,6 +1509,51 @@
               },
               {
                 "name": "POST"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "workflow-bandeja-entrada",
+            "ownerManagedAccess": false,
+            "displayName": "bandeja-entrada",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/bandeja/entrada"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "workflow-bandeja-status",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-bandeja-status",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/bandeja/{id}/status/{status}"
+            ],
+            "scopes": [
+              {
+                "name": "PATCH"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "caratula",
+            "ownerManagedAccess": false,
+            "displayName": "Caratula",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/documentos/{id}/caratula"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
               }
             ],
             "icon_uri": ""
@@ -1989,13 +2034,25 @@
             }
           },
           {
-            "name": "read-workflow-sello",
+            "name": "read-sello",
             "description": "",
             "type": "scope",
             "logic": "POSITIVE",
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
-              "resources": "[\"workflow-sello\"]",
+              "resources": "[\"sello\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "read-caratula",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"caratula\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"implementador-policy\"]"
             }
@@ -2034,6 +2091,30 @@
               "scopes": "[\"POST\"]",
               "applyPolicies": "[\"capturista-policy\",\"implementador-policy\"]"
             }
+          },
+          {
+            "name": "read-workflow-bandeja-entrada",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-entrada\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-bandeja-status",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-status\"]",
+              "scopes": "[\"PATCH\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
           }
         ],
         "scopes": [
@@ -2055,6 +2136,10 @@
           },
           {
             "name": "OPTIONS",
+            "iconUri": ""
+          },
+          {
+            "name": "PATCH",
             "iconUri": ""
           }
         ],
