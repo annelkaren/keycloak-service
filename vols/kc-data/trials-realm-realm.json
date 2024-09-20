@@ -1475,7 +1475,7 @@
               }
             ],
             "icon_uri": ""
-          },
+          }, 
           {
             "name": "core-digitalizacion",
             "ownerManagedAccess": false,
