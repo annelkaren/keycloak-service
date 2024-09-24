@@ -1557,6 +1557,34 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "core-instituciones",
+            "ownerManagedAccess": false,
+            "displayName": "Instituciones",
+            "attributes": {
+              "menu": [
+                "true"
+              ]
+            },
+            "uris": [
+              "/api/core/instituciones/*"
+            ],
+            "scopes": [
+              {
+                "name": "DELETE"
+              },
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              },
+              {
+                "name": "PUT"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -2114,6 +2142,30 @@
               "resources": "[\"workflow-bandeja-status\"]",
               "scopes": "[\"PATCH\"]",
               "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-core-instituciones",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-instituciones\"]",
+              "scopes": "[\"POST\",\"PUT\",\"DELETE\"]",
+              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\"]"
+            }
+          },
+          {
+            "name": "read-instituciones",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-instituciones\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\"]"
             }
           }
         ],
