@@ -1585,6 +1585,36 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "workflow-editar-demandas",
+            "ownerManagedAccess": false,
+            "displayName": "Demanda anexo",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/demanda/{id}/anexos"
+            ],
+            "scopes": [
+              {
+                "name": "PATCH"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "workflow-obtener-demanda",
+            "ownerManagedAccess": false,
+            "displayName": "Obtener demanda",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/demanda/{id}"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -2166,6 +2196,30 @@
               "resources": "[\"core-instituciones\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"implementador-policy\",\"capturista-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-editar-demandas",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-editar-demandas\"]",
+              "scopes": "[\"PATCH\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-obtener-demanda",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-obtener-demanda\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           }
         ],
