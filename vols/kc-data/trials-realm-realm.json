@@ -1165,13 +1165,24 @@
             "name": "core-bloques",
             "ownerManagedAccess": false,
             "displayName": "Bloques",
-            "attributes": {},
+            "attributes": {
+              "menu": ["true"]
+            },
             "uris": [
               "/api/core/bloques/*"
             ],
             "scopes": [
               {
+                "name": "DELETE"
+              },
+              {
                 "name": "GET"
+              },
+              {
+                "name": "POST"
+              },
+              {
+                "name": "PUT"
               }
             ],
             "icon_uri": ""
@@ -2220,6 +2231,18 @@
               "resources": "[\"workflow-obtener-demanda\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-core-bloques",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-bloques\"]",
+              "scopes": "[\"POST\",\"DELETE\",\"PUT\"]",
+              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\"]"
             }
           }
         ],
