@@ -1626,6 +1626,25 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "workflow-carpeta",
+            "ownerManagedAccess": false,
+            "displayName": "Carpeta",
+            "attributes": {
+              "menu": [
+                "false"
+              ]
+            },
+            "uris": [
+              "/api/workflow/carpeta/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -2244,7 +2263,19 @@
               "scopes": "[\"POST\",\"DELETE\",\"PUT\"]",
               "applyPolicies": "[\"implementador-policy\",\"capturista-policy\"]"
             }
+          },
+          {
+            "name": "read-workflow-carpeta",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"capturista-policy\",\"implementador-policy\"]"
+            }
           }
+          
         ],
         "scopes": [
           {
