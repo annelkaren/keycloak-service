@@ -1346,29 +1346,16 @@
             "icon_uri": ""
           },
           {
-            "name": "core-listavalor",
+            "name": "workflow-etiquetas",
             "ownerManagedAccess": false,
-            "displayName": "Lista Valor",
-            "attributes": {
-              "menu": [
-                "true"
-              ]
-            },
+            "displayName": "Tipo Juicio Etiquetas",
+            "attributes": {},
             "uris": [
-              "/api/core/listavalor/*"
+              "/api/workflow/etiquetas/*"
             ],
             "scopes": [
               {
-                "name": "DELETE"
-              },
-              {
                 "name": "GET"
-              },
-              {
-                "name": "POST"
-              },
-              {
-                "name": "PUT"
               }
             ],
             "icon_uri": ""
@@ -1977,26 +1964,14 @@
             }
           },
           {
-            "name": "read-core-listavalor",
+            "name": "read-workflow-etiquetas",
             "description": "",
             "type": "scope",
             "logic": "POSITIVE",
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
-              "resources": "[\"core-listavalor\"]",
+              "resources": "[\"workflow-etiquetas\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\"]"
-            }
-          },
-          {
-            "name": "manage-core-listavalor",
-            "description": "",
-            "type": "scope",
-            "logic": "POSITIVE",
-            "decisionStrategy": "AFFIRMATIVE",
-            "config": {
-              "resources": "[\"core-listavalor\"]",
-              "scopes": "[\"POST\",\"DELETE\",\"PUT\"]",
               "applyPolicies": "[\"implementador-policy\"]"
             }
           },
