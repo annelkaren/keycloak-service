@@ -132,6 +132,15 @@
         }
       },
       {
+        "id": "60791a8e-cf0d-44a4-91fb-90094553f5d4",
+        "name": "DIGITALIZADOR",
+        "description": "Digitalizador",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
+        "attributes": {}
+      },
+      {
         "id": "5837c55a-aa6e-45ae-b5db-6aa5508acbad",
         "name": "JUEZ",
         "description": "Juez",
@@ -143,6 +152,15 @@
             "true"
           ]
         }
+      },
+      {
+        "id": "23b51b70-a532-491a-bd02-e00a9a8091b3",
+        "name": "ENCARGADO_CARRITO",
+        "description": "Encargado carrito",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
+        "attributes": {}
       }
     ],
     "client": {
@@ -1632,6 +1650,40 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "bandeja-historial",
+            "ownerManagedAccess": false,
+            "displayName": "Historial",
+            "attributes": {
+              "menu": [
+                "true"
+              ]
+            },
+            "uris": [
+              "/api/bandeja/historial/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "workflow-bandeja-historial",
+            "ownerManagedAccess": false,
+            "displayName": "bandeja-historial",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/bandeja/historial"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -1688,6 +1740,28 @@
             "config": {
               "fetchRoles": "false",
               "roles": "[{\"id\":\"OFICIAL_MAYOR\",\"required\":false}]"
+            }
+          },
+          {
+            "name": "encargado-carrito-policy",
+            "description": "ENCARGADO_CARRITO",
+            "type": "role",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "fetchRoles": "false",
+              "roles": "[{\"id\":\"ENCARGADO_CARRITO\",\"required\":false}]"
+            }
+          },
+          {
+            "name": "digitalizador-policy",
+            "description": "DIGITALIZADOR",
+            "type": "role",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "fetchRoles": "false",
+              "roles": "[{\"id\":\"DIGITALIZADOR\",\"required\":false}]"
             }
           },
           {
@@ -2248,6 +2322,30 @@
             "config": {
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"capturista-policy\",\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-bandeja-historial",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"bandeja-historial\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"digitalizador-policy\",\"implementador-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"capturista-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-bandeja-historial",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-historial\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"digitalizador-policy\",\"implementador-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"capturista-policy\"]"
             }
           }
           
