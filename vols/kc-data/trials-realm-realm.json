@@ -1684,6 +1684,25 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "workflow-apelacion",
+            "ownerManagedAccess": false,
+            "displayName": "Apelacion",
+            "attributes": {
+              "menu": [
+                "true"
+              ]
+            },
+            "uris": [
+              "/api/workflow/apelacion/*"
+            ],
+            "scopes": [
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -2023,6 +2042,18 @@
             "config": {
               "resources": "[\"core-usuarios\"]",
               "scopes": "[\"DELETE\",\"POST\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-apelacion",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-apelacion\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"implementador-policy\",\"oficial_mayor-policy\",\"capturista-policy\"]"
             }
           },
           {
