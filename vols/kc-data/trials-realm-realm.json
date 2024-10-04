@@ -1703,6 +1703,53 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "workflow-promocion",
+            "ownerManagedAccess": false,
+            "displayName": "Promoción",
+            "attributes": {
+              "menu": [
+                "true"
+              ]
+            },
+            "uris": [
+              "/api/workflow/promocion/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "workflow-documentos",
+            "ownerManagedAccess": false,
+            "displayName": "Documentos",
+            "attributes": {
+              "menu": [
+                "false"
+              ]
+            },
+            "uris": [
+              "/api/workflow/documento/promocion"
+            ],
+            "scopes": [
+              {
+                "name": "DELETE"
+              },
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              },
+              {
+                "name": "PUT"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -2351,6 +2398,7 @@
             "logic": "POSITIVE",
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
+              "resources": "[\"workflow-carpeta\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"capturista-policy\",\"implementador-policy\"]"
             }
@@ -2378,8 +2426,31 @@
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"digitalizador-policy\",\"implementador-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"capturista-policy\"]"
             }
+          },
+          {
+            "name": "manage-workflow-documentos",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-documentos\"]",
+              "scopes": "[\"PUT\",\"POST\",\"DELETE\"]",
+              "applyPolicies": "[\"capturista-policy\",\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-promocion",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-promocion\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"capturista-policy\",\"implementador-policy\"]"
+            }
           }
-          
         ],
         "scopes": [
           {
