@@ -12,9 +12,9 @@
             <form id="kc-form-login" class="form ${properties.kcFormClass!}" action="${url.loginAction}" method="post">
                 <div class="username-container ${properties.kcFormGroupClass!}">
                     <div class="${properties.kcInputWrapperClass!}">
-                        <div class="mdc-text-field mdc-text-field--outlined mdc-text-field--with-leading-icon ${properties.kcLabelClass!} <#if usernameEditDisabled??>mdc-text-field--disabled</#if>">
+                        <div id="form-login" class="mdc-text-field mdc-text-field--outlined mdc-text-field--with-leading-icon ${properties.kcLabelClass!} <#if usernameEditDisabled??>mdc-text-field--disabled</#if>">
                             <i class="material-icons mdc-text-field__icon" tabindex="-1" role="button">person</i>
-                            <input required id="username" class="mdc-text-field__input ${properties.kcInputClass!}" name="username" value="${(login.username!'')}" type="text" autofocus autocomplete="off" <#if usernameEditDisabled??>disabled</#if>>
+                            <input required id="username" class="mdc-text-field__input ${properties.kcInputClass!}" name="username" value="${(login.username!'')}" type="text" autocomplete="off" <#if usernameEditDisabled??>disabled</#if>>
                             <div class="${properties.kcLabelWrapperClass!}">
                                 <label for="username" class="mdc-floating-label ${properties.kcLabelClass!}">
                                     <#if !realm.loginWithEmailAllowed>
@@ -38,11 +38,11 @@
                 <div class="password-container ${properties.kcFormGroupClass!}">
                     <div class="${properties.kcInputWrapperClass!}">
 
-                        <div class="mdc-text-field mdc-text-field--outlined mdc-text-field--with-leading-icon ${properties.kcLabelClass!}">
+                        <div id="form-login" class="mdc-text-field mdc-text-field--outlined mdc-text-field--with-leading-icon ${properties.kcLabelClass!}">
                             <i class="material-icons mdc-text-field__icon" tabindex="-1" role="button">lock</i>
                             <input required id="password" class="mdc-text-field__input ${properties.kcInputClass!}" name="password" type="password" autocomplete="off">
                             <div class="${properties.kcLabelWrapperClass!}">
-                                <label for="password" class="mdc-floating-label ${properties.kcLabelClass!}">${msg("password")}</label>
+                                <label id="text-floating-label" for="password" class="mdc-floating-label ${properties.kcLabelClass!}">${msg("password")}</label>
                             </div>
                             <div class="mdc-notched-outline">
                                 <svg>
@@ -85,10 +85,24 @@
                                     <label for="rememberMe">${msg("rememberMe")}</label>
                                 </div>
                             </#if>
+                            
                         </div>
+
                         <div id="kc-form-buttons" class="col-xs-5 ${properties.kcFormButtonsClass!}">
+                        
+                            <div id="url-forgot-password" class="${properties.kcFormOptionsWrapperClass!} col-xs-12">
+                                <#if realm.resetPasswordAllowed>
+                                    <span><a href="${url.loginResetCredentialsUrl}">${msg("doForgotPassword")}</a></span>
+                                </#if>
+                            </div>
+                            
                             <div class="${properties.kcFormButtonsWrapperClass!}">
-                                <button class="mdc-button mdc-button--raised ${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonLargeClass!}" name="login" id="kc-login" type="submit">
+                                <button 
+                                    class="mdc-button mdc-button--raised ${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonLargeClass!}" 
+                                    name="login" 
+                                    id="kc-login" 
+                                    type="submit"
+                                >
                                     ${msg("doLogIn")}
                                 </button>
                             </div>
@@ -96,26 +110,20 @@
                         </div> 
                     </div>
                     <#if (realm.password && realm.registrationAllowed && !usernameEditDisabled??) || realm.resetPasswordAllowed>
-                        <div>
+                        <#--  <div>
                             <div class="col-xs-12">
                                 <hr class="separator" />
                             </div>
-                        </div>
+                        </div>  -->
                         <div>
                             <#if realm.password && realm.registrationAllowed && !usernameEditDisabled??>
-                                <div id="kc-registration" class="col-xs-12" <#if realm.password && realm.registrationAllowed && !usernameEditDisabled?? && realm.resetPasswordAllowed>style="margin-bottom: 15px;"</#if>>
+                                <div id="kc-registration" class="col-xs-12" style="margin-bottom: 15px;">
                                     <span>${msg("noAccount")} <a href="${url.registrationUrl}">${msg("doRegister")}</a></span>
                                 </div>
                             </#if>
                         </div>
-                        <div>
-                            <div class="${properties.kcFormOptionsWrapperClass!} col-xs-12">
-                                <#if realm.resetPasswordAllowed>
-                                    <span><a href="${url.loginResetCredentialsUrl}">${msg("doForgotPassword")}</a></span>
-                                </#if>
-                            </div>
-                        </div>
                     </#if>
+                        
                 </div>
             </form>
         </#if>

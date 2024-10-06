@@ -11,10 +11,10 @@
                 <div class="mdc-text-field mdc-text-field--outlined mdc-text-field--with-leading-icon ${properties.kcLabelClass!} <#if usernameEditDisabled??>mdc-text-field--disabled</#if>">
                     <i class="material-icons mdc-text-field__icon" tabindex="-1" role="button">person</i>
                     <input required id="username" class="mdc-text-field__input ${properties.kcInputClass!}" name="username" type="text" autofocus>
-                    <div class="${properties.kcLabelWrapperClass!}">
+                    <div id="form-login" class="${properties.kcLabelWrapperClass!}">
                         <label for="username" class="mdc-floating-label ${properties.kcLabelClass!}">${msg("username")?no_esc}</label>
                     </div>
-                    <div class="mdc-notched-outline">
+                    <div id="form-login" class="mdc-notched-outline">
                         <svg>
                             <path class="mdc-notched-outline__path"/>
                         </svg>
@@ -29,7 +29,7 @@
                     <div class="${properties.kcFormOptionsWrapperClass!}">
                         <span>
                             <#--  <a class="btn btn-default btn-flat btn-block" href="${url.loginUrl}"><i class="fa fa-caret-left"></i>&nbsp;&nbsp;${msg("backToLogin")}</a>  -->
-                            <button class="mdc-button" type="button" onclick="redirectToLogin()">
+                            <button id="button-back-resetpassword" class="mdc-button" type="button" onclick="redirectToLogin()">
                                 <i class="material-icons mdc-button__icon" aria-hidden="true">arrow_back</i>
                                 ${msg("backToLogin")?no_esc}
                             </button>
@@ -39,7 +39,7 @@
 
                 <div id="kc-form-buttons" class="${properties.kcFormButtonsClass!}">
                     <#--  <input class="btn btn-primary btn-flat btn-block ${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonLargeClass!}" type="submit" value="${msg("doSubmit")}"/>  -->
-                    <button class="mdc-button mdc-button--raised ${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonLargeClass!}" type="submit">
+                    <button id="button-reset-password" class="mdc-button mdc-button--raised ${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonLargeClass!}" type="submit">
                         ${msg("doSubmit")?no_esc}
                     </button>
                 </div>

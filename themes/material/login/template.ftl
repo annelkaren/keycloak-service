@@ -47,7 +47,7 @@
 
             <div id="kc-header" class="${properties.kcHeaderClass!}">
                 <div id="kc-header-wrapper" class="${properties.kcHeaderWrapperClass!}">
-                    ${msg("loginAccountTitle")}
+                    <img src="${url.resourcesPath}/img/poder_judicial_sistema-05.png" alt="Login Header"/>
                 </div>
             </div>
 
@@ -66,6 +66,10 @@
                         </div>
                     </#if>
 
+                    <div id="title-form-material" >
+                        ACCEDE A TU CUENTA
+                    </div>
+
                     <div id="kc-form" class="${properties.kcFormAreaClass!}">
                         <div id="kc-form-wrapper" class="${properties.kcFormAreaWrapperClass!}">
                             <#nested "form">
@@ -80,38 +84,18 @@
                         </div>
                     </#if>
                 </div>
+                
             </div>
-<#-- 
-            <#if realm.internationalizationEnabled>
-                <div id="kc-locale" class="${properties.kcLocaleClass!}">
-                    <div id="kc-locale-wrapper" class="${properties.kcLocaleWrapperClass!}">
-                        <div class="kc-dropdown language-picker" id="kc-locale-dropdown">
-                            <i class="language-icon material-icons mdc-text-field__icon" tabindex="-1" role="button">language</i>
-                            <div class="mdc-select">
-                                <select id="language-picker-dropdown" class="mdc-select__native-control">
-                                    <option value="" disabled></option>
+            <#-- 
+                <#if realm.internationalizationEnabled>
+                    <div id="kc-locale" class="${properties.kcLocaleClass!}">
+                        <div id="kc-locale-wrapper" class="${properties.kcLocaleWrapperClass!}">
+                            <div class="kc-dropdown language-picker" id="kc-locale-dropdown">
+                                <i class="language-icon material-icons mdc-text-field__icon" tabindex="-1" role="button">language</i>
+                                <div class="mdc-select">
+                                    <select id="language-picker-dropdown" class="mdc-select__native-control">
+                                        <option value="" disabled></option>
 
-                                    <#list locale.supported as l>
-                                        <#if l.label = locale.current>
-                                            <option value="" selected>${l.label}</option>
-                                        <#else>
-                                            <option value="${l.url}">${l.label}</option>
-                                        </#if>
-                                        
-                                    </#list>
-                                </select>
-                                  esto es para agregar el label de language al escoger uno nuevo
-                                  <label class="mdc-floating-label mdc-floating-label--float-above">Language!</label>  
-
-                                <div class="mdc-line-ripple"></div>
-                            </div>
-                              este es otro diseño para mostrar los language
-                             <div class="form-inline">
-                                <div class="form-group">
-                                    <label for="language-picker-dropdown" class="language-picker-dropdown-label">
-                                        <i class="fa fa-2x fa-globe"></i>
-                                    </label>
-                                    <select id="language-picker-dropdown" class="form-control" onchange="languageSelected()">
                                         <#list locale.supported as l>
                                             <#if l.label = locale.current>
                                                 <option value="" selected>${l.label}</option>
@@ -121,37 +105,51 @@
                                             
                                         </#list>
                                     </select>
+                                    esto es para agregar el label de language al escoger uno nuevo
+                                    <label class="mdc-floating-label mdc-floating-label--float-above">Language!</label>  
 
-                                    
+                                    <div class="mdc-line-ripple"></div>
                                 </div>
-                            </div>  
+                                este es otro diseño para mostrar los language
+                                <div class="form-inline">
+                                    <div class="form-group">
+                                        <label for="language-picker-dropdown" class="language-picker-dropdown-label">
+                                            <i class="fa fa-2x fa-globe"></i>
+                                        </label>
+                                        <select id="language-picker-dropdown" class="form-control" onchange="languageSelected()">
+                                            <#list locale.supported as l>
+                                                <#if l.label = locale.current>
+                                                    <option value="" selected>${l.label}</option>
+                                                <#else>
+                                                    <option value="${l.url}">${l.label}</option>
+                                                </#if>
+                                                
+                                            </#list>
+                                        </select>
 
+                                        
+                                    </div>
+                                </div>  
+
+                            </div>
                         </div>
                     </div>
-                </div>
-            </#if>
-                 -->
+                </#if>
+            -->
         </div>
     </div>
+
     <script type="text/javascript">
-    
-    document.addEventListener("DOMContentLoaded", function() {
-        const form = document.getElementById("kc-form-login");
-    if (form) {
-      
-      
-          form.querySelectorAll('input[type="text"], input[type="password"]').forEach(input => {
-            input.value = ' ';
+        document.addEventListener("DOMContentLoaded", function() {
+            const form = document.getElementById("kc-form-login");
+        if (form) {
+            form.querySelectorAll('input[type="text"], input[type="password"]').forEach(input => {
+                input.value = ' ';
+            });
+            form.reset();
+        }
         });
-
-        form.reset();
-        
-    }
-    });
-
-</script>
-
+    </script>
 </body>
-
 </html>
 </#macro>
