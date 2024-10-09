@@ -1750,6 +1750,25 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "workflow-exhorto",
+            "ownerManagedAccess": false,
+            "displayName": "Exhortos",
+            "attributes": {
+              "menu": [
+                "true"
+              ]
+            },
+            "uris": [
+              "/api/workflow/exhorto"
+            ],
+            "scopes": [
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -1911,6 +1930,18 @@
             "config": {
               "resources": "[\"core-juzgados\"]",
               "scopes": "[\"DELETE\",\"PUT\",\"POST\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-exhorto",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-exhorto\"]",
+              "scopes": "[\"POST\"]",
               "applyPolicies": "[\"implementador-policy\"]"
             }
           },
