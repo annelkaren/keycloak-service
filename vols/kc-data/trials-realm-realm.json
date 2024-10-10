@@ -1769,6 +1769,21 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name" : "workflow-movimientos",
+            "ownerManagedAccess" : false,
+            "displayName" : "Movimientos",
+            "attributes" : { },
+            "uris" : [ 
+              "/api/workflow/movimientos/*" 
+            ],
+            "scopes" : [ 
+              {
+                "name" : "GET"
+              } 
+            ],
+            "icon_uri" : ""
           }
         ],
         "policies": [
@@ -2480,6 +2495,18 @@
               "resources": "[\"workflow-promocion\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"capturista-policy\",\"implementador-policy\"]"
+            }
+          },
+          {
+            "name" : "read-workflow-movimientos",
+            "description" : "",
+            "type" : "scope",
+            "logic" : "POSITIVE",
+            "decisionStrategy" : "AFFIRMATIVE",
+            "config" : {
+              "resources" : "[\"workflow-movimientos\"]",
+              "scopes" : "[\"GET\"]",
+              "applyPolicies" : "[\"implementador-policy\"]"
             }
           }
         ],
