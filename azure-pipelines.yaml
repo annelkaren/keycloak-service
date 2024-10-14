@@ -12,7 +12,7 @@ resources:
 variables:
   # Container registry service connection established during pipeline creation
   dockerRegistryServiceConnection: '61927f2e-b580-4647-9b3a-6b59e0eb9f32'
-  imageRepository: 'keycloakservice'
+  imageRepository: 'kccustom'
   containerRegistry: 'pjpuebla.azurecr.io'
   dockerfilePath: '**/Dockerfile'
   tag: '$(Build.BuildNumber)'
@@ -37,3 +37,38 @@ stages:
               containerRegistry: $(dockerRegistryServiceConnection)
               tags: |
                 $(tag)
+  - stage: Deploy
+    dependsOn: Build
+    jobs:
+      - deployment: Deploy_Alpha
+        condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/develop'))
+        pool:
+          vmImage: $(vmImageName)
+        environment: alpha-latest
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - script: |
+                    echo $(Build.SourcesDirectory)
+                    ls -al $(Build.SourcesDirectory)
+                  displayName: 'List directory contents'
+
+                - task: KubernetesManifest@1
+                  name: bake
+                  displayName: Kustomize
+                  inputs:
+                    action: bake
+                    renderType: kustomize
+                    containers: '$(containerRegistry)/$(imageRepository):$(tag)'
+                    kustomizationPath: '$(Build.SourcesDirectory)/kustomize/base'
+                    namespace: 'keycloak'
+
+                - task: KubernetesManifest@1
+                  displayName: Deploy
+                  inputs:
+                    action: deploy
+                    kubernetesServiceConnection: 'digitaloceancnx'
+                    namespace: 'keycloak'
+                    manifests: $(bake.manifestsBundle)

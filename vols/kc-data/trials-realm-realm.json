@@ -7,9 +7,9 @@
   "defaultSignatureAlgorithm": "RS256",
   "revokeRefreshToken": false,
   "refreshTokenMaxReuse": 0,
-  "accessTokenLifespan": 300,
+  "accessTokenLifespan": 1500,
   "accessTokenLifespanForImplicitFlow": 900,
-  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionIdleTimeout": 3000,
   "ssoSessionMaxLifespan": 36000,
   "ssoSessionIdleTimeoutRememberMe": 0,
   "ssoSessionMaxLifespanRememberMe": 0,
@@ -873,6 +873,8 @@
         ""
       ],
       "webOrigins": [
+        "https://alpha.pjptrials.link",
+        "https://latest.pjptrials.link",
         "http://localhost:8888",
         "http://localhost:3000"
       ],
@@ -1299,7 +1301,9 @@
                 "true"
               ]
             },
-            "uris": [],
+            "uris": [
+              "/api/core/usuarios/*"
+            ],
             "scopes": [
               {
                 "name": "DELETE"
@@ -2542,19 +2546,21 @@
     {
       "id": "153d740d-e1d8-4519-a8d4-edb6865429a9",
       "clientId": "trials-ui",
-      "name": "ReactApp",
-      "description": "Test de una auterizacion de login",
-      "rootUrl": "http://localhost:3000",
-      "adminUrl": "http://localhost:3000",
-      "baseUrl": "http://localhost:3000",
+      "name": "Trials React",
+      "description": "",
+      "rootUrl": "",
+      "adminUrl": "",
+      "baseUrl": "",
       "surrogateAuthRequired": false,
       "enabled": true,
       "alwaysDisplayInConsole": false,
       "clientAuthenticatorType": "client-secret",
       "redirectUris": [
-        "http://localhost:3000/*"
+        "http://localhost:3000/*",
+        "https://alpha.pjptrials.link/*"
       ],
       "webOrigins": [
+        "https://alpha.pjptrials.link",
         "http://localhost:3000"
       ],
       "notBefore": 0,
@@ -2570,6 +2576,7 @@
       "attributes": {
         "client.introspection.response.allow.jwt.claim.enabled": "false",
         "post.logout.redirect.uris": "+",
+        "login_theme": "material",
         "oauth2.device.authorization.grant.enabled": "false",
         "backchannel.logout.revoke.offline.tokens": "false",
         "use.refresh.tokens": "true",

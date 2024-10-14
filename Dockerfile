@@ -1,9 +1,9 @@
-FROM quay.io/keycloak/keycloak:25.0.4
+FROM alpine:3.20
 
-ARG BOOTSTRAP_THEME_BASE_DIRM=/opt/keycloak/themes/material
+RUN addgroup -g 1000 -S gobmx && adduser -u 1000 -S pjp -G gobmx
 
-ARG BOOTSTRAP_THEME_LOCAL_ROOT_DIRM=themes/material
+USER pjp:gobmx
+WORKDIR /opt/pjp
 
-RUN mkdir ${BOOTSTRAP_THEME_BASE_DIRM}
-
-COPY ${BOOTSTRAP_THEME_LOCAL_ROOT_DIRM} ${BOOTSTRAP_THEME_BASE_DIRM}
+COPY vols/themes themes
+COPY vols/kc-data/*.json realm/

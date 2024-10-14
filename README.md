@@ -2,13 +2,6 @@
 
 ## Getting started
 
-Para compilar los nuevos temas
-
-```shell
- podman-compose build
-```
-
-
 Usar podman y correr los servicios con docker-compose, ubicarse en la carpeta donde se encuentra el archivo compose
 
 ```shell

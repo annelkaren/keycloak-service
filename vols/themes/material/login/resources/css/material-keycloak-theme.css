@@ -16,7 +16,6 @@ body {
   background-size: cover; /* Asegura que la imagen cubra todo el fondo sin distorsionarse. */
   background-position: center; /* Centra la imagen en el fondo. */
   background-repeat: no-repeat; /* Evita que la imagen se repita. */
-  font-family: "Roboto", sans-serif; /* Aplica la fuente "Roboto" a todo el documento. */
   background-color: #636569;
 }
 
@@ -66,7 +65,7 @@ title {
   font-weight: 300;
   margin-top: 7%;
   color: #636569;
-  font-family: Geneva, Verdana;
+  font-family: Geneva, Verdana, sans-serif;;
 }
 
 #kc-form-wrapper {

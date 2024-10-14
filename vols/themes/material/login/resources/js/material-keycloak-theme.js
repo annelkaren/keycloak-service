@@ -20,8 +20,7 @@ window.onload = function() {
     );
 
     select.listen('change', function() {
-        var redirectUrl = document.querySelector('#language-picker-dropdown')
+        window.location.href = document.querySelector('#language-picker-dropdown')
             .value;
-        window.location.href = redirectUrl;
     });
 };
