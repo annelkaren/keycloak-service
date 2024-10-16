@@ -1788,6 +1788,74 @@
               } 
             ],
             "icon_uri" : ""
+          },
+          {
+            "name": "workflow-bandeja-recepcion",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-bandeja-recepcion",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/bandeja/recepcion/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "bandeja-salida",
+            "ownerManagedAccess": false,
+            "displayName": "Salida",
+            "attributes": {
+              "menu": [
+                "true"
+              ]
+            },
+            "uris": [
+              "/api/bandeja/salida/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "workflow-bandeja-salida",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-bandeja-salida",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/bandeja/salida"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "bandeja-recepcion",
+            "ownerManagedAccess": false,
+            "displayName": "Recepción",
+            "attributes": {
+              "menu": [
+                "true"
+              ]
+            },
+            "uris": [
+              "/api/bandeja/recepcion/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -2511,6 +2579,54 @@
               "resources" : "[\"workflow-movimientos\"]",
               "scopes" : "[\"GET\"]",
               "applyPolicies" : "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "read-bandeja-salida",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"bandeja-salida\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\",\"encargado-carrito-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-bandeja-recepcion",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-recepcion\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\",\"oficial_mayor-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-bandeja-salida",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-salida\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\",\"encargado-carrito-policy\"]"
+            }
+          },
+          {
+            "name": "read-bandeja-recepcion",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"bandeja-recepcion\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           }
         ],

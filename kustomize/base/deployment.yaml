@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  namespace: keycloak
+  namespace: trials
   name: keycloak-service
 spec:
   replicas: 1
@@ -64,7 +64,8 @@ spec:
             - name: KC_DB_URL
               value: "jdbc:postgresql://trials-alpha-latest.postgres.database.azure.com:5432/trialsdb"
             - name: KC_DB_SCHEMA
-              value: "keycloak2"
+              value: "keycloak-blue"
+#              value: "keycloak-green"
             - name: KC_DB_USERNAME
               valueFrom:
                 secretKeyRef:

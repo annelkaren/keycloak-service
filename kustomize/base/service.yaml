@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Service
 metadata:
-  namespace: keycloak
+  namespace: trials
   name: keycloak-service
 spec:
   ports:
