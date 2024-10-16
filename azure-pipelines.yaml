@@ -63,12 +63,12 @@ stages:
                     renderType: kustomize
                     containers: '$(containerRegistry)/$(imageRepository):$(tag)'
                     kustomizationPath: '$(Build.SourcesDirectory)/kustomize/base'
-                    namespace: 'keycloak'
+                    namespace: 'trials'
 
                 - task: KubernetesManifest@1
                   displayName: Deploy
                   inputs:
                     action: deploy
                     kubernetesServiceConnection: 'digitaloceancnx'
-                    namespace: 'keycloak'
+                    namespace: 'trials'
                     manifests: $(bake.manifestsBundle)
