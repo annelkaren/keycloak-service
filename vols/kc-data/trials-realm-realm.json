@@ -1856,6 +1856,25 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "workflow-documentos-indicadores",
+            "ownerManagedAccess": false,
+            "displayName": "Documentos Indicadores",
+            "attributes": {
+              "menu": [
+                "false"
+              ]
+            },
+            "uris": [
+              "/api/workflow/documentos/indicadores/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -2173,6 +2192,18 @@
               "resources": "[\"core-roles\"]",
               "scopes": "[\"DELETE\",\"POST\"]",
               "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-documento-indicadores",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-documentos-indicadores\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\",\"oficial_mayor-policy\"]"
             }
           },
           {
