@@ -1834,6 +1834,9 @@
             "scopes": [
               {
                 "name": "GET"
+              },
+              {
+                "name": "POST"
               }
             ],
             "icon_uri": ""
@@ -2521,6 +2524,7 @@
               "applyPolicies": "[\"capturista-policy\",\"implementador-policy\"]"
             }
           },
+          
           {
             "name": "manage-bandeja-historial",
             "description": "",
@@ -2531,6 +2535,18 @@
               "resources": "[\"bandeja-historial\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"digitalizador-policy\",\"implementador-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"capturista-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-bandeja-salida",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-salida\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
