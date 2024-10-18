@@ -1,0 +1,9 @@
+{
+  "auths": {
+    "pjpuebla.azurecr.io": {
+      "username": "pjpuebla",
+      "password": "wSzh24IHCxRX6I0hRqd4evUbg0fYH5tsb7On6Clcd5+ACRB2ZIHK",
+      "auth": "cGpwdWVibGE6d1N6aDI0SUhDeFJYNkkwaFJxZDRldlViZzBmWUg1dHNiN09uNkNsY2Q1K0FDUkIyWklISw=="
+    }
+  }
+}

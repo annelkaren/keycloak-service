@@ -1,20 +1,39 @@
-# Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+# keycloak-trials
 
-# Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+## Getting started
 
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
+Usar podman y correr los servicios con docker-compose, ubicarse en la carpeta donde se encuentra el archivo compose
 
-# Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
+```shell
+ podman-compose up -d
+```
 
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+Para detener los servicios
+
+```shell
+ podman-compose down 
+```
+
+Para borrar las bases de datos y tener una instalacion desde cero
+
+```shell
+ rm -rf vols/pg-data/* 
+```
+
+## Exportar Reino desde el contenedor
+
+- Tener corriendo el servicio de keycloak
+- Abrir un bash del contenedor
+
+```shell
+cd opt/keycloak/bin
+mkdir /tmp/kc-trials
+./kc.sh export --realm trials-realm --dir /tmp/kc-trials/ --users same_file
+```
+
+- Extraer los archivos generados dentro del contenedor a una carpeta local
+
+```shell
+podman cp keycloak_keycloak-server_1:/tmp/kc-trials/trials-realm-realm.json ./vols/kc-data
+podman cp keycloak_keycloak-server_1:/tmp/kc-trials/trials-realm-users-0.json ./vols/kc-data
+```

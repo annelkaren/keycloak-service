@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: keycloak-service
+spec:
+  replicas: 1
+  template:
+    spec:
+      serviceAccountName: build-robot
+      initContainers:
+        - name: kccustom
+          image: pjpuebla.azurecr.io/kccustom:20240918.7
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+          args:
+            - -c
+            - |
+              echo "Copiando tema..."
+              cp -R /opt/pjp/themes/material/* /opt/keycloak/themes/material &&
+              cp /opt/pjp/realm/* /opt/keycloak/data/import
+          volumeMounts:
+            - mountPath: /opt/keycloak/themes/material
+              name: theme
+            - mountPath: /opt/keycloak/data/import
+              name: realm
+      containers:
+        - name: keycloak
+          image: quay.io/keycloak/keycloak:26.0.0
+          imagePullPolicy: IfNotPresent
+          args:
+            - start
+            - --verbose
+            - --cache-stack=kubernetes
+            - --import-realm
+          envFrom:
+            - configMapRef:
+                name: keycloak-config
+          env:
+            - name: jgroups.dns.query
+              value: "keycloak-service"
+            - name: KEYCLOAK_ADMIN
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-secret
+                  key: KEYCLOAK_ADMIN
+            - name: KEYCLOAK_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-secret
+                  key: KEYCLOAK_ADMIN_PASSWORD
+            - name: KC_DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-secret
+                  key: KC_DB_USERNAME
+            - name: KC_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-secret
+                  key: KC_DB_PASSWORD
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: jgroups
+              containerPort: 7600
+          readinessProbe:
+            httpGet:
+              path: /kc/realms/master
+              port: 8080
+          volumeMounts:
+            - mountPath: /opt/keycloak/themes/material
+              name: theme
+            - mountPath: /opt/keycloak/data/import
+              name: realm
+      volumes:
+        - name: theme
+          emptyDir: { }
+        - name: realm
+          emptyDir: { }
