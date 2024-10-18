@@ -126,5 +126,5 @@ kubectl create secret generic azure-registry --from-file=.dockerconfigjson=docke
 kubectl create token -n trials build-robot
 kubectl patch serviceaccount build-robot -p '{"imagePullSecrets": [{"name": "azure-registry"}]}' -n trials
 # Luego genera un secret para keycloak con las claves de bd y super usuario
-kubectl apply -f kc-secrets.yaml
+kubectl apply -f 06-kc-secrets.yaml
 ```

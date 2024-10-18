@@ -50,10 +50,6 @@ stages:
             deploy:
               steps:
                 - checkout: self
-                - script: |
-                    echo $(Build.SourcesDirectory)
-                    ls -al $(Build.SourcesDirectory)
-                  displayName: 'List directory contents'
 
                 - task: KubernetesManifest@1
                   name: bake
@@ -69,6 +65,34 @@ stages:
                   displayName: Deploy
                   inputs:
                     action: deploy
-                    kubernetesServiceConnection: 'digitaloceancnx'
+                    kubernetesServiceConnection: 'alpha-latest-trials-1726267947420'
+                    namespace: 'trials'
+                    manifests: $(bake.manifestsBundle)
+      - deployment: Deploy_Beta
+        condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+        pool:
+          vmImage: $(vmImageName)
+        environment: beta-test
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+
+                - task: KubernetesManifest@1
+                  name: bake
+                  displayName: Kustomize
+                  inputs:
+                    action: bake
+                    renderType: kustomize
+                    containers: '$(containerRegistry)/$(imageRepository):$(tag)'
+                    kustomizationPath: '$(Build.SourcesDirectory)/kustomize/overlays/beta'
+                    namespace: 'trials'
+
+                - task: KubernetesManifest@1
+                  displayName: Deploy
+                  inputs:
+                    action: deploy
+                    kubernetesServiceConnection: 'beta-test-trials-1729214160171'
                     namespace: 'trials'
                     manifests: $(bake.manifestsBundle)
