@@ -18,3 +18,6 @@ namePrefix: pjp-
 images:
   - name: pjpuebla.azurecr.io/kccustom
     newTag: "20240918.7"
+
+patchesStrategicMerge:
+  - ingress.yaml

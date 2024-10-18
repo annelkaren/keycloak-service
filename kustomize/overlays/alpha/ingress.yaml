@@ -1,0 +1,20 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: keycloak-service-ingress
+spec:
+  rules:
+    - host: latest.pjptrials.link
+      http:
+        paths:
+          - path: /kc
+            pathType: Prefix
+            backend:
+              service:
+                name: keycloak-service
+                port:
+                  number: 80
+  tls:
+    - secretName: keycloak-service-cert
+      hosts:
+        - latest.pjptrials.link

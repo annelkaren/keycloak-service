@@ -58,7 +58,7 @@ stages:
                     action: bake
                     renderType: kustomize
                     containers: '$(containerRegistry)/$(imageRepository):$(tag)'
-                    kustomizationPath: '$(Build.SourcesDirectory)/kustomize/base'
+                    kustomizationPath: '$(Build.SourcesDirectory)/kustomize/overlays/alpha'
                     namespace: 'trials'
 
                 - task: KubernetesManifest@1
@@ -68,6 +68,7 @@ stages:
                     kubernetesServiceConnection: 'alpha-latest-trials-1726267947420'
                     namespace: 'trials'
                     manifests: $(bake.manifestsBundle)
+
       - deployment: Deploy_Beta
         condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
         pool:
