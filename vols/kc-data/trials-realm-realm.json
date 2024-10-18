@@ -1293,31 +1293,6 @@
             "icon_uri": ""
           },
           {
-            "name": "core-usuarios",
-            "ownerManagedAccess": false,
-            "displayName": "Usuarios",
-            "attributes": {
-              "menu": [
-                "true"
-              ]
-            },
-            "uris": [
-              "/api/core/usuarios/*"
-            ],
-            "scopes": [
-              {
-                "name": "DELETE"
-              },
-              {
-                "name": "GET"
-              },
-              {
-                "name": "POST"
-              }
-            ],
-            "icon_uri": ""
-          },
-          {
             "name": "core-recursos",
             "ownerManagedAccess": false,
             "displayName": "Recursos",
@@ -2138,18 +2113,6 @@
             }
           },
           {
-            "name": "read-core-usuarios",
-            "description": "",
-            "type": "scope",
-            "logic": "POSITIVE",
-            "decisionStrategy": "AFFIRMATIVE",
-            "config": {
-              "resources": "[\"core-usuarios\"]",
-              "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\"]"
-            }
-          },
-          {
             "name": "read-core-roles",
             "description": "",
             "type": "scope",
@@ -2210,17 +2173,6 @@
             }
           },
           {
-            "name": "manage-core-usuarios",
-            "description": "",
-            "type": "scope",
-            "logic": "POSITIVE",
-            "decisionStrategy": "AFFIRMATIVE",
-            "config": {
-              "resources": "[\"core-usuarios\"]",
-              "scopes": "[\"DELETE\",\"POST\"]"
-            }
-          },
-          {
             "name": "manage-core-roles",
             "description": "",
             "type": "scope",
@@ -2230,17 +2182,6 @@
               "resources": "[\"core-roles\"]",
               "scopes": "[\"DELETE\",\"POST\"]",
               "applyPolicies": "[\"implementador-policy\"]"
-            }
-          },
-          {
-            "name": "manage-core-usuarios",
-            "description": "",
-            "type": "scope",
-            "logic": "POSITIVE",
-            "decisionStrategy": "AFFIRMATIVE",
-            "config": {
-              "resources": "[\"core-usuarios\"]",
-              "scopes": "[\"DELETE\",\"POST\"]"
             }
           },
           {
