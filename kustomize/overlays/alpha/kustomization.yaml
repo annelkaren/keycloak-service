@@ -1,0 +1,26 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base
+
+namespace: trials
+
+configMapGenerator:
+  - envs:
+      - keycloak.properties
+    name: keycloak-config
+
+labels:
+  - includeSelectors: true
+    pairs:
+      app: keycloak
+
+namePrefix: pjp-
+
+images:
+  - name: pjpuebla.azurecr.io/kccustom
+    newTag: "20240918.7"
+
+patches:
+  - path: ingress.yaml

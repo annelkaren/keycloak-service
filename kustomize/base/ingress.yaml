@@ -8,10 +8,10 @@ metadata:
     cert-manager.io/cluster-issuer: letsencrypt-issuer
 spec:
   rules:
-    - host: latest.pjptrials.link
+    - host: example.com
       http:
         paths:
-          - path: /kc
+          - path: /custompath
             pathType: Prefix
             backend:
               service:
@@ -21,4 +21,4 @@ spec:
   tls:
     - secretName: keycloak-service-cert
       hosts:
-        - latest.pjptrials.link
+        - example.com
