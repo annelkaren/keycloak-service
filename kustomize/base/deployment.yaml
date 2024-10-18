@@ -1,7 +1,6 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  namespace: trials
   name: keycloak-service
 spec:
   replicas: 1
@@ -34,21 +33,12 @@ spec:
             - --verbose
             - --cache-stack=kubernetes
             - --import-realm
+          envFrom:
+            - configMapRef:
+                name: keycloak-config
           env:
-            - name: KC_HEALTH_ENABLED
-              value: "true"
             - name: jgroups.dns.query
               value: "keycloak-service"
-            - name: KC_HTTP_ENABLED
-              value: "true"
-            - name: KC_HOSTNAME_BACKCHANNEL_DYNAMIC
-              value: "true"
-            - name: KC_HOSTNAME
-              value: "https://latest.pjptrials.link/kc"
-            - name: KC_HTTP_RELATIVE_PATH
-              value: "/kc"
-            - name: KC_PROXY_HEADERS
-              value: "xforwarded"
             - name: KEYCLOAK_ADMIN
               valueFrom:
                 secretKeyRef:
@@ -59,13 +49,6 @@ spec:
                 secretKeyRef:
                   name: keycloak-secret
                   key: KEYCLOAK_ADMIN_PASSWORD
-            - name: KC_DB
-              value: "postgres"
-            - name: KC_DB_URL
-              value: "jdbc:postgresql://trials-alpha-latest.postgres.database.azure.com:5432/trialsdb"
-            - name: KC_DB_SCHEMA
-              value: "keycloak-blue"
-#              value: "keycloak-green"
             - name: KC_DB_USERNAME
               valueFrom:
                 secretKeyRef:
