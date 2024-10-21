@@ -11,6 +11,11 @@ configMapGenerator:
       - keycloak.properties
     name: keycloak-config
 
+secretGenerator:
+  - envs:
+      - keycloak-secrets.properties
+    name: keycloak-secret
+
 labels:
   - includeSelectors: true
     pairs:
