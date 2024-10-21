@@ -9,7 +9,7 @@ spec:
       serviceAccountName: build-robot
       initContainers:
         - name: kccustom
-          image: pjpuebla.azurecr.io/kccustom:20240918.7
+          image: pjpuebla.azurecr.io/kccustom:0.0.1
           imagePullPolicy: IfNotPresent
           command:
             - sh
