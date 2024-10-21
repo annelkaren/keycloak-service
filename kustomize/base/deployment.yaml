@@ -4,6 +4,7 @@ metadata:
   name: keycloak-service
 spec:
   replicas: 1
+  selector: { }
   template:
     spec:
       serviceAccountName: build-robot
