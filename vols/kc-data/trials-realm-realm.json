@@ -873,6 +873,8 @@
         ""
       ],
       "webOrigins": [
+        "https://beta.pjptrials.link",
+        "https://test.pjptrials.link",
         "https://alpha.pjptrials.link",
         "https://latest.pjptrials.link",
         "http://localhost:8888",
@@ -2661,9 +2663,11 @@
       "clientAuthenticatorType": "client-secret",
       "redirectUris": [
         "http://localhost:3000/*",
-        "https://alpha.pjptrials.link/*"
+        "https://alpha.pjptrials.link/*",
+        "https://beta.pjptrials.link/*"
       ],
       "webOrigins": [
+        "https://beta.pjptrials.link",
         "https://alpha.pjptrials.link",
         "http://localhost:3000"
       ],
