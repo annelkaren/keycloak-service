@@ -55,7 +55,11 @@
         "composite": false,
         "clientRole": false,
         "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
-        "attributes": {}
+        "attributes": {
+          "client-role": [
+            "true"
+          ]
+        }
       },
       {
         "id": "bf3221b6-834d-454a-9a6d-4e175d784046",
@@ -116,7 +120,11 @@
         "composite": false,
         "clientRole": false,
         "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
-        "attributes": {}
+        "attributes": {
+          "client-role": [
+            "true"
+          ]
+        }
       },
       {
         "id": "7baa2942-2d00-442d-ab73-b291470bd033",
@@ -138,7 +146,11 @@
         "composite": false,
         "clientRole": false,
         "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
-        "attributes": {}
+        "attributes": {
+          "client-role": [
+            "true"
+          ]
+        }
       },
       {
         "id": "5837c55a-aa6e-45ae-b5db-6aa5508acbad",
@@ -160,7 +172,11 @@
         "composite": false,
         "clientRole": false,
         "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
-        "attributes": {}
+        "attributes": {
+          "client-role": [
+            "true"
+          ]
+        }
       }
     ],
     "client": {
@@ -1762,7 +1778,10 @@
             "scopes" : [ 
               {
                 "name" : "GET"
-              } 
+              },
+              {
+                "name": "POST"
+              }
             ],
             "icon_uri" : ""
           },
@@ -1848,6 +1867,62 @@
             },
             "uris": [
               "/api/workflow/documentos/indicadores/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "workflow-oficios",
+            "ownerManagedAccess": false,
+            "displayName": "Oficio",
+            "attributes": {
+              "menu": [
+                "true"
+              ]
+            },
+            "uris": [
+              "/api/workflow/oficio/*"
+            ],
+            "scopes": [
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "bandeja-asignados",
+            "ownerManagedAccess": false,
+            "displayName": "Asignados",
+            "attributes": {
+              "menu": [
+                "true"
+              ],
+              "parent": [
+                "bandeja"
+              ]
+            },
+            "uris": [
+              "/api/bandeja/asignados"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "workflow-bandeja-asignados",
+            "ownerManagedAccess": false,
+            "displayName": "bandeja-asignados",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/bandeja/asignados"
             ],
             "scopes": [
               {
@@ -2593,6 +2668,18 @@
               "resources": "[\"workflow-bandeja-recepcion\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"implementador-policy\",\"oficial_mayor-policy\"]"
+            } 
+          },
+          {
+            "name": "manage-workflow-movimientos",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-movimientos\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"oficial_mayor-policy\",\"implementador-policy\"]"
             }
           },
           {
@@ -2617,6 +2704,42 @@
               "resources": "[\"bandeja-recepcion\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-oficios",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-oficios\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "read-bandeja-asignados",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"bandeja-asignados\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\",\"secretario-policy\",\"juez-policy\",\"oficial_mayor-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-bandeja-asignados",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-asignados\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\",\"secretario-policy\",\"juez-policy\",\"oficial_mayor-policy\"]"
             }
           }
         ],
