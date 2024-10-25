@@ -1930,6 +1930,55 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "bandeja-oficios",
+            "ownerManagedAccess": false,
+            "displayName": "Oficios",
+            "attributes": {
+              "menu": [
+                "true"
+              ]
+            },
+            "uris": [
+              "/api/bandeja/oficios/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "workflow-bandeja-oficios",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-bandeja-oficios",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/bandeja/oficios"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "workflow-bandeja-oficio",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-bandeja-oficio",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/bandeja/oficio/{id}"
+            ],
+            "scopes": [
+              {
+                "name": "PATCH"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -2719,6 +2768,30 @@
             }
           },
           {
+            "name": "manage-workflow-oficios",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-oficios\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-bandeja-oficio",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-oficio\"]",
+              "scopes": "[\"PATCH\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
             "name": "read-bandeja-asignados",
             "description": "",
             "type": "scope",
@@ -2740,6 +2813,18 @@
               "resources": "[\"workflow-bandeja-asignados\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"implementador-policy\",\"secretario-policy\",\"juez-policy\",\"oficial_mayor-policy\"]"
+            }
+          },
+          {
+            "name": "read-bandeja-oficios",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"bandeja-oficios\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           }
         ],
