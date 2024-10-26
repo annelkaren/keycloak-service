@@ -1876,6 +1876,30 @@
             "icon_uri": ""
           },
           {
+            "name": "workflow-documentoContenido",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-documentoContenido",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/documentoContenido/*"
+            ],
+            "scopes": [
+              {
+                "name": "PATCH"
+              },
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              },
+              {
+                "name": "PUT"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "workflow-oficios",
             "ownerManagedAccess": false,
             "displayName": "Oficio",
@@ -2248,6 +2272,18 @@
               "resources": "[\"core-roles\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-documentoContenido",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-documentoContenido\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\",\"secretario-policy\"]"
             }
           },
           {
@@ -2789,6 +2825,18 @@
               "resources": "[\"workflow-bandeja-oficio\"]",
               "scopes": "[\"PATCH\"]",
               "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-documentoContenido",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-documentoContenido\"]",
+              "scopes": "[\"POST\",\"PATCH\",\"PUT\"]",
+              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\"]"
             }
           },
           {
