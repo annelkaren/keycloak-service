@@ -1796,6 +1796,9 @@
             "scopes": [
               {
                 "name": "GET"
+              },
+              {
+                "name": "POST"
               }
             ],
             "icon_uri": ""
@@ -1976,6 +1979,25 @@
             "scopes": [
               {
                 "name": "PATCH"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "core-conceptos",
+            "ownerManagedAccess": false,
+            "displayName": "Conceptos",
+            "attributes": {
+              "menu": [
+                "false"
+              ]
+            },
+            "uris": [
+              "/api/core/conceptos/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
               }
             ],
             "icon_uri": ""
@@ -2296,6 +2318,30 @@
               "resources": "[\"workflow-documentos-indicadores\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"implementador-policy\",\"oficial_mayor-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-conceptos",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-conceptos\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-bandeja-recepcion",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-recepcion\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
