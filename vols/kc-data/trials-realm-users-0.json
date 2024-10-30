@@ -23,7 +23,7 @@
     } ],
     "disableableCredentialTypes" : [ ],
     "requiredActions" : [ ],
-    "realmRoles" : [ "default-roles-trials-realm", "IMPLEMENTADOR" ],
+    "realmRoles" : [ "default-roles-trials-realm", "ADMINISTRADOR_JUZGADO" ],
     "notBefore" : 0,
     "groups" : [ ]
   }, {
@@ -75,6 +75,32 @@
     "disableableCredentialTypes" : [ ],
     "requiredActions" : [ ],
     "realmRoles" : [ "SECRETARIO", "default-roles-trials-realm" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "cacf013c-6fde-441a-a896-2249e6d6a73e",
+    "username" : "capturista",
+    "firstName" : "Norma",
+    "lastName" : "Capturista",
+    "email" : "capturista@capturista.dev",
+    "emailVerified" : false,
+    "attributes" : {
+      "locale" : [ "es" ]
+    },
+    "createdTimestamp" : 1730269085951,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "b12835e4-a91a-49d3-90dc-28ae17d81d33",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1730269126826,
+      "secretData" : "{\"value\":\"dqWLwxxsg7hUcfIFBTgBHzi1459g0A8b+/mPmtMi/ws=\",\"salt\":\"ZgZk30tNcAtzAltVDH7OBw==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-trials-realm", "CAPTURISTA" ],
     "notBefore" : 0,
     "groups" : [ ]
   }, {
