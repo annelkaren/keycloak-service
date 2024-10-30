@@ -49,7 +49,7 @@
     } ],
     "disableableCredentialTypes" : [ ],
     "requiredActions" : [ ],
-    "realmRoles" : [ "default-roles-trials-realm", "IMPLEMENTADOR", "JUEZ" ],
+    "realmRoles" : [ "default-roles-trials-realm", "IMPLEMENTADOR" ],
     "notBefore" : 0,
     "groups" : [ ]
   }, {

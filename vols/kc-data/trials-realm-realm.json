@@ -1751,7 +1751,7 @@
           {
             "name": "workflow-exhorto",
             "ownerManagedAccess": false,
-            "displayName": "Exhortos",
+            "displayName": "Exhorto",
             "attributes": {
               "menu": [
                 "true"
@@ -2114,7 +2114,7 @@
             "config": {
               "resources": "[\"core-juzgados\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"secretario-policy\",\"implementador-policy\",\"juez-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2198,7 +2198,7 @@
             "config": {
               "resources": "[\"workflow-exhorto\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"implementador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           },
           {
@@ -2305,7 +2305,7 @@
             "config": {
               "resources": "[\"workflow-documentoContenido\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\",\"secretario-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"secretario-policy\"]"
             }
           },
           {
@@ -2353,7 +2353,7 @@
             "config": {
               "resources": "[\"workflow-documentos-indicadores\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\",\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"oficial_mayor-policy\"]"
             }
           },
           {
@@ -2377,7 +2377,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-recepcion\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"implementador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           },
           {
@@ -2401,7 +2401,7 @@
             "config": {
               "resources": "[\"workflow-apelacion\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"implementador-policy\",\"oficial_mayor-policy\",\"capturista-policy\"]"
+              "applyPolicies": "[\"oficial_mayor-policy\",\"capturista-policy\"]"
             }
           },
           {
@@ -2450,7 +2450,7 @@
             "config": {
               "resources": "[\"core-tipojuicio\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\",\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2462,7 +2462,7 @@
             "config": {
               "resources": "[\"core-tipojuicio\"]",
               "scopes": "[\"PUT\",\"POST\",\"DELETE\"]",
-              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\",\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2509,7 +2509,7 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"core-bloques\"]",
-              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\"]",
+              "applyPolicies": "[\"implementador-policy\"]",
               "scopes": "[\"GET\"]"
             }
           },
@@ -2546,7 +2546,7 @@
             "config": {
               "resources": "[\"workflow-demanda\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"implementador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           },
           {
@@ -2558,7 +2558,7 @@
             "config": {
               "resources": "[\"sello\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           },
           {
@@ -2570,7 +2570,7 @@
             "config": {
               "resources": "[\"caratula\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           },
           {
@@ -2582,7 +2582,7 @@
             "config": {
               "resources": "[\"bandeja-entrada\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           },
           {
@@ -2592,8 +2592,9 @@
             "logic": "POSITIVE",
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
+              "resources": "[\"workflow-digitalizacion\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           },
           {
@@ -2605,7 +2606,7 @@
             "config": {
               "resources": "[\"workflow-digitalizacion\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"capturista-policy\",\"implementador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           },
           {
@@ -2617,7 +2618,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-entrada\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           },
           {
@@ -2629,7 +2630,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-status\"]",
               "scopes": "[\"PATCH\"]",
-              "applyPolicies": "[\"implementador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           },
           {
@@ -2641,11 +2642,11 @@
             "config": {
               "resources": "[\"core-instituciones\"]",
               "scopes": "[\"POST\",\"PUT\",\"DELETE\"]",
-              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
-            "name": "read-instituciones",
+            "name": "read-core-instituciones",
             "description": "",
             "type": "scope",
             "logic": "POSITIVE",
@@ -2653,7 +2654,7 @@
             "config": {
               "resources": "[\"core-instituciones\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2665,7 +2666,7 @@
             "config": {
               "resources": "[\"workflow-editar-demandas\"]",
               "scopes": "[\"PATCH\"]",
-              "applyPolicies": "[\"implementador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           },
           {
@@ -2677,7 +2678,7 @@
             "config": {
               "resources": "[\"workflow-obtener-demanda\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           },
           {
@@ -2689,7 +2690,7 @@
             "config": {
               "resources": "[\"core-bloques\"]",
               "scopes": "[\"POST\",\"DELETE\",\"PUT\"]",
-              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2701,7 +2702,7 @@
             "config": {
               "resources": "[\"workflow-carpeta\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\",\"implementador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           },
           
@@ -2714,7 +2715,7 @@
             "config": {
               "resources": "[\"bandeja-historial\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"digitalizador-policy\",\"implementador-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"capturista-policy\"]"
+              "applyPolicies": "[\"digitalizador-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"capturista-policy\"]"
             }
           },
           {
@@ -2726,7 +2727,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-salida\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"implementador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           },
           {
@@ -2738,7 +2739,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-historial\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"digitalizador-policy\",\"implementador-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"capturista-policy\"]"
+              "applyPolicies": "[\"digitalizador-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"capturista-policy\"]"
             }
           },
           {
@@ -2750,7 +2751,7 @@
             "config": {
               "resources": "[\"workflow-documentos\"]",
               "scopes": "[\"PUT\",\"POST\",\"DELETE\"]",
-              "applyPolicies": "[\"capturista-policy\",\"implementador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           },
           {
@@ -2762,7 +2763,7 @@
             "config": {
               "resources": "[\"workflow-promocion\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\",\"implementador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           },
           {
@@ -2774,7 +2775,7 @@
             "config" : {
               "resources" : "[\"workflow-movimientos\"]",
               "scopes" : "[\"GET\"]",
-              "applyPolicies" : "[\"implementador-policy\"]"
+              "applyPolicies" : "[\"capturista-policy\"]"
             }
           },
           {
@@ -2786,7 +2787,7 @@
             "config": {
               "resources": "[\"bandeja-salida\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\",\"encargado-carrito-policy\"]"
+              "applyPolicies": "[\"encargado-carrito-policy\"]"
             }
           },
           {
@@ -2798,7 +2799,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-recepcion\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\",\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"oficial_mayor-policy\"]"
             } 
           },
           {
@@ -2810,7 +2811,7 @@
             "config": {
               "resources": "[\"workflow-movimientos\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"oficial_mayor-policy\",\"implementador-policy\"]"
+              "applyPolicies": "[\"oficial_mayor-policy\"]"
             }
           },
           {
@@ -2822,7 +2823,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-salida\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\",\"encargado-carrito-policy\"]"
+              "applyPolicies": "[\"encargado-carrito-policy\"]"
             }
           },
           {
@@ -2834,7 +2835,7 @@
             "config": {
               "resources": "[\"bandeja-recepcion\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           },
           {
@@ -2846,7 +2847,7 @@
             "config": {
               "resources": "[\"workflow-oficios\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"implementador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           },
           {
@@ -2858,7 +2859,7 @@
             "config": {
               "resources": "[\"workflow-oficios\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"implementador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           },
           {
@@ -2870,7 +2871,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-oficio\"]",
               "scopes": "[\"PATCH\"]",
-              "applyPolicies": "[\"implementador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           },
           {
@@ -2882,7 +2883,7 @@
             "config": {
               "resources": "[\"workflow-documentoContenido\"]",
               "scopes": "[\"POST\",\"PATCH\",\"PUT\"]",
-              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\"]"
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           },
           {
@@ -2894,7 +2895,7 @@
             "config": {
               "resources": "[\"bandeja-asignados\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\",\"secretario-policy\",\"juez-policy\",\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"secretario-policy\",\"juez-policy\",\"oficial_mayor-policy\"]"
             }
           },
           {
@@ -2906,7 +2907,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-asignados\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\",\"secretario-policy\",\"juez-policy\",\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"secretario-policy\",\"juez-policy\",\"oficial_mayor-policy\"]"
             }
           },
           {
@@ -2918,7 +2919,7 @@
             "config": {
               "resources": "[\"bandeja-oficios\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           }
         ],
