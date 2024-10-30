@@ -2413,7 +2413,7 @@
             "config": {
               "resources": "[\"core-recursos\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\",\"admin-juzgado-policy\",\"capturista-policy\"]"
+              "applyPolicies": "[\"implementador-policy\",\"admin-juzgado-policy\",\"capturista-policy\",\"digitalizador-policy\"]"
             }
           },
           {
@@ -2558,7 +2558,7 @@
             "config": {
               "resources": "[\"sello\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"digitalizador-policy\"]"
             }
           },
           {
@@ -2582,7 +2582,7 @@
             "config": {
               "resources": "[\"bandeja-entrada\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"digitalizador-policy\"]"
             }
           },
           {
@@ -2594,7 +2594,7 @@
             "config": {
               "resources": "[\"workflow-digitalizacion\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"encargado-carrito-policy\"]"
+              "applyPolicies": "[\"digitalizador-policy\"]"
             }
           },
           {
@@ -2606,7 +2606,7 @@
             "config": {
               "resources": "[\"workflow-digitalizacion\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"encargado-carrito-policy\"]"
+              "applyPolicies": "[\"digitalizador-policy\"]"
             }
           },
           {
@@ -2618,7 +2618,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-entrada\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"digitalizador-policy\",\"digitalizador-policy\"]"
             }
           },
           {
@@ -2642,7 +2642,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-status\"]",
               "scopes": "[\"PATCH\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"digitalizador-policy\"]"
             }
           },
           {
