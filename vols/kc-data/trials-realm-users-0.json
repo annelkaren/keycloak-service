@@ -53,6 +53,58 @@
     "notBefore" : 0,
     "groups" : [ ]
   }, {
+    "id" : "9f2cc20e-20f8-4384-b793-6c972b88ea47",
+    "username" : "digitalizador",
+    "firstName" : "Ernesto",
+    "lastName" : "Digitalizador",
+    "email" : "digitalizador@digitalizador.dev",
+    "emailVerified" : false,
+    "attributes" : {
+      "locale" : [ "es" ]
+    },
+    "createdTimestamp" : 1730295774804,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "1bf06f46-3df1-4518-8521-431c51142f88",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1730295797386,
+      "secretData" : "{\"value\":\"68vjWpO/l+7+3MfnlYTiz/wpRWicvapW40nAXBA148c=\",\"salt\":\"oABBbAQNEaODLjWs0zgeDw==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-trials-realm", "DIGITALIZADOR" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "b844a63e-be3a-44d2-941e-354588882cbf",
+    "username" : "carrito",
+    "firstName" : "Isabel",
+    "lastName" : "Carrito",
+    "email" : "carrito@carrito.dev",
+    "emailVerified" : false,
+    "attributes" : {
+      "locale" : [ "es" ]
+    },
+    "createdTimestamp" : 1730300698294,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "a7c6e2ac-da5a-4273-ae38-b2b9a0d6d757",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1730300721140,
+      "secretData" : "{\"value\":\"0wRPa/444s9ZlzyKQOoM+mbEn7pAMtsSCNniFGjqI48=\",\"salt\":\"HCywZ73B7Zk8IKs9cQf9sA==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-trials-realm", "ENCARGADO_CARRITO" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
     "id" : "922bbb44-be9c-44f3-9f95-8ac230ee39b3",
     "username" : "julitodiaz",
     "firstName" : "Julito",
