@@ -127,19 +127,6 @@
         }
       },
       {
-        "id": "25d3f2b8-3562-4b12-8bd6-4033aabf3b64",
-        "name": "ADMINISTRADOR_JUZGADO",
-        "description": "Administrador de juzgado",
-        "composite": false,
-        "clientRole": false,
-        "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
-        "attributes": {
-          "client-role": [
-            "true"
-          ]
-        }
-      },
-      {
         "id": "7baa2942-2d00-442d-ab73-b291470bd033",
         "name": "IMPLEMENTADOR",
         "description": "Implementador",
@@ -1657,6 +1644,9 @@
             "scopes": [
               {
                 "name": "GET"
+              },
+              {
+                "name": "POST"
               }
             ],
             "icon_uri": ""
@@ -1698,7 +1688,7 @@
           {
             "name": "workflow-apelacion",
             "ownerManagedAccess": false,
-            "displayName": "Apelación",
+            "displayName": "Apelacion",
             "attributes": {
               "menu": [
                 "true"
@@ -1764,7 +1754,7 @@
           {
             "name": "workflow-exhorto",
             "ownerManagedAccess": false,
-            "displayName": "Exhorto",
+            "displayName": "Exhortos",
             "attributes": {
               "menu": [
                 "true"
@@ -2086,17 +2076,6 @@
             }
           },
           {
-            "name": "admin-juzgado-policy",
-            "description": "",
-            "type": "role",
-            "logic": "POSITIVE",
-            "decisionStrategy": "UNANIMOUS",
-            "config": {
-              "fetchRoles": "false",
-              "roles": "[{\"id\":\"ADMINISTRADOR_JUZGADO\",\"required\":false}]"
-            }
-          },
-          {
             "name": "oficial_mayor-policy",
             "description": "",
             "type": "role",
@@ -2138,7 +2117,7 @@
             "config": {
               "resources": "[\"core-juzgados\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\",\"admin-juzgado-policy\",\"capturista-policy\"]"
+              "applyPolicies": "[\"secretario-policy\",\"implementador-policy\",\"juez-policy\"]"
             }
           },
           {
@@ -2150,7 +2129,7 @@
             "config": {
               "resources": "[\"core-escolaridad\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\",\"admin-juzgado-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2186,7 +2165,7 @@
             "config": {
               "resources": "[\"core-estadocivil\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\",\"admin-juzgado-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2222,7 +2201,7 @@
             "config": {
               "resources": "[\"workflow-exhorto\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2233,7 +2212,7 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"core-estados\"]",
-              "applyPolicies": "[\"implementador-policy\",\"admin-juzgado-policy\",\"capturista-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2245,7 +2224,7 @@
             "config": {
               "resources": "[\"core-personas\"]",
               "scopes": "[\"DELETE\",\"PUT\",\"POST\"]",
-              "applyPolicies": "[\"implementador-policy\",\"admin-juzgado-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2257,7 +2236,7 @@
             "config": {
               "resources": "[\"core-personas\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\",\"admin-juzgado-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2293,7 +2272,7 @@
             "config": {
               "resources": "[\"core-oficialias\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\",\"admin-juzgado-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2317,7 +2296,7 @@
             "config": {
               "resources": "[\"core-roles\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\",\"admin-juzgado-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2329,7 +2308,7 @@
             "config": {
               "resources": "[\"workflow-documentoContenido\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\",\"secretario-policy\"]"
+              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\",\"secretario-policy\"]"
             }
           },
           {
@@ -2357,6 +2336,30 @@
             }
           },
           {
+            "name": "manage-core-roles",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-roles\"]",
+              "scopes": "[\"DELETE\",\"POST\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-carpeta",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-carpeta\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
             "name": "manage-workflow-documento-indicadores",
             "description": "",
             "type": "scope",
@@ -2365,7 +2368,7 @@
             "config": {
               "resources": "[\"workflow-documentos-indicadores\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"implementador-policy\",\"oficial_mayor-policy\"]"
             }
           },
           {
@@ -2389,7 +2392,19 @@
             "config": {
               "resources": "[\"workflow-bandeja-recepcion\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-core-roles",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-roles\"]",
+              "scopes": "[\"DELETE\",\"POST\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2401,7 +2416,7 @@
             "config": {
               "resources": "[\"workflow-apelacion\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"oficial_mayor-policy\",\"capturista-policy\"]"
+              "applyPolicies": "[\"implementador-policy\",\"oficial_mayor-policy\",\"capturista-policy\"]"
             }
           },
           {
@@ -2413,7 +2428,7 @@
             "config": {
               "resources": "[\"core-recursos\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\",\"admin-juzgado-policy\",\"capturista-policy\",\"digitalizador-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2450,7 +2465,7 @@
             "config": {
               "resources": "[\"core-tipojuicio\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\"]"
+              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\",\"oficial_mayor-policy\"]"
             }
           },
           {
@@ -2462,7 +2477,7 @@
             "config": {
               "resources": "[\"core-tipojuicio\"]",
               "scopes": "[\"PUT\",\"POST\",\"DELETE\"]",
-              "applyPolicies": "[\"implementador-policy\"]"
+              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\",\"oficial_mayor-policy\"]"
             }
           },
           {
@@ -2474,7 +2489,7 @@
             "config": {
               "resources": "[\"core-sedes\"]",
               "scopes": "[\"DELETE\",\"POST\",\"PUT\"]",
-              "applyPolicies": "[\"implementador-policy\",\"admin-juzgado-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2486,7 +2501,7 @@
             "config": {
               "resources": "[\"core-sedes\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\",\"admin-juzgado-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2498,7 +2513,7 @@
             "config": {
               "resources": "[\"core-salas\"]",
               "scopes": "[\"PUT\",\"DELETE\",\"POST\"]",
-              "applyPolicies": "[\"implementador-policy\",\"admin-juzgado-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2509,7 +2524,7 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"core-bloques\"]",
-              "applyPolicies": "[\"implementador-policy\",\"admin-juzgado-policy\"]",
+              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\"]",
               "scopes": "[\"GET\"]"
             }
           },
@@ -2522,7 +2537,7 @@
             "config": {
               "resources": "[\"core-salas\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\",\"admin-juzgado-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2534,7 +2549,7 @@
             "config": {
               "resources": "[\"core-distritos\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\",\"admin-juzgado-policy\",\"capturista-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2546,7 +2561,7 @@
             "config": {
               "resources": "[\"workflow-demanda\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2558,7 +2573,7 @@
             "config": {
               "resources": "[\"sello\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\",\"digitalizador-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2570,7 +2585,7 @@
             "config": {
               "resources": "[\"caratula\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2582,7 +2597,7 @@
             "config": {
               "resources": "[\"bandeja-entrada\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\",\"digitalizador-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2592,9 +2607,8 @@
             "logic": "POSITIVE",
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
-              "resources": "[\"workflow-digitalizacion\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"digitalizador-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2606,7 +2620,7 @@
             "config": {
               "resources": "[\"workflow-digitalizacion\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"digitalizador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"implementador-policy\"]"
             }
           },
           {
@@ -2618,19 +2632,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-entrada\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\",\"digitalizador-policy\",\"digitalizador-policy\"]"
-            }
-          },
-          {
-            "name": "read-workflow-bandeja-oficios",
-            "description": "",
-            "type": "scope",
-            "logic": "POSITIVE",
-            "decisionStrategy": "AFFIRMATIVE",
-            "config": {
-              "resources": "[\"workflow-bandeja-oficios\"]",
-              "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2642,7 +2644,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-status\"]",
               "scopes": "[\"PATCH\"]",
-              "applyPolicies": "[\"capturista-policy\",\"digitalizador-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2654,11 +2656,11 @@
             "config": {
               "resources": "[\"core-instituciones\"]",
               "scopes": "[\"POST\",\"PUT\",\"DELETE\"]",
-              "applyPolicies": "[\"implementador-policy\",\"admin-juzgado-policy\",\"capturista-policy\"]"
+              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\"]"
             }
           },
           {
-            "name": "read-core-instituciones",
+            "name": "read-instituciones",
             "description": "",
             "type": "scope",
             "logic": "POSITIVE",
@@ -2666,7 +2668,7 @@
             "config": {
               "resources": "[\"core-instituciones\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"implementador-policy\",\"admin-juzgado-policy\",\"capturista-policy\"]"
+              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\"]"
             }
           },
           {
@@ -2678,7 +2680,7 @@
             "config": {
               "resources": "[\"workflow-editar-demandas\"]",
               "scopes": "[\"PATCH\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2690,7 +2692,7 @@
             "config": {
               "resources": "[\"workflow-obtener-demanda\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2702,7 +2704,7 @@
             "config": {
               "resources": "[\"core-bloques\"]",
               "scopes": "[\"POST\",\"DELETE\",\"PUT\"]",
-              "applyPolicies": "[\"implementador-policy\",\"admin-juzgado-policy\"]"
+              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\"]"
             }
           },
           {
@@ -2714,7 +2716,7 @@
             "config": {
               "resources": "[\"workflow-carpeta\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"implementador-policy\"]"
             }
           },
           
@@ -2727,7 +2729,7 @@
             "config": {
               "resources": "[\"bandeja-historial\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"digitalizador-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"capturista-policy\",\"implementador-policy\",\"admin-juzgado-policy\"]"
+              "applyPolicies": "[\"digitalizador-policy\",\"implementador-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"capturista-policy\"]"
             }
           },
           {
@@ -2739,7 +2741,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-salida\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2751,7 +2753,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-historial\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"digitalizador-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"capturista-policy\",\"implementador-policy\",\"admin-juzgado-policy\"]"
+              "applyPolicies": "[\"digitalizador-policy\",\"implementador-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"capturista-policy\"]"
             }
           },
           {
@@ -2763,7 +2765,7 @@
             "config": {
               "resources": "[\"workflow-documentos\"]",
               "scopes": "[\"PUT\",\"POST\",\"DELETE\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"implementador-policy\"]"
             }
           },
           {
@@ -2775,7 +2777,7 @@
             "config": {
               "resources": "[\"workflow-promocion\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"implementador-policy\"]"
             }
           },
           {
@@ -2787,7 +2789,7 @@
             "config" : {
               "resources" : "[\"workflow-movimientos\"]",
               "scopes" : "[\"GET\"]",
-              "applyPolicies" : "[\"capturista-policy\"]"
+              "applyPolicies" : "[\"implementador-policy\"]"
             }
           },
           {
@@ -2799,7 +2801,7 @@
             "config": {
               "resources": "[\"bandeja-salida\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"encargado-carrito-policy\"]"
+              "applyPolicies": "[\"implementador-policy\",\"encargado-carrito-policy\"]"
             }
           },
           {
@@ -2811,7 +2813,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-recepcion\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"implementador-policy\",\"oficial_mayor-policy\"]"
             } 
           },
           {
@@ -2823,7 +2825,7 @@
             "config": {
               "resources": "[\"workflow-movimientos\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"oficial_mayor-policy\",\"implementador-policy\"]"
             }
           },
           {
@@ -2835,7 +2837,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-salida\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"encargado-carrito-policy\"]"
+              "applyPolicies": "[\"implementador-policy\",\"encargado-carrito-policy\"]"
             }
           },
           {
@@ -2847,7 +2849,7 @@
             "config": {
               "resources": "[\"bandeja-recepcion\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2859,7 +2861,19 @@
             "config": {
               "resources": "[\"workflow-oficios\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-oficios",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-oficios\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2871,7 +2885,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-oficio\"]",
               "scopes": "[\"PATCH\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
@@ -2883,7 +2897,7 @@
             "config": {
               "resources": "[\"workflow-documentoContenido\"]",
               "scopes": "[\"POST\",\"PATCH\",\"PUT\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"implementador-policy\",\"capturista-policy\"]"
             }
           },
           {
@@ -2895,7 +2909,7 @@
             "config": {
               "resources": "[\"bandeja-asignados\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"secretario-policy\",\"juez-policy\",\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"implementador-policy\",\"secretario-policy\",\"juez-policy\",\"oficial_mayor-policy\"]"
             }
           },
           {
@@ -2907,7 +2921,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-asignados\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"secretario-policy\",\"juez-policy\",\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"implementador-policy\",\"secretario-policy\",\"juez-policy\",\"oficial_mayor-policy\"]"
             }
           },
           {
@@ -2919,7 +2933,7 @@
             "config": {
               "resources": "[\"bandeja-oficios\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           }
         ],
