@@ -1644,6 +1644,9 @@
             "scopes": [
               {
                 "name": "GET"
+              },
+              {
+                "name": "POST"
               }
             ],
             "icon_uri": ""
@@ -2341,6 +2344,18 @@
             "config": {
               "resources": "[\"core-roles\"]",
               "scopes": "[\"DELETE\",\"POST\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-carpeta",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-carpeta\"]",
+              "scopes": "[\"POST\"]",
               "applyPolicies": "[\"implementador-policy\"]"
             }
           },
