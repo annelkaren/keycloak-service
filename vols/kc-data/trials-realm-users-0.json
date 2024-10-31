@@ -53,6 +53,32 @@
     "notBefore" : 0,
     "groups" : [ ]
   }, {
+    "id" : "be3f9af7-b332-4002-8ff8-4555aa767981",
+    "username" : "oficialmayor",
+    "firstName" : "Santiago",
+    "lastName" : "Oficial Mayor",
+    "email" : "oficial@oficial.dev",
+    "emailVerified" : false,
+    "attributes" : {
+      "locale" : [ "es" ]
+    },
+    "createdTimestamp" : 1730350221555,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "d574e3aa-e3ed-40db-b3fc-15bc9b5c888b",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1730350242543,
+      "secretData" : "{\"value\":\"a8g3Rl+F/90Dtd+mMqHGJ4QB2uBH/hvyJ6l5jhm+VEQ=\",\"salt\":\"To6HFrIrnOkfcUjaN17F1Q==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "OFICIAL_MAYOR", "default-roles-trials-realm" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
     "id" : "9f2cc20e-20f8-4384-b793-6c972b88ea47",
     "username" : "digitalizador",
     "firstName" : "Ernesto",
