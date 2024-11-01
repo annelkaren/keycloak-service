@@ -1527,7 +1527,25 @@
               }
             ],
             "icon_uri": ""
-          }, 
+          },
+          {
+            "name": "workflow-documentoDetalle",
+            "ownerManagedAccess": false,
+            "displayName": "documentoDetalle",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/documentoDetalle/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
+          },
           {
             "name": "core-digitalizacion",
             "ownerManagedAccess": false,
@@ -2432,6 +2450,18 @@
             }
           },
           {
+            "name": "manage-workflow-documentoDetalle",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-documentoDetalle\"]",
+              "scopes": "[\"POST\",\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor-policy\",\"capturista-policy\"]"
+            }
+          },
+          {
             "name": "manage-workflow-documento-indicadores",
             "description": "",
             "type": "scope",
@@ -2705,7 +2735,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-oficios\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\"]"
             }
           },
           {
@@ -2994,7 +3024,7 @@
             "config": {
               "resources": "[\"bandeja-oficios\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\"]"
             }
           }
         ],
