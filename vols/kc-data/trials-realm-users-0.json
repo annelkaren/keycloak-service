@@ -23,7 +23,7 @@
     } ],
     "disableableCredentialTypes" : [ ],
     "requiredActions" : [ ],
-    "realmRoles" : [ "default-roles-trials-realm", "IMPLEMENTADOR" ],
+    "realmRoles" : [ "default-roles-trials-realm", "ADMINISTRADOR_JUZGADO" ],
     "notBefore" : 0,
     "groups" : [ ]
   }, {
@@ -49,7 +49,163 @@
     } ],
     "disableableCredentialTypes" : [ ],
     "requiredActions" : [ ],
-    "realmRoles" : [ "default-roles-trials-realm", "IMPLEMENTADOR", "JUEZ" ],
+    "realmRoles" : [ "default-roles-trials-realm", "ADMINISTRADOR" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "be3f9af7-b332-4002-8ff8-4555aa767981",
+    "username" : "oficialmayor",
+    "firstName" : "Santiago",
+    "lastName" : "Oficial Mayor",
+    "email" : "oficial@oficial.dev",
+    "emailVerified" : false,
+    "attributes" : {
+      "locale" : [ "es" ]
+    },
+    "createdTimestamp" : 1730350221555,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "d574e3aa-e3ed-40db-b3fc-15bc9b5c888b",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1730350242543,
+      "secretData" : "{\"value\":\"a8g3Rl+F/90Dtd+mMqHGJ4QB2uBH/hvyJ6l5jhm+VEQ=\",\"salt\":\"To6HFrIrnOkfcUjaN17F1Q==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "OFICIAL_MAYOR", "default-roles-trials-realm" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "4b7c43cb-bc04-456b-b880-6cbeb5404c3a",
+    "username" : "oficialmayorjuzgado",
+    "firstName" : "Fernando",
+    "lastName" : "Oficial Mayor Juzgado",
+    "email" : "oficialmayorjuzgado@oficialmayorjuzgado.dev",
+    "emailVerified" : false,
+    "attributes" : {
+      "locale" : [ "es" ]
+    },
+    "createdTimestamp" : 1730375451335,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "2f32514f-52c1-4f5d-8eed-2310d3f82ebe",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1730375466952,
+      "secretData" : "{\"value\":\"2uxK0VXIAEqpyoBfK6s0WioNr8AKANzNNmwSrU016ik=\",\"salt\":\"EYxqTRrx0NNWAt6LOQtC6w==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "OFICIAL_MAYOR_JUZGADO", "default-roles-trials-realm" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "6f527032-cec2-48b4-a44c-68d67039e2cc",
+    "username" : "secretario",
+    "firstName" : "Martín",
+    "lastName" : "Secretario",
+    "email" : "secretario@secretario.dev",
+    "emailVerified" : false,
+    "attributes" : {
+      "locale" : [ "es" ]
+    },
+    "createdTimestamp" : 1730375331644,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "23f28d45-2b57-4a1d-9e7f-717816424062",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1730375346380,
+      "secretData" : "{\"value\":\"M/GwUnN6nhRFdasR4nFVzZMtNi4DpVoSOuK0jGVpZwM=\",\"salt\":\"idFOynBGnc5gGU4KXU27SA==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "SECRETARIO", "default-roles-trials-realm" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "d7bc71c5-6c8a-44f7-b081-226865959022",
+    "username" : "tecnico",
+    "firstName" : "Iván",
+    "lastName" : "Tecnico Juzgado",
+    "email" : "tecnico@tecnico.dev",
+    "emailVerified" : false,
+    "attributes" : {
+      "locale" : [ "es" ]
+    },
+    "createdTimestamp" : 1730375510777,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "45fe218e-5b47-4c53-a7c1-67ff6cf1d96b",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1730375526880,
+      "secretData" : "{\"value\":\"Fj57U2rxmsivrmrd/vUDgfPkPLnl6qBC2L8NAYEJFGw=\",\"salt\":\"YY3HcqYyTa/jPdCrTcywdw==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "TECNICO_JUZGADO", "default-roles-trials-realm" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  },{
+    "id" : "9f2cc20e-20f8-4384-b793-6c972b88ea47",
+    "username" : "digitalizador",
+    "firstName" : "Ernesto",
+    "lastName" : "Digitalizador",
+    "email" : "digitalizador@digitalizador.dev",
+    "emailVerified" : false,
+    "attributes" : {
+      "locale" : [ "es" ]
+    },
+    "createdTimestamp" : 1730295774804,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "1bf06f46-3df1-4518-8521-431c51142f88",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1730295797386,
+      "secretData" : "{\"value\":\"68vjWpO/l+7+3MfnlYTiz/wpRWicvapW40nAXBA148c=\",\"salt\":\"oABBbAQNEaODLjWs0zgeDw==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-trials-realm", "DIGITALIZADOR" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "b844a63e-be3a-44d2-941e-354588882cbf",
+    "username" : "carrito",
+    "firstName" : "Isabel",
+    "lastName" : "Carrito",
+    "email" : "carrito@carrito.dev",
+    "emailVerified" : false,
+    "attributes" : {
+      "locale" : [ "es" ]
+    },
+    "createdTimestamp" : 1730300698294,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "a7c6e2ac-da5a-4273-ae38-b2b9a0d6d757",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1730300721140,
+      "secretData" : "{\"value\":\"0wRPa/444s9ZlzyKQOoM+mbEn7pAMtsSCNniFGjqI48=\",\"salt\":\"HCywZ73B7Zk8IKs9cQf9sA==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-trials-realm", "ENCARGADO_CARRITO" ],
     "notBefore" : 0,
     "groups" : [ ]
   }, {
@@ -75,6 +231,58 @@
     "disableableCredentialTypes" : [ ],
     "requiredActions" : [ ],
     "realmRoles" : [ "SECRETARIO", "default-roles-trials-realm" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "ceb92a06-bd4c-474d-9113-0d5ac162186c",
+    "username" : "implementador",
+    "firstName" : "Cesar",
+    "lastName" : "Dev",
+    "email" : "implementador@implementador.dev",
+    "emailVerified" : false,
+    "attributes" : {
+      "locale" : [ "es" ]
+    },
+    "createdTimestamp" : 1730432650168,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "8d9c980b-b1e2-445e-aea1-e76a3f62837d",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1730432694562,
+      "secretData" : "{\"value\":\"uIlgSmFba3HOhRIYrs5MP66awdxMqtLcwuxgeC0mDx0=\",\"salt\":\"SD8zaUeyGIEDakwZ2O6DxA==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "ADMINISTRADOR_JUZGADO", "IMPLEMENTADOR", "OFICIAL_MAYOR", "SECRETARIO", "OFICIAL_MAYOR_JUZGADO", "default-roles-trials-realm", "CAPTURISTA", "ADMINISTRADOR", "DIGITALIZADOR", "JUEZ", "ENCARGADO_CARRITO" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "cacf013c-6fde-441a-a896-2249e6d6a73e",
+    "username" : "capturista",
+    "firstName" : "Norma",
+    "lastName" : "Capturista",
+    "email" : "capturista@capturista.dev",
+    "emailVerified" : false,
+    "attributes" : {
+      "locale" : [ "es" ]
+    },
+    "createdTimestamp" : 1730269085951,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "b12835e4-a91a-49d3-90dc-28ae17d81d33",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1730269126826,
+      "secretData" : "{\"value\":\"dqWLwxxsg7hUcfIFBTgBHzi1459g0A8b+/mPmtMi/ws=\",\"salt\":\"ZgZk30tNcAtzAltVDH7OBw==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-trials-realm", "CAPTURISTA" ],
     "notBefore" : 0,
     "groups" : [ ]
   }, {
