@@ -1991,11 +1991,14 @@
             "displayName": "bandeja-asignados",
             "attributes": {},
             "uris": [
-              "/api/workflow/bandeja/asignados"
+              "/api/workflow/bandeja/asignados/*"
             ],
             "scopes": [
               {
                 "name": "GET"
+              },
+              {
+                "name": "POST"
               }
             ],
             "icon_uri": ""
@@ -2417,6 +2420,18 @@
               "resources": "[\"core-roles\"]",
               "scopes": "[\"DELETE\",\"POST\"]",
               "applyPolicies": "[\"administrador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-bandeja-asignados",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-asignados\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"implementador-policy\"]"
             }
           },
           {
