@@ -1070,7 +1070,7 @@
             "displayName": "Juzgados",
             "attributes": {
               "menu": [
-                "true"
+                "false"
               ]
             },
             "uris": [
@@ -1088,6 +1088,21 @@
               },
               {
                 "name": "PUT"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "core-menu",
+            "ownerManagedAccess": false,
+            "displayName": "Menu",
+            "attributes": {},
+            "uris": [
+              "/api/core/menu/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
               }
             ],
             "icon_uri": ""
@@ -1117,7 +1132,7 @@
             "displayName": "Personal",
             "attributes": {
               "menu": [
-                "true"
+                "false"
               ]
             },
             "uris": [
@@ -1191,7 +1206,7 @@
             "displayName": "Sedes",
             "attributes": {
               "menu": [
-                "true"
+                "false"
               ]
             },
             "uris": [
@@ -1219,7 +1234,7 @@
             "displayName": "Salas",
             "attributes": {
               "menu": [
-                "true"
+                "false"
               ]
             },
             "uris": [
@@ -1243,7 +1258,7 @@
             "ownerManagedAccess": false,
             "displayName": "Bloques",
             "attributes": {
-              "menu": ["true"]
+              "menu": ["false"]
             },
             "uris": [
               "/api/core/bloques/*"
@@ -1374,7 +1389,7 @@
             "displayName": "Oficialías",
             "attributes": {
               "menu": [
-                "true"
+                "false"
               ]
             },
             "uris": [
@@ -1478,7 +1493,7 @@
             "displayName": "Demanda",
             "attributes": {
               "menu": [
-                "true"
+                "false"
               ]
             },
             "uris": [
@@ -1498,28 +1513,6 @@
             "attributes": {},
             "uris": [
               "/api/workflow/documentos/{id}/sello"
-            ],
-            "scopes": [
-              {
-                "name": "GET"
-              }
-            ],
-            "icon_uri": ""
-          },
-          {
-            "name": "bandeja-entrada",
-            "ownerManagedAccess": false,
-            "displayName": "Entrada",
-            "attributes": {
-              "menu": [
-                "true"
-              ],
-              "parent": [
-                "bandeja"
-              ]
-            },
-            "uris": [
-              "/api/bandeja/entrada/*"
             ],
             "scopes": [
               {
@@ -1634,7 +1627,7 @@
             "displayName": "Instituciones",
             "attributes": {
               "menu": [
-                "true"
+                "false"
               ]
             },
             "uris": [
@@ -1709,25 +1702,6 @@
             "icon_uri": ""
           },
           {
-            "name": "bandeja-historial",
-            "ownerManagedAccess": false,
-            "displayName": "Historial",
-            "attributes": {
-              "menu": [
-                "true"
-              ]
-            },
-            "uris": [
-              "/api/bandeja/historial/*"
-            ],
-            "scopes": [
-              {
-                "name": "GET"
-              }
-            ],
-            "icon_uri": ""
-          },
-          {
             "name": "workflow-bandeja-historial",
             "ownerManagedAccess": false,
             "displayName": "bandeja-historial",
@@ -1748,7 +1722,7 @@
             "displayName": "Apelación",
             "attributes": {
               "menu": [
-                "true"
+                "false"
               ]
             },
             "uris": [
@@ -1767,7 +1741,7 @@
             "displayName": "Promoción",
             "attributes": {
               "menu": [
-                "true"
+                "false"
               ]
             },
             "uris": [
@@ -1814,7 +1788,7 @@
             "displayName": "Exhorto",
             "attributes": {
               "menu": [
-                "true"
+                "false"
               ]
             },
             "uris": [
@@ -1864,25 +1838,6 @@
             "icon_uri": ""
           },
           {
-            "name": "bandeja-salida",
-            "ownerManagedAccess": false,
-            "displayName": "Salida",
-            "attributes": {
-              "menu": [
-                "true"
-              ]
-            },
-            "uris": [
-              "/api/bandeja/salida/*"
-            ],
-            "scopes": [
-              {
-                "name": "GET"
-              }
-            ],
-            "icon_uri": ""
-          },
-          {
             "name": "workflow-bandeja-salida",
             "ownerManagedAccess": false,
             "displayName": "workflow-bandeja-salida",
@@ -1896,25 +1851,6 @@
               },
               {
                 "name": "POST"
-              }
-            ],
-            "icon_uri": ""
-          },
-          {
-            "name": "bandeja-recepcion",
-            "ownerManagedAccess": false,
-            "displayName": "Recepción",
-            "attributes": {
-              "menu": [
-                "true"
-              ]
-            },
-            "uris": [
-              "/api/bandeja/recepcion/*"
-            ],
-            "scopes": [
-              {
-                "name": "GET"
               }
             ],
             "icon_uri": ""
@@ -1968,7 +1904,7 @@
             "displayName": "Oficio",
             "attributes": {
               "menu": [
-                "true"
+                "false"
               ]
             },
             "uris": [
@@ -1977,28 +1913,6 @@
             "scopes": [
               {
                 "name": "POST"
-              }
-            ],
-            "icon_uri": ""
-          },
-          {
-            "name": "bandeja-asignados",
-            "ownerManagedAccess": false,
-            "displayName": "Asignados",
-            "attributes": {
-              "menu": [
-                "true"
-              ],
-              "parent": [
-                "bandeja"
-              ]
-            },
-            "uris": [
-              "/api/bandeja/asignados"
-            ],
-            "scopes": [
-              {
-                "name": "GET"
               }
             ],
             "icon_uri": ""
@@ -2017,25 +1931,6 @@
               },
               {
                 "name": "POST"
-              }
-            ],
-            "icon_uri": ""
-          },
-          {
-            "name": "bandeja-oficios",
-            "ownerManagedAccess": false,
-            "displayName": "Oficios",
-            "attributes": {
-              "menu": [
-                "true"
-              ]
-            },
-            "uris": [
-              "/api/bandeja/oficios/*"
-            ],
-            "scopes": [
-              {
-                "name": "GET"
               }
             ],
             "icon_uri": ""
@@ -2211,6 +2106,18 @@
               "resources": "[\"core-juzgados\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\",\"capturista-policy\",\"oficial_mayor-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-menu",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-menu\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor-policy\",\"digitalizador-policy\",\"administrador-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"capturista-policy\",\"admin-juzgado-policy\",\"encargado-carrito-policy\",\"tecnico_juzgado-policy\"]"
             }
           },
           {
@@ -2694,18 +2601,6 @@
             }
           },
           {
-            "name": "manage-bandeja",
-            "description": "",
-            "type": "scope",
-            "logic": "POSITIVE",
-            "decisionStrategy": "AFFIRMATIVE",
-            "config": {
-              "resources": "[\"bandeja-entrada\"]",
-              "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\",\"digitalizador-policy\",\"oficial_mayor-policy\"]"
-            }
-          },
-          {
             "name": "read-workflow-digitalizacion",
             "description": "",
             "type": "scope",
@@ -2837,19 +2732,6 @@
               "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\"]"
             }
           },
-          
-          {
-            "name": "manage-bandeja-historial",
-            "description": "",
-            "type": "scope",
-            "logic": "POSITIVE",
-            "decisionStrategy": "AFFIRMATIVE",
-            "config": {
-              "resources": "[\"bandeja-historial\"]",
-              "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"digitalizador-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"capturista-policy\",\"administrador-policy\",\"admin-juzgado-policy\"]"
-            }
-          },
           {
             "name": "manage-workflow-bandeja-salida",
             "description": "",
@@ -2911,18 +2793,6 @@
             }
           },
           {
-            "name": "read-bandeja-salida",
-            "description": "",
-            "type": "scope",
-            "logic": "POSITIVE",
-            "decisionStrategy": "AFFIRMATIVE",
-            "config": {
-              "resources": "[\"bandeja-salida\"]",
-              "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"encargado-carrito-policy\"]"
-            }
-          },
-          {
             "name": "read-workflow-bandeja-recepcion",
             "description": "",
             "type": "scope",
@@ -2956,18 +2826,6 @@
               "resources": "[\"workflow-bandeja-salida\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"encargado-carrito-policy\"]"
-            }
-          },
-          {
-            "name": "read-bandeja-recepcion",
-            "description": "",
-            "type": "scope",
-            "logic": "POSITIVE",
-            "decisionStrategy": "AFFIRMATIVE",
-            "config": {
-              "resources": "[\"bandeja-recepcion\"]",
-              "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
             }
           },
           {
@@ -3007,18 +2865,6 @@
             }
           },
           {
-            "name": "read-bandeja-asignados",
-            "description": "",
-            "type": "scope",
-            "logic": "POSITIVE",
-            "decisionStrategy": "AFFIRMATIVE",
-            "config": {
-              "resources": "[\"bandeja-asignados\"]",
-              "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
-            }
-          },
-          {
             "name": "read-workflow-bandeja-asignados",
             "description": "",
             "type": "scope",
@@ -3028,18 +2874,6 @@
               "resources": "[\"workflow-bandeja-asignados\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
-            }
-          },
-          {
-            "name": "read-bandeja-oficios",
-            "description": "",
-            "type": "scope",
-            "logic": "POSITIVE",
-            "decisionStrategy": "AFFIRMATIVE",
-            "config": {
-              "resources": "[\"bandeja-oficios\"]",
-              "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\"]"
             }
           }
         ],
