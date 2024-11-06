@@ -2585,7 +2585,7 @@
             "config": {
               "resources": "[\"sello\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\",\"digitalizador-policy\",\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"encargado-carrito-policy\",\"digitalizador-policy\",\"oficial_mayor-policy\",\"administrador-policy\",\"admin-juzgado-policy\"]"
             }
           },
           {
@@ -2597,7 +2597,7 @@
             "config": {
               "resources": "[\"caratula\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"encargado-carrito-policy\",\"digitalizador-policy\",\"oficial_mayor-policy\",\"administrador-policy\",\"admin-juzgado-policy\"]"
             }
           },
           {
