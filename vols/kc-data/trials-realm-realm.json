@@ -1183,19 +1183,7 @@
             ],
             "scopes": [
               {
-                "name": "DELETE"
-              },
-              {
                 "name": "GET"
-              },
-              {
-                "name": "POST"
-              },
-              {
-                "name": "PUT"
-              },
-              {
-                "name": "OPTIONS"
               }
             ],
             "icon_uri": ""
@@ -2284,7 +2272,7 @@
             "config": {
               "resources": "[\"core-tipopartes\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"administrador-policy\"]"
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           },
           {
@@ -2319,18 +2307,6 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"core-oficialias\"]",
-              "scopes": "[\"PUT\",\"DELETE\",\"POST\"]",
-              "applyPolicies": "[\"administrador-policy\"]"
-            }
-          },
-          {
-            "name": "manage-core-tipopartes",
-            "description": "",
-            "type": "scope",
-            "logic": "POSITIVE",
-            "decisionStrategy": "AFFIRMATIVE",
-            "config": {
-              "resources": "[\"core-tipopartes\"]",
               "scopes": "[\"PUT\",\"DELETE\",\"POST\"]",
               "applyPolicies": "[\"administrador-policy\"]"
             }
