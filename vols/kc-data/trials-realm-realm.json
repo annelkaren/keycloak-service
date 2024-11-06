@@ -1579,6 +1579,25 @@
             ],
             "icon_uri": ""
           },
+	  {
+     	    "name": "core-etapaprocesal",
+     	    "ownerManagedAccess": false,
+      	    "displayName": "EtapaProcesal",
+      	    "attributes": {
+            "menu": [
+              "false"
+            ]
+      	  },
+          "uris": [
+        	"/api/core/etapaprocesal/*"
+     	  ],
+           "scopes": [
+          {
+           "name": "GET"
+          }
+           ],
+           "icon_uri": ""
+          },
           {
             "name": "workflow-bandeja-status",
             "ownerManagedAccess": false,
@@ -2300,6 +2319,18 @@
             }
           },
           {
+      	    "name": "core-etapaprocesal",
+            "description": "Etapa Procesal",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+            "resources": "[\"core-etapaprocesal\"]",
+            "scopes": "[\"GET\"]",
+            "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
+            }
+          },
+	  {
             "name": "manage-core-oficialias",
             "description": "",
             "type": "scope",
