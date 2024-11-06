@@ -2318,18 +2318,18 @@
               "applyPolicies": "[\"capturista-policy\",\"secretario-policy\"]"
             }
           },
-          {
+    	  {
       	    "name": "core-etapaprocesal",
             "description": "Etapa Procesal",
             "type": "scope",
             "logic": "POSITIVE",
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
-            "resources": "[\"core-etapaprocesal\"]",
-            "scopes": "[\"GET\"]",
-            "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
-            }
-          },
+              "resources": "[\"core-etapaprocesal\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\"]"
+      	    }
+    	  },
 	  {
             "name": "manage-core-oficialias",
             "description": "",
