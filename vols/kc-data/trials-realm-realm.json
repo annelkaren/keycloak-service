@@ -2009,6 +2009,25 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "core-acuerdo-rubros",
+            "ownerManagedAccess": false,
+            "displayName": "Acuerdo Rubros",
+            "attributes": {
+              "menu": [
+                "false"
+              ]
+            },
+            "uris": [
+              "/api/core/acuerdorubros/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -2335,6 +2354,18 @@
               "resources": "[\"core-tipoacuerdo\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"secretario-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-acuerdo-rubros",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-acuerdo-rubros\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           },          
           {
