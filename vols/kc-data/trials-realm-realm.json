@@ -1990,6 +1990,25 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "core-tipoacuerdo",
+            "ownerManagedAccess": false,
+            "displayName": "Tipo Acuerdo",
+            "attributes": {
+              "menu": [
+                "false"
+              ]
+            },
+            "uris": [
+              "/api/core/tipoacuerdo/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -2306,6 +2325,18 @@
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
             }
           },
+          {
+            "name": "read-core-tipoacuerdo",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-tipoacuerdo\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"secretario-policy\"]"
+            }
+          },          
           {
             "name": "read-workflow-documentoContenido",
             "description": "",
