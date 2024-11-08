@@ -2198,7 +2198,7 @@
             "config": {
               "resources": "[\"core-tipooficialia\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"administrador-policy\"]"
+              "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
             }
           },
           {
@@ -2234,7 +2234,7 @@
             "config": {
               "resources": "[\"core-juzgados\"]",
               "scopes": "[\"DELETE\",\"PUT\",\"POST\"]",
-              "applyPolicies": "[\"administrador-policy\"]"
+              "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
             }
           },
           {
@@ -2293,7 +2293,7 @@
             "config": {
               "resources": "[\"core-materias\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"administrador-policy\"]"
+              "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
             }
           },
           {
@@ -2401,7 +2401,7 @@
             "config": {
               "resources": "[\"core-oficialias\"]",
               "scopes": "[\"PUT\",\"DELETE\",\"POST\"]",
-              "applyPolicies": "[\"administrador-policy\"]"
+              "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
             }
           },
           {
@@ -2702,7 +2702,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-entrada\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\",\"digitalizador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\",\"digitalizador-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           },
           {
