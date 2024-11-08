@@ -2281,7 +2281,7 @@
             "config": {
               "resources": "[\"core-personas\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
+              "applyPolicies": "[\"admin-juzgado-policy\",\"administrador-policy\",\"encargado-carrito-policy\"]"
             }
           },
           {
@@ -2810,7 +2810,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-salida\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\"]"
             }
           },
           {
@@ -2858,7 +2858,7 @@
             "config" : {
               "resources" : "[\"workflow-movimientos\"]",
               "scopes" : "[\"GET\"]",
-              "applyPolicies" : "[\"capturista-policy\"]"
+              "applyPolicies" : "[\"capturista-policy\",\"encargado-carrito-policy\"]"
             }
           },
           {
@@ -2882,7 +2882,7 @@
             "config": {
               "resources": "[\"workflow-movimientos\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"oficial_mayor-policy\",\"encargado-carrito-policy\"]"
             }
           },
           {
