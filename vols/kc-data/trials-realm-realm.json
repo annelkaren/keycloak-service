@@ -1934,6 +1934,9 @@
             ],
             "scopes": [
               {
+                "name": "DELETE"
+              },
+              {
                 "name": "GET"
               },
               {
@@ -2424,7 +2427,7 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"workflow-bandeja-asignados\"]",
-              "scopes": "[\"POST\"]",
+              "scopes": "[\"POST\",\"DELETE\"]",
               "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
             }
           },
