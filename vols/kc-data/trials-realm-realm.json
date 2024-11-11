@@ -1088,6 +1088,9 @@
               },
               {
                 "name": "PUT"
+              },
+              {
+                "name": "PATCH"
               }
             ],
             "icon_uri": ""
@@ -2233,7 +2236,7 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"core-juzgados\"]",
-              "scopes": "[\"DELETE\",\"PUT\",\"POST\"]",
+              "scopes": "[\"DELETE\",\"PUT\",\"POST\",\"PATCH\"]",
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
             }
           },
