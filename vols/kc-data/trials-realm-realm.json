@@ -1192,6 +1192,36 @@
             "icon_uri": ""
           },
           {
+            "name": "core-nacionalidades",
+            "ownerManagedAccess": false,
+            "displayName": "Nacionalidades",
+            "attributes": {},
+            "uris": [
+              "/api/core/nacionalidades/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "core-lenguas-indigenas",
+            "ownerManagedAccess": false,
+            "displayName": "Lenguas Indigenas",
+            "attributes": {},
+            "uris": [
+              "/api/core/lenguasindigenas/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "core-sedes",
             "ownerManagedAccess": false,
             "displayName": "Sedes",
@@ -2208,6 +2238,30 @@
               "resources": "[\"core-tiposistema\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"administrador-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-nacionalidades",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-nacionalidades\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"secretario-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-lenguas-indigenas",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-lenguas-indigenas\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"secretario-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           },
           {
