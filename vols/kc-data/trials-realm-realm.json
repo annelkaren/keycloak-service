@@ -1512,25 +1512,6 @@
             ],
             "icon_uri": ""
           },
-   	  {
-     	    "name": "core-paises",
-            "ownerManagedAccess": false,
-            "displayName": "paises",
-            "attributes": {
-            "menu": [
-              "false"
-             ]
-            },
-             "uris": [
-              "/api/core/paises/*"
-            ],
-               "scopes": [
-              {
-               "name": "GET"
-              }
-            ],
-            "icon_uri": ""
-          },
           {
             "name": "core-tipoaudiencia",
             "ownerManagedAccess": false,
@@ -2384,17 +2365,6 @@
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
             }
           },
-          {
-      	    "name": "read-core-paises",
-            "description": "paises",
-            "type": "resource",
-            "logic": "POSITIVE",
-            "decisionStrategy": "AFFIRMATIVE",
-            "config": {
-            "resources": "[\"core-paises\"]",
-            "applyPolicies": "[\"capturista-policy\",\"admin-juzgado-policy\",\"oficial_mayor-policy\",\"administrador-policy\"]"
-          }
-    	  },
           {
             "name": "read-core-tipoaudiencia",
             "description": "",
@@ -4597,3 +4567,4 @@
     "policies": []
   }
 }
+
