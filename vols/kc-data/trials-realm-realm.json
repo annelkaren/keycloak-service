@@ -1528,6 +1528,21 @@
             "icon_uri": ""
           },
           {
+            "name": "workflow-obtenerPromociones",
+            "ownerManagedAccess": false,
+            "displayName": "obtenerPromociones",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/documentos/obtenerPromociones/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "workflow-documentoDetalle",
             "ownerManagedAccess": false,
             "displayName": "documentoDetalle",
@@ -1934,6 +1949,21 @@
             },
             "uris": [
               "/api/workflow/oficio/*"
+            ],
+            "scopes": [
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "workflow-crearAcuerdo",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-crearAcuerdo",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/documentos/crearAcuerdo"
             ],
             "scopes": [
               {
@@ -2366,6 +2396,18 @@
             }
           },
           {
+            "name": "read-workflow-obtenerPromociones",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-obtenerPromociones\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\"]"
+            }
+          },
+          {
             "name": "read-core-tipoaudiencia",
             "description": "",
             "type": "scope",
@@ -2700,6 +2742,18 @@
               "resources": "[\"caratula\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"capturista-policy\",\"encargado-carrito-policy\",\"digitalizador-policy\",\"oficial_mayor-policy\",\"administrador-policy\",\"admin-juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-crearAcuerdo",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-crearAcuerdo\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\"]"
             }
           },
           {
