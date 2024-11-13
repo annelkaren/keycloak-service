@@ -2602,7 +2602,7 @@
             "config": {
               "resources": "[\"core-conceptos\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"administrador-policy\"]"
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
             }
           },
           {
@@ -2819,7 +2819,7 @@
             "config": {
               "resources": "[\"workflow-digitalizacion\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"digitalizador-policy\",\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"digitalizador-policy\",\"oficial_mayor-policy\",\"capturista-policy\"]"
             }
           },
           {
@@ -2999,7 +2999,7 @@
             "config" : {
               "resources" : "[\"workflow-movimientos\"]",
               "scopes" : "[\"GET\"]",
-              "applyPolicies" : "[\"capturista-policy\",\"encargado-carrito-policy\"]"
+              "applyPolicies" : "[\"capturista-policy\",\"encargado-carrito-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
             }
           },
           {
