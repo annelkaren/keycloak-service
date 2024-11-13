@@ -2505,7 +2505,6 @@
             }
           },
           {
-<<<<<<< HEAD
             "name": "read-core-paises",
             "description": "paises",
             "type": "resource",
@@ -2529,8 +2528,6 @@
             }
           },
           {
-=======
->>>>>>> d5480157fa601821b327cf4636a4dd95bf6db8ad
             "name": "read-core-tipoaudiencia",
             "description": "",
             "type": "scope",
@@ -3060,7 +3057,6 @@
             }
           },
           {
-<<<<<<< HEAD
             "name": "read-workflow-movimientos",
             "description": "",
             "type": "scope",
@@ -3070,17 +3066,6 @@
               "resources": "[\"workflow-movimientos\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"capturista-policy\",\"encargado-carrito-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
-=======
-            "name" : "read-workflow-movimientos",
-            "description" : "",
-            "type" : "scope",
-            "logic" : "POSITIVE",
-            "decisionStrategy" : "AFFIRMATIVE",
-            "config" : {
-              "resources" : "[\"workflow-movimientos\"]",
-              "scopes" : "[\"GET\"]",
-              "applyPolicies" : "[\"capturista-policy\",\"encargado-carrito-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
->>>>>>> d5480157fa601821b327cf4636a4dd95bf6db8ad
             }
           },
           {
