@@ -10,10 +10,10 @@ resources:
   - repo: self
 
 variables:
-  # Container registry service connection established during pipeline creation
-  dockerRegistryServiceConnection: '61927f2e-b580-4647-9b3a-6b59e0eb9f32'
+#  # Container registry service connection established during pipeline creation
+#  dockerRegistryServiceConnection: '61927f2e-b580-4647-9b3a-6b59e0eb9f32'
   imageRepository: 'kccustom'
-  containerRegistry: 'pjpuebla.azurecr.io'
+  containerRegistry: 'pjpuebla'
   dockerfilePath: '**/Dockerfile'
   tag: '$(Build.BuildNumber)'
   # Agent VM image name
