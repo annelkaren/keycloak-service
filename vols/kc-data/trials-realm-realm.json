@@ -1088,6 +1088,9 @@
               },
               {
                 "name": "PUT"
+              },
+              {
+                "name": "PATCH"
               }
             ],
             "icon_uri": ""
@@ -1501,6 +1504,21 @@
             "attributes": {},
             "uris": [
               "/api/workflow/documentos/{id}/sello"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "core-tipoaudiencia",
+            "ownerManagedAccess": false,
+            "displayName": "Tipo audiencia",
+            "attributes": {},
+            "uris": [
+              "/api/core/tipoaudiencia/*"
             ],
             "scopes": [
               {
@@ -1934,6 +1952,9 @@
             ],
             "scopes": [
               {
+                "name": "DELETE"
+              },
+              {
                 "name": "GET"
               },
               {
@@ -1983,6 +2004,44 @@
             },
             "uris": [
               "/api/core/conceptos/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "core-tipoacuerdo",
+            "ownerManagedAccess": false,
+            "displayName": "Tipo Acuerdo",
+            "attributes": {
+              "menu": [
+                "false"
+              ]
+            },
+            "uris": [
+              "/api/core/tipoacuerdo/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "core-acuerdo-rubros",
+            "ownerManagedAccess": false,
+            "displayName": "Acuerdo Rubros",
+            "attributes": {
+              "menu": [
+                "false"
+              ]
+            },
+            "uris": [
+              "/api/core/acuerdorubros/*"
             ],
             "scopes": [
               {
@@ -2160,7 +2219,7 @@
             "config": {
               "resources": "[\"core-tipooficialia\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"administrador-policy\"]"
+              "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
             }
           },
           {
@@ -2195,8 +2254,8 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"core-juzgados\"]",
-              "scopes": "[\"DELETE\",\"PUT\",\"POST\"]",
-              "applyPolicies": "[\"administrador-policy\"]"
+              "scopes": "[\"DELETE\",\"PUT\",\"POST\",\"PATCH\"]",
+              "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
             }
           },
           {
@@ -2243,7 +2302,7 @@
             "config": {
               "resources": "[\"core-personas\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
+              "applyPolicies": "[\"admin-juzgado-policy\",\"administrador-policy\",\"encargado-carrito-policy\"]"
             }
           },
           {
@@ -2255,7 +2314,7 @@
             "config": {
               "resources": "[\"core-materias\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"administrador-policy\"]"
+              "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
             }
           },
           {
@@ -2307,6 +2366,42 @@
             }
           },
           {
+            "name": "read-core-tipoaudiencia",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-tipoaudiencia\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-tipoacuerdo",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-tipoacuerdo\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"secretario-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-acuerdo-rubros",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-acuerdo-rubros\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\"]"
+            }
+          },          
+          {
             "name": "read-workflow-documentoContenido",
             "description": "",
             "type": "scope",
@@ -2339,7 +2434,7 @@
             "config": {
               "resources": "[\"core-oficialias\"]",
               "scopes": "[\"PUT\",\"DELETE\",\"POST\"]",
-              "applyPolicies": "[\"administrador-policy\"]"
+              "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
             }
           },
           {
@@ -2362,7 +2457,7 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"workflow-bandeja-asignados\"]",
-              "scopes": "[\"POST\"]",
+              "scopes": "[\"POST\",\"DELETE\"]",
               "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
             }
           },
@@ -2640,7 +2735,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-entrada\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\",\"digitalizador-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\",\"digitalizador-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           },
           {
@@ -2748,7 +2843,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-salida\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\"]"
             }
           },
           {
@@ -2796,7 +2891,7 @@
             "config" : {
               "resources" : "[\"workflow-movimientos\"]",
               "scopes" : "[\"GET\"]",
-              "applyPolicies" : "[\"capturista-policy\"]"
+              "applyPolicies" : "[\"capturista-policy\",\"encargado-carrito-policy\"]"
             }
           },
           {
@@ -2820,7 +2915,7 @@
             "config": {
               "resources": "[\"workflow-movimientos\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"oficial_mayor-policy\",\"encargado-carrito-policy\"]"
             }
           },
           {
