@@ -1511,6 +1511,47 @@
               }
             ],
             "icon_uri": ""
+          },    
+          {
+      	    "name": "core-paises",
+            "ownerManagedAccess": false,
+            "displayName": "paises",
+            "attributes": {
+              "menu": [
+                "false"
+              ]
+            },
+            "uris": [
+              "/api/core/paises/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+    	  {
+            "name": "core-identificacion",
+      	    "ownerManagedAccess": false,
+      	    "displayName": "identificacion",
+            "attributes": {
+            "menu": [
+              "false"
+            ]
+            },
+            "uris": [
+              "/api/workflow/identificacion/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
           },
           {
             "name": "core-tipoaudiencia",
@@ -2363,6 +2404,29 @@
               "resources": "[\"core-roles\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-paises",
+            "description": "paises",
+            "type": "resource",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-paises\"]",
+              "applyPolicies": "[\"capturista-policy\",\"admin-juzgado-policy\",\"oficial_mayor-policy\",\"administrador-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-identificacion",
+            "description": "identificación",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-identificacion\"]",
+              "scopes": "[\"POST\",\"GET\"]",
+              "applyPolicies": "[\"capturista-policy\",\"admin-juzgado-policy\",\"oficial_mayor-policy\",\"administrador-policy\"]"
             }
           },
           {
