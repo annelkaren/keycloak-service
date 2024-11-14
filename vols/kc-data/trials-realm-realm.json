@@ -1573,14 +1573,11 @@
               ]
             },
             "uris": [
-              "/api/workflow/identificacion/*"
+              "/api/core/documentoidentificacion/*"
             ],
             "scopes": [
               {
                 "name": "GET"
-              },
-              {
-                "name": "POST"
               }
             ],
             "icon_uri": ""
@@ -2512,7 +2509,7 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"core-paises\"]",
-              "applyPolicies": "[\"capturista-policy\",\"admin-juzgado-policy\",\"oficial_mayor-policy\",\"administrador-policy\"]"
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\"]"
             }
           },
           {
@@ -2523,8 +2520,8 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"core-identificacion\"]",
-              "scopes": "[\"POST\",\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\",\"admin-juzgado-policy\",\"oficial_mayor-policy\",\"administrador-policy\"]"
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\"]"
             }
           },
           {
