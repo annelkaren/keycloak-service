@@ -2504,11 +2504,12 @@
           {
             "name": "read-core-paises",
             "description": "paises",
-            "type": "resource",
+            "type": "scope",
             "logic": "POSITIVE",
-            "decisionStrategy": "AFFIRMATIVE",
+            "decisionStrategy": "UNANIMOUS",
             "config": {
               "resources": "[\"core-paises\"]",
+              "scopes": "[\"GET\"]",
               "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\"]"
             }
           },
