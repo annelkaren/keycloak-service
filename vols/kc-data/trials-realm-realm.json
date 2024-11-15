@@ -2215,7 +2215,7 @@
             "decisionStrategy": "UNANIMOUS",
             "config": {
               "fetchRoles": "false",
-              "roles": "[{\"id\":\"OFICIAL_MAYOR\",\"required\":false}]"
+              "roles": "[{\"id\":\"OFICIAL_MAYOR_OFICIALIA\",\"required\":false}]"
             }
           },
           {
