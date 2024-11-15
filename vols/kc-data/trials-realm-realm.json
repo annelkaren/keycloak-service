@@ -1981,6 +1981,21 @@
             "icon_uri": ""
           },
           {
+            "name": "workflow-obtenerAcuerdos",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-obtenerAcuerdos",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/documentos/obtenerAcuerdos/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "workflow-documentos-indicadores",
             "ownerManagedAccess": false,
             "displayName": "Documentos Indicadores",
@@ -2879,21 +2894,6 @@
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\",\"capturista-policy\",\"oficial_mayor-policy\"]"
             }
-          },
-          {
-            "name": "workflow-obtenerAcuerdos",
-            "ownerManagedAccess": false,
-            "displayName": "workflow-obtenerAcuerdos",
-            "attributes": {},
-            "uris": [
-              "/api/workflow/documentos/obtenerAcuerdos/*"
-            ],
-            "scopes": [
-              {
-                "name": "GET"
-              }
-            ],
-            "icon_uri": ""
           },
           {
             "name": "manage-workflow-demandas",
