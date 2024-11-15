@@ -1966,6 +1966,21 @@
             "icon_uri": ""
           },
           {
+            "name": "workflow-publicarAcuerdo",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-publicarAcuerdo",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/documentos/publicarAcuerdo"
+            ],
+            "scopes": [
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "workflow-documentos-indicadores",
             "ownerManagedAccess": false,
             "displayName": "Documentos Indicadores",
@@ -2142,6 +2157,21 @@
             },
             "uris": [
               "/api/core/acuerdorubros/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "workflow-obtenerTipoPartesAcuerdo",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-obtenerTipoPartesAcuerdo",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/documentos/obtenerTipoPartesAcuerdo/{carpetaId}/{tipoParte}"
             ],
             "scopes": [
               {
@@ -2463,6 +2493,18 @@
               "resources": "[\"core-oficialias\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-obtenerAcuerdos",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-obtenerAcuerdos\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\"]"
             }
           },
           {
@@ -2803,6 +2845,18 @@
             }
           },
           {
+            "name": "manage-workflow-publicarAcuerdo",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-publicarAcuerdo\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\"]"
+            }
+          },
+          {
             "name": "read-core-salas",
             "description": "",
             "type": "scope",
@@ -2825,6 +2879,21 @@
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\",\"capturista-policy\",\"oficial_mayor-policy\"]"
             }
+          },
+          {
+            "name": "workflow-obtenerAcuerdos",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-obtenerAcuerdos",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/documentos/obtenerAcuerdos/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
           },
           {
             "name": "manage-workflow-demandas",
@@ -3136,6 +3205,18 @@
               "resources": "[\"workflow-documentoContenido\"]",
               "scopes": "[\"POST\",\"PATCH\",\"PUT\"]",
               "applyPolicies": "[\"capturista-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-obtenerTipoPartesAcuerdo",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-obtenerTipoPartesAcuerdo\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\"]"
             }
           },
           {
