@@ -179,6 +179,19 @@
         }
       },
       {
+        "id": "94c7d3ec-cb82-4270-b4dc-6e74760fb4cd",
+        "name": "ENCARGADO_SALA",
+        "description": "Encargado Sala",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
+        "attributes": {
+          "client-role": [
+            "true"
+          ]
+        }
+      },
+      {
         "id": "60791a8e-cf0d-44a4-91fb-90094553f5d4",
         "name": "DIGITALIZADOR",
         "description": "Digitalizador",
@@ -2194,6 +2207,25 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "workflow-bandeja-audienciasGenerales",
+            "ownerManagedAccess": false,
+            "displayName": "Bandeja Audiencias Generales",
+            "attributes": {
+              "menu": [
+                "false"
+              ]
+            },
+            "uris": [
+              "/api/workflow/bandeja/audienciasgenerales/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -2305,6 +2337,17 @@
             "config": {
               "fetchRoles": "false",
               "roles": "[{\"id\":\"TECNICO_JUZGADO\",\"required\":false}]"
+            }
+          },
+          {
+            "name": "encargado-sala-policy",
+            "description": "",
+            "type": "role",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "fetchRoles": "false",
+              "roles": "[{\"id\":\"ENCARGADO_SALA\",\"required\":false}]"
             }
           },
           {
@@ -2580,6 +2623,18 @@
               "resources": "[\"core-identificacion\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-bandeja-audienciasGenerales",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-audienciasGenerales\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"juez-policy\",\"encargado-sala-policy\",\"secretario-policy\"]"
             }
           },
           {
