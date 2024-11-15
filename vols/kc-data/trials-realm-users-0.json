@@ -75,7 +75,7 @@
     } ],
     "disableableCredentialTypes" : [ ],
     "requiredActions" : [ ],
-    "realmRoles" : [ "OFICIAL_MAYOR", "default-roles-trials-realm" ],
+    "realmRoles" : [ "OFICIAL_MAYOR_OFICIALIA", "default-roles-trials-realm" ],
     "notBefore" : 0,
     "groups" : [ ]
   }, {
@@ -256,7 +256,7 @@
     } ],
     "disableableCredentialTypes" : [ ],
     "requiredActions" : [ ],
-    "realmRoles" : [ "ADMINISTRADOR_JUZGADO", "OFICIAL_MAYOR", "SECRETARIO", "OFICIAL_MAYOR_JUZGADO", "default-roles-trials-realm", "CAPTURISTA", "ADMINISTRADOR", "DIGITALIZADOR", "JUEZ", "ENCARGADO_CARRITO" ],
+    "realmRoles" : [ "ADMINISTRADOR_JUZGADO", "OFICIAL_MAYOR_OFICIALIA", "SECRETARIO", "OFICIAL_MAYOR_JUZGADO", "default-roles-trials-realm", "CAPTURISTA", "ADMINISTRADOR", "DIGITALIZADOR", "JUEZ", "ENCARGADO_CARRITO" ],
     "notBefore" : 0,
     "groups" : [ ]
   }, {

@@ -50,7 +50,7 @@
     "realm": [
       {
         "id": "59e0296e-c272-4488-9291-bf4f72c06b63",
-        "name": "OFICIAL_MAYOR",
+        "name": "OFICIAL_MAYOR_OFICIALIA",
         "description": "Oficial mayor",
         "composite": false,
         "clientRole": false,
@@ -2215,7 +2215,7 @@
             "decisionStrategy": "UNANIMOUS",
             "config": {
               "fetchRoles": "false",
-              "roles": "[{\"id\":\"OFICIAL_MAYOR\",\"required\":false}]"
+              "roles": "[{\"id\":\"OFICIAL_MAYOR_OFICIALIA\",\"required\":false}]"
             }
           },
           {
