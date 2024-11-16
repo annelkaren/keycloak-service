@@ -12,7 +12,10 @@ resources:
 variables:
   imageRepository: 'kccustom'
   containerRegistry: 'pjpuebla.azurecr.io'
-  tag: '$(Build.BuildNumber)'
+  ${{ if eq(variables['Build.SourceBranchName'], 'main') }}:
+    tag: '$(Build.BuildNumber)'
+  ${{ else }}:
+    tag: 'nightly'
   # Agent VM image name
   vmImageName: 'ubuntu-latest'
 
@@ -25,9 +28,6 @@ stages:
         pool:
           vmImage: $(vmImageName)
         steps:
-          - bash: echo "##vso[task.setvariable variable=tag]nightly"
-            condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/develop'))
-            displayName: Set nightly tag only for dev branch
           - task: Docker@2
             condition: and(succeeded(), in(variables['Build.SourceBranch'], 'refs/heads/develop', 'refs/heads/main'))
             displayName: Build and push an image to container registry
