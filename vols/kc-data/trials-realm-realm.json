@@ -219,7 +219,7 @@
       },
       {
         "id": "13ec5142-c8ed-44c6-9f9c-f153c0ff072a",
-        "name": "AUXILIAR",
+        "name": "AUXILIAR_OFICIAL_MAYOR_JUZGADO",
         "description": "auxiliar",
         "composite": false,
         "clientRole": false,
@@ -2386,7 +2386,7 @@
             "decisionStrategy": "UNANIMOUS",
             "config": {
               "fetchRoles": "false",
-              "roles": "[{\"id\":\"AUXILIAR\",\"required\":false}]"
+              "roles": "[{\"id\":\"AUXILIAR_OFICIAL_MAYOR_JUZGADO\",\"required\":false}]"
             }
           },
           {
