@@ -1552,6 +1552,21 @@
             "icon_uri": ""
           },
           {
+            "name": "workflow-personas-documentos",
+            "ownerManagedAccess": false,
+            "displayName": "Personas documentos",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/personasdocumentos/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "workflow-demanda",
             "ownerManagedAccess": false,
             "displayName": "Demanda",
@@ -2608,6 +2623,18 @@
             }
           },
           {
+            "name": "read-workflow-personas-documentos",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-personas-documentos\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"secretario-policy\"]"
+            }
+          },
+          {
             "name": "read-workflow-obtenerAcuerdos",
             "description": "",
             "type": "scope",
@@ -2660,7 +2687,7 @@
             "description": "paises",
             "type": "scope",
             "logic": "POSITIVE",
-            "decisionStrategy": "UNANIMOUS",
+            "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"core-paises\"]",
               "scopes": "[\"GET\"]",
