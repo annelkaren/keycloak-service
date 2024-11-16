@@ -218,6 +218,19 @@
         }
       },
       {
+        "id": "13ec5142-c8ed-44c6-9f9c-f153c0ff072a",
+        "name": "AUXILIAR_OFICIAL_MAYOR_JUZGADO",
+        "description": "auxiliar",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
+        "attributes": {
+          "client-role": [
+            "true"
+          ]
+        }
+      },
+      {
         "id": "23b51b70-a532-491a-bd02-e00a9a8091b3",
         "name": "ENCARGADO_CARRITO",
         "description": "Encargado carrito",
@@ -1524,6 +1537,21 @@
             "icon_uri": ""
           },
           {
+            "name": "workflow-registros",
+            "ownerManagedAccess": false,
+            "displayName": "Registros antiguos ",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/registro/*"
+            ],
+            "scopes": [
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "workflow-demanda",
             "ownerManagedAccess": false,
             "displayName": "Demanda",
@@ -2366,6 +2394,17 @@
             }
           },
           {
+            "name": "auxiliar-policy",
+            "description": "",
+            "type": "role",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "fetchRoles": "false",
+              "roles": "[{\"id\":\"AUXILIAR_OFICIAL_MAYOR_JUZGADO\",\"required\":false}]"
+            }
+          },
+          {
             "name": "read-core-juzgados",
             "description": "",
             "type": "scope",
@@ -2891,6 +2930,18 @@
               "resources": "[\"core-tipojuicio\"]",
               "scopes": "[\"PUT\",\"POST\",\"DELETE\"]",
               "applyPolicies": "[\"administrador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-registros-antiguos",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-registros\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"auxiliar-policy\"]"
             }
           },
           {
