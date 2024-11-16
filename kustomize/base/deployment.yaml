@@ -11,7 +11,7 @@ spec:
       initContainers:
         - name: kccustom
           image: pjpuebla.azurecr.io/kccustom:0.0.1
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
           command:
             - sh
           args:
