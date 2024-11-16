@@ -1605,6 +1605,21 @@
             "icon_uri": ""
           },
           {
+            "name": "workflow-oficio",
+            "ownerManagedAccess": false,
+            "displayName": "oficio",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/documentos/oficio/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "core-identificacion",
             "ownerManagedAccess": false,
             "displayName": "identificacion",
@@ -2650,6 +2665,18 @@
               "resources": "[\"core-paises\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-oficio",
+            "description": "oficio",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-oficio\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"administrador-policy\",\"secretario-policy\"]"
             }
           },
           {
