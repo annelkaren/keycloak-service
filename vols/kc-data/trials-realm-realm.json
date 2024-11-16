@@ -1605,7 +1605,7 @@
             "icon_uri": ""
           },
           {
-            "name": "core-oficio",
+            "name": "workflow-oficio",
             "ownerManagedAccess": false,
             "displayName": "oficio",
             "attributes": {},
@@ -2668,13 +2668,13 @@
             }
           },
           {
-            "name": "read-core-oficio",
+            "name": "read-workflow-oficio",
             "description": "oficio",
             "type": "scope",
             "logic": "POSITIVE",
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
-              "resources": "[\"core-oficio\"]",
+              "resources": "[\"workflow-oficio\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"administrador-policy\",\"secretario-policy\"]"
             }
