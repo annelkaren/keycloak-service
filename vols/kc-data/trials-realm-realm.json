@@ -50,7 +50,7 @@
     "realm": [
       {
         "id": "59e0296e-c272-4488-9291-bf4f72c06b63",
-        "name": "OFICIAL_MAYOR",
+        "name": "OFICIAL_MAYOR_OFICIALIA",
         "description": "Oficial mayor",
         "composite": false,
         "clientRole": false,
@@ -169,6 +169,19 @@
         "id": "8384ecef-3f66-4797-801c-ad9ef61afa91",
         "name": "TECNICO_JUZGADO",
         "description": "Técnico del juzgado",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
+        "attributes": {
+          "client-role": [
+            "true"
+          ]
+        }
+      },
+      {
+        "id": "94c7d3ec-cb82-4270-b4dc-6e74760fb4cd",
+        "name": "ENCARGADO_SALA",
+        "description": "Encargado Sala",
         "composite": false,
         "clientRole": false,
         "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
@@ -1981,6 +1994,36 @@
             "icon_uri": ""
           },
           {
+            "name": "workflow-publicarAcuerdo",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-publicarAcuerdo",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/documentos/publicarAcuerdo"
+            ],
+            "scopes": [
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "workflow-obtenerAcuerdos",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-obtenerAcuerdos",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/documentos/obtenerAcuerdos/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "workflow-documentos-indicadores",
             "ownerManagedAccess": false,
             "displayName": "Documentos Indicadores",
@@ -2164,6 +2207,40 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "workflow-obtenerTipoPartesAcuerdo",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-obtenerTipoPartesAcuerdo",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/documentos/obtenerTipoPartesAcuerdo/{carpetaId}/{tipoParte}"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "workflow-bandeja-audienciasGenerales",
+            "ownerManagedAccess": false,
+            "displayName": "Bandeja Audiencias Generales",
+            "attributes": {
+              "menu": [
+                "false"
+              ]
+            },
+            "uris": [
+              "/api/workflow/bandeja/audienciasgenerales/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -2230,7 +2307,7 @@
             "decisionStrategy": "UNANIMOUS",
             "config": {
               "fetchRoles": "false",
-              "roles": "[{\"id\":\"OFICIAL_MAYOR\",\"required\":false}]"
+              "roles": "[{\"id\":\"OFICIAL_MAYOR_OFICIALIA\",\"required\":false}]"
             }
           },
           {
@@ -2275,6 +2352,17 @@
             "config": {
               "fetchRoles": "false",
               "roles": "[{\"id\":\"TECNICO_JUZGADO\",\"required\":false}]"
+            }
+          },
+          {
+            "name": "encargado-sala-policy",
+            "description": "",
+            "type": "role",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "fetchRoles": "false",
+              "roles": "[{\"id\":\"ENCARGADO_SALA\",\"required\":false}]"
             }
           },
           {
@@ -2481,6 +2569,18 @@
             }
           },
           {
+            "name": "read-workflow-obtenerAcuerdos",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-obtenerAcuerdos\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\"]"
+            }
+          },
+          {
             "name": "read-core-tipopartes",
             "description": "",
             "type": "scope",
@@ -2550,6 +2650,18 @@
               "resources": "[\"core-identificacion\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-bandeja-audienciasGenerales",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-audienciasGenerales\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"juez-policy\",\"encargado-sala-policy\",\"secretario-policy\"]"
             }
           },
           {
@@ -2827,6 +2939,18 @@
               "resources": "[\"core-bloques\"]",
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]",
               "scopes": "[\"GET\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-publicarAcuerdo",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-publicarAcuerdo\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\"]"
             }
           },
           {
@@ -3163,6 +3287,18 @@
               "resources": "[\"workflow-documentoContenido\"]",
               "scopes": "[\"POST\",\"PATCH\",\"PUT\"]",
               "applyPolicies": "[\"capturista-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-obtenerTipoPartesAcuerdo",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-obtenerTipoPartesAcuerdo\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\"]"
             }
           },
           {

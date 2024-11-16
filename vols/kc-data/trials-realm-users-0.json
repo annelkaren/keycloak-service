@@ -75,7 +75,7 @@
     } ],
     "disableableCredentialTypes" : [ ],
     "requiredActions" : [ ],
-    "realmRoles" : [ "OFICIAL_MAYOR", "default-roles-trials-realm" ],
+    "realmRoles" : [ "OFICIAL_MAYOR_OFICIALIA", "default-roles-trials-realm" ],
     "notBefore" : 0,
     "groups" : [ ]
   }, {
@@ -183,6 +183,32 @@
     "notBefore" : 0,
     "groups" : [ ]
   }, {
+    "id" : "ce50f647-f646-4d1a-b04b-ef7e337f24c1",
+    "username" : "encargadosala",
+    "firstName" : "Mario",
+    "lastName" : "Encargado Sala",
+    "email" : "encargadosala@sala.dev",
+    "emailVerified" : false,
+    "attributes" : {
+      "locale" : [ "es" ]
+    },
+    "createdTimestamp" : 1731709913261,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "4cfc70fd-8eeb-4535-b3a4-e0a7a2f30f76",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1731711088042,
+      "secretData" : "{\"value\":\"XJwU0fMAP2sUa9NjYWVkulo0MSjMG/0hxUietyDOcFc=\",\"salt\":\"ZClUzZPbq9ycJo7x6ty89A==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-trials-realm", "ENCARGADO_SALA" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  } ,{
     "id" : "b844a63e-be3a-44d2-941e-354588882cbf",
     "username" : "carrito",
     "firstName" : "Isabel",
@@ -256,7 +282,7 @@
     } ],
     "disableableCredentialTypes" : [ ],
     "requiredActions" : [ ],
-    "realmRoles" : [ "ADMINISTRADOR_JUZGADO", "OFICIAL_MAYOR", "SECRETARIO", "OFICIAL_MAYOR_JUZGADO", "default-roles-trials-realm", "CAPTURISTA", "ADMINISTRADOR", "DIGITALIZADOR", "JUEZ", "ENCARGADO_CARRITO" ],
+    "realmRoles" : [ "ADMINISTRADOR_JUZGADO", "OFICIAL_MAYOR_OFICIALIA", "SECRETARIO", "OFICIAL_MAYOR_JUZGADO", "default-roles-trials-realm", "CAPTURISTA", "ADMINISTRADOR", "DIGITALIZADOR", "JUEZ", "ENCARGADO_CARRITO" ],
     "notBefore" : 0,
     "groups" : [ ]
   }, {
