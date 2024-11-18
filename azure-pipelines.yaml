@@ -12,7 +12,10 @@ resources:
 variables:
   imageRepository: 'kccustom'
   containerRegistry: 'pjpuebla.azurecr.io'
-  tag: '$(Build.BuildNumber)'
+  ${{ if eq(variables['Build.SourceBranchName'], 'main') }}:
+    tag: '$(Build.BuildNumber)'
+  ${{ else }}:
+    tag: '$(Build.BuildId)'
   # Agent VM image name
   vmImageName: 'ubuntu-latest'
 
@@ -26,6 +29,7 @@ stages:
           vmImage: $(vmImageName)
         steps:
           - task: Docker@2
+            condition: and(succeeded(), in(variables['Build.SourceBranch'], 'refs/heads/develop', 'refs/heads/main'))
             displayName: Build and push an image to container registry
             inputs:
               containerRegistry: 'pjpueblanov'
