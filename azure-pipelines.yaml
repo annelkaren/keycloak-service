@@ -15,7 +15,7 @@ variables:
   ${{ if eq(variables['Build.SourceBranchName'], 'main') }}:
     tag: '$(Build.BuildNumber)'
   ${{ else }}:
-    tag: 'nightly'
+    tag: '$(Build.BuildId)'
   # Agent VM image name
   vmImageName: 'ubuntu-latest'
 
