@@ -2313,6 +2313,9 @@
                 "name": "PUT"
               },
               {
+                "name": "DELETE"
+              },
+              {
                 "name": "OPTIONS"
               }
             ],
@@ -2629,6 +2632,18 @@
               "resources": "[\"core-materias\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-bandeja-audienciasGenerales",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-audienciasGenerales\"]",
+              "scopes": "[\"DELETE\"]",
+              "applyPolicies": "[\"encargado-sala-policy\",\"secretario-policy\",\"juez-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           },
           {
