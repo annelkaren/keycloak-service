@@ -2252,6 +2252,30 @@
             "icon_uri": ""
           },
           {
+            "name": "workflow-amparos",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-amparos",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/documentos/amparo"
+            ],
+            "icon_uri": "",
+            "scopes": [
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              },
+              {
+                "name": "PUT"
+              },
+              {
+                "name": "OPTIONS"
+              }
+            ]
+          },
+          {
             "name": "workflow-obtenerTipoPartesAcuerdo",
             "ownerManagedAccess": false,
             "displayName": "workflow-obtenerTipoPartesAcuerdo",
@@ -2281,6 +2305,15 @@
             "scopes": [
               {
                 "name": "GET"
+              },
+              {
+                "name": "POST"
+              },
+              {
+                "name": "PUT"
+              },
+              {
+                "name": "OPTIONS"
               }
             ],
             "icon_uri": ""
@@ -2428,7 +2461,7 @@
             "config": {
               "resources": "[\"core-juzgados\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\",\"capturista-policy\",\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\",\"capturista-policy\",\"oficial_mayor-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           },
           {
@@ -3184,7 +3217,7 @@
             "config": {
               "resources": "[\"core-instituciones\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\",\"capturista-policy\",\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\",\"capturista-policy\",\"oficial_mayor-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           },
           {
@@ -3232,7 +3265,7 @@
             "config": {
               "resources": "[\"workflow-carpeta\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           },
           {
@@ -3316,7 +3349,7 @@
             "config": {
               "resources": "[\"workflow-movimientos\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"oficial_mayor-policy\",\"encargado-carrito-policy\"]"
+              "applyPolicies": "[\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           },
           {
@@ -3389,6 +3422,18 @@
               "resources": "[\"workflow-bandeja-asignados\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-amparo",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-amparos\"]",
+              "scopes": "[\"POST\",\"PUT\",\"OPTIONS\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\"]"
             }
           }
         ],
