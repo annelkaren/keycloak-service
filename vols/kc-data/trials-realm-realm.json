@@ -1637,6 +1637,21 @@
             "icon_uri": ""
           },
           {
+            "name": "core-procedimiento",
+            "ownerManagedAccess": false,
+            "displayName": "procedimiento",
+            "attributes": {},
+            "uris": [
+              "/api/core/procedimiento/{tipoJuicioId}"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "core-paises",
             "ownerManagedAccess": false,
             "displayName": "paises",
@@ -2160,6 +2175,21 @@
             "scopes": [
               {
                 "name": "POST"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "core-rubros",
+            "ownerManagedAccess": false,
+            "displayName": "Rubros",
+            "attributes": {},
+            "uris": [
+              "/api/core/rubro/{procedimientoId}"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
               }
             ],
             "icon_uri": ""
@@ -2755,6 +2785,18 @@
             }
           },
           {
+            "name": "read-core-procedimiento",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-procedimiento\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"secretario-policy\"]"
+            }
+          },
+          {
             "name": "read-workflow-obtenerPromociones",
             "description": "",
             "type": "scope",
@@ -2824,6 +2866,18 @@
               "resources": "[\"core-tipoaudiencia\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-rubros",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-rubros\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"secretario-policy\"]"
             }
           },
           {
