@@ -1573,6 +1573,21 @@
             "icon_uri": ""
           },
           {
+            "name": "workflow-obtenerAcuerdo",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-obtenerAcuerdo",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/documentos/obtenerAcuerdo/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "workflow-registros",
             "ownerManagedAccess": false,
             "displayName": "Registros antiguos ",
@@ -2701,6 +2716,18 @@
             }
           },
           {
+            "name": "read-workflow-obtenerAcuerdo",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-obtenerAcuerdo\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"secretario-policy\"]"
+            }
+          },
+          {
             "name": "manage-workflow-bandeja-audienciasGenerales",
             "description": "",
             "type": "scope",
@@ -3046,6 +3073,18 @@
               "resources": "[\"core-recursos\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\",\"capturista-policy\",\"digitalizador-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-actualizarAcuerdo",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-actualizarAcuerdo\"]",
+              "scopes": "[\"PUT\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"secretario-policy\"]"
             }
           },
           {
@@ -3420,6 +3459,21 @@
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\"]"
             }
+          },
+          {
+            "name": "workflow-actualizarAcuerdo",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-actualizarAcuerdo",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/documentos/actualizarAcuerdo"
+            ],
+            "scopes": [
+              {
+                "name": "PUT"
+              }
+            ],
+            "icon_uri": ""
           },
           {
             "name": "read-workflow-movimientos",
