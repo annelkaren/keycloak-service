@@ -1588,6 +1588,21 @@
             "icon_uri": ""
           },
           {
+            "name": "workflow-personas-detalle",
+            "ownerManagedAccess": false,
+            "displayName": "Personas detalle",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/personaDetalle/*"
+            ],
+            "scopes": [
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "workflow-registros",
             "ownerManagedAccess": false,
             "displayName": "Registros antiguos ",
@@ -2747,6 +2762,18 @@
             }
           },
           {
+            "name": "manage-workflow-personas-detalle",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-personas-detalle\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\"]"
+            }
+          },
+          {
             "name": "read-workflow-audiencias-motivos",
             "description": "",
             "type": "scope",
@@ -3251,6 +3278,7 @@
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\",\"capturista-policy\",\"oficial_mayor-policy\"]"
             }
           },
+
           {
             "name": "manage-workflow-demandas",
             "description": "",
