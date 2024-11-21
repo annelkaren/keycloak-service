@@ -3031,7 +3031,7 @@
             "config": {
               "resources": "[\"workflow-carpeta\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"administrador-policy\"]"
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
             }
           },
           {
