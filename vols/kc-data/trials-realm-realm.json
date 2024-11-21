@@ -2385,6 +2385,12 @@
             ],
             "scopes": [
               {
+                "name": "PATCH"
+              },
+              {
+                "name": "DELETE"
+              },
+              {
                 "name": "GET"
               },
               {
@@ -2392,9 +2398,6 @@
               },
               {
                 "name": "PUT"
-              },
-              {
-                "name": "DELETE"
               },
               {
                 "name": "OPTIONS"
@@ -2766,8 +2769,8 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"workflow-bandeja-audienciasGenerales\"]",
-              "scopes": "[\"DELETE\"]",
-              "applyPolicies": "[\"encargado-sala-policy\",\"secretario-policy\",\"juez-policy\",\"oficial_mayor_juzgado-policy\"]"
+              "scopes": "[\"DELETE\",\"PATCH\"]",
+              "applyPolicies": "[\"secretario-policy\",\"juez-policy\",\"oficial_mayor_juzgado-policy\",\"encargado-sala-policy\"]"
             }
           },
           {
