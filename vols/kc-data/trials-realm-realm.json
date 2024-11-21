@@ -2054,9 +2054,12 @@
               ]
             },
             "uris": [
-              "/api/workflow/exhorto"
+              "/api/workflow/exhorto/*"
             ],
             "scopes": [
+              {
+                "name": "GET"
+              },
               {
                 "name": "POST"
               }
@@ -2762,6 +2765,18 @@
               "resources": "[\"core-materias\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-exhorto",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-exhorto\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\"]"
             }
           },
           {
