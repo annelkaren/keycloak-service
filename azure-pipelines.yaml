@@ -80,6 +80,7 @@ stages:
                     kubernetesServiceConnection: 'alpha-latest-trials-1726267947420'
                     namespace: 'trials'
                     manifests: $(bake.manifestsBundle)
+                    rolloutStatusTimeout: 720 #12 mins
 
       - deployment: Deploy_Beta
         condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
