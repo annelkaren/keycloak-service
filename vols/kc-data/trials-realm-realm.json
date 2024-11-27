@@ -1573,6 +1573,21 @@
             "icon_uri": ""
           },
           {
+            "name": "core-desahogoaudiencia",
+            "ownerManagedAccess": false,
+            "displayName": "Desahogo_Audiencia",
+            "attributes": {},
+            "uris": [
+              "/api/core/desahogoaudiencia/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "workflow-audiencias-motivos",
             "ownerManagedAccess": false,
             "displayName": "audiencias-motivos",
@@ -2780,6 +2795,18 @@
               "resources": "[\"core-materias\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-desahogoaudiencia",
+            "description": "Desahogo Audiencia",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-desahogoaudiencia\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
             }
           },
           {
