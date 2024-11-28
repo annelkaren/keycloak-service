@@ -2497,6 +2497,21 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "workflow-crearAudiencias",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-crearAudiencias",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/audiencias/crearAudiencias"
+            ],
+            "scopes": [
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
           }
 
         ],
@@ -3748,6 +3763,18 @@
               "resources": "[\"workflow-actualizarAcuerdo\"]",
               "scopes": "[\"PUT\"]",
               "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"secretario-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-crearAudiencias",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-crearAudiencias\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\"]"
             }
           }
           
