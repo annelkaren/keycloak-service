@@ -1588,6 +1588,21 @@
             "icon_uri": ""
           },
           {
+            "name": "workflow-documentos-exhorto-salida",
+            "ownerManagedAccess": false,
+            "displayName": "exhorto-salida",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/exhorto/salida"
+            ],
+            "scopes": [
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "workflow-personas-detalle",
             "ownerManagedAccess": false,
             "displayName": "Personas detalle",
@@ -2816,6 +2831,18 @@
               "resources": "[\"workflow-audiencias-motivos\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"auxiliar-policy\",\"juez-policy\",\"secretario-policy\",\"encargado-sala-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-exhorto-salida",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-documentos-exhorto-salida\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"secretario-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           },
           {
