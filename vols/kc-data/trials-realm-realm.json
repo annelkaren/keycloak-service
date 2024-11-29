@@ -3159,7 +3159,7 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"workflow-carpeta\"]",
-              "scopes": "[\"POST\"]",
+              "scopes": "[\"POST\",\"PUT\"]",
               "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
             }
           },
@@ -3569,7 +3569,7 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"workflow-carpeta\"]",
-              "scopes": "[\"GET\"]",
+              "scopes": "[\"GET\",\"PUT\"]",
               "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           },
