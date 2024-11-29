@@ -1588,16 +1588,22 @@
             "icon_uri": ""
           },
           {
-            "name": "workflow-audiencias-motivos",
+            "name": "workflow-audiencias",
             "ownerManagedAccess": false,
-            "displayName": "audiencias-motivos",
+            "displayName": "Audiencias",
             "attributes": {},
             "uris": [
-              "/api/workflow/audiencias/motivos"
+              "/api/workflow/audiencias/*"
             ],
             "scopes": [
               {
+                "name": "PATCH"
+              },
+              {
                 "name": "GET"
+              },
+              {
+                "name": "POST"
               }
             ],
             "icon_uri": ""
@@ -2831,6 +2837,18 @@
             }
           },
           {
+            "name": "manage-workflow-audiencias",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-audiencias\"]",
+              "scopes": "[\"POST\",\"PATCH\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"encargado-sala-policy\",\"secretario-policy\",\"auxiliar-policy\",\"juez-policy\"]"
+            }
+          },
+          {
             "name": "read-core-desahogoaudiencia",
             "description": "Desahogo Audiencia",
             "type": "scope",
@@ -2867,15 +2885,15 @@
             }
           },
           {
-            "name": "read-workflow-audiencias-motivos",
+            "name": "read-workflow-audiencias",
             "description": "",
             "type": "scope",
             "logic": "POSITIVE",
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
-              "resources": "[\"workflow-audiencias-motivos\"]",
+              "resources": "[\"workflow-audiencias\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"auxiliar-policy\",\"juez-policy\",\"secretario-policy\",\"encargado-sala-policy\"]"
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"encargado-sala-policy\",\"secretario-policy\",\"auxiliar-policy\",\"juez-policy\"]"
             }
           },
           {
