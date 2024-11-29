@@ -1989,6 +1989,9 @@
               },
               {
                 "name": "POST"
+              },
+              {
+                "name": "PUT"
               }
             ],
             "icon_uri": ""
@@ -3159,7 +3162,7 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"workflow-carpeta\"]",
-              "scopes": "[\"POST\"]",
+              "scopes": "[\"POST\",\"PUT\"]",
               "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
             }
           },
