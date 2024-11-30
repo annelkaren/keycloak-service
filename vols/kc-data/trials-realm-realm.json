@@ -3555,7 +3555,7 @@
             "config": {
               "resources": "[\"workflow-editar-demandas\"]",
               "scopes": "[\"PATCH\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"oficial_mayor-policy\",\"capturista-policy\"]"
             }
           },
           {
@@ -3567,7 +3567,7 @@
             "config": {
               "resources": "[\"workflow-obtener-demanda\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"oficial_mayor-policy\",\"capturista-policy\"]"
             }
           },
           {
