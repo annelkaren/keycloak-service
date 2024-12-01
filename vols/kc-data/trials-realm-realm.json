@@ -1633,7 +1633,13 @@
             ],
             "scopes": [
               {
+                "name": "GET"
+              },
+              {
                 "name": "POST"
+              },
+              {
+                "name": "PUT"
               }
             ],
             "icon_uri": ""
@@ -2873,6 +2879,19 @@
             }
           },
           {
+            "name": "read-workflow-persona-detalle",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-personas-detalle\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
+            }
+          },
+          {
             "name": "manage-workflow-personas-detalle",
             "description": "",
             "type": "scope",
@@ -2880,8 +2899,8 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"workflow-personas-detalle\"]",
-              "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\"]"
+              "scopes": "[\"POST\",\"PUT\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
             }
           },
           {
