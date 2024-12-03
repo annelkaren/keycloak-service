@@ -2527,8 +2527,22 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "workflow-libro-gobierno",
+            "ownerManagedAccess": false,
+            "displayName": "Libro de Gobierno",
+            "attributes": {},
+            "uris": [
+              "api/workflow/carpeta/librogobierno"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
           }
-
         ],
         "policies": [
           {
@@ -2840,6 +2854,18 @@
               "resources": "[\"core-materias\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-libro-gobierno",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-libro-gobierno\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor-policy\",\"secretario-policy\",\"digitalizador-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"auxiliar-policy\",\"encargado-carrito-policy\",\"administrador-policy\",\"encargado-sala-policy\",\"capturista-policy\",\"juez-policy\",\"admin-juzgado-policy\"]"
             }
           },
           {
