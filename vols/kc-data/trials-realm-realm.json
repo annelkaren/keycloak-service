@@ -1586,6 +1586,21 @@
             "icon_uri": ""
           },
           {
+            "name": "workflow-bandeja-notificaciones",
+            "ownerManagedAccess": false,
+            "displayName": "Notificaciones",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/bandeja/notificaciones/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "core-desahogoaudiencia",
             "ownerManagedAccess": false,
             "displayName": "Desahogo_Audiencia",
@@ -2722,7 +2737,7 @@
             "config": {
               "resources": "[\"core-menu\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"oficial_mayor-policy\",\"digitalizador-policy\",\"administrador-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"capturista-policy\",\"admin-juzgado-policy\",\"encargado-carrito-policy\",\"tecnico_juzgado-policy\"]"
+              "applyPolicies": "[\"oficial_mayor-policy\",\"digitalizador-policy\",\"administrador-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"diligenciario-policy\",\"capturista-policy\",\"admin-juzgado-policy\",\"encargado-carrito-policy\",\"tecnico_juzgado-policy\"]"
             }
           },
           {
@@ -2869,6 +2884,18 @@
             }
           },
           {
+            "name": "read-notificaciones",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-notificaciones\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"diligenciario-policy\"]"
+            }
+          },
+          {
             "name": "read-core-materias",
             "description": "",
             "type": "scope",
@@ -2903,21 +2930,6 @@
               "scopes": "[\"POST\",\"PATCH\"]",
               "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"encargado-sala-policy\",\"secretario-policy\",\"auxiliar-policy\",\"juez-policy\"]"
             }
-          },
-          {
-            "name": "workflow-bandeja-notificaciones",
-            "ownerManagedAccess": false,
-            "displayName": "bandeja-notificaciones",
-            "attributes": {},
-            "uris": [
-              "/api/workflow/bandeja/notificaciones/*"
-            ],
-            "scopes": [
-              {
-                "name": "GET"
-              }
-            ],
-            "icon_uri": ""
           },
           {
             "name": "read-core-desahogoaudiencia",
@@ -2966,18 +2978,6 @@
               "resources": "[\"workflow-personas-detalle\"]",
               "scopes": "[\"POST\",\"PUT\"]",
               "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
-            }
-          },
-          {
-            "name": "read-workflow-bandeja-notificaciones",
-            "description": "",
-            "type": "scope",
-            "logic": "POSITIVE",
-            "decisionStrategy": "AFFIRMATIVE",
-            "config": {
-              "resources": "[\"workflow-bandeja-notificaciones\"]",
-              "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"diligenciario-policy\"]"
             }
           },
           {
