@@ -264,6 +264,19 @@
         }
       },
       {
+        "id": "8bd0178f-cd42-43ad-be54-c26d336820bc",
+        "name": "DILIGENCIARIO",
+        "description": "diligenciario",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
+        "attributes": {
+          "client-role": [
+            "true"
+          ]
+        }
+      },
+      {
         "id": "23b51b70-a532-491a-bd02-e00a9a8091b3",
         "name": "ENCARGADO_CARRITO",
         "description": "Encargado carrito",
@@ -2678,6 +2691,17 @@
             }
           },
           {
+            "name": "diligenciario-policy",
+            "description": "",
+            "type": "role",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "fetchRoles": "false",
+              "roles": "[{\"id\":\"DILIGENCIARIO\",\"required\":false}]"
+            }
+          },
+          {
             "name": "read-core-juzgados",
             "description": "",
             "type": "scope",
@@ -2881,6 +2905,21 @@
             }
           },
           {
+            "name": "workflow-bandeja-notificaciones",
+            "ownerManagedAccess": false,
+            "displayName": "bandeja-notificaciones",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/bandeja/notificaciones/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "read-core-desahogoaudiencia",
             "description": "Desahogo Audiencia",
             "type": "scope",
@@ -2927,6 +2966,18 @@
               "resources": "[\"workflow-personas-detalle\"]",
               "scopes": "[\"POST\",\"PUT\"]",
               "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-bandeja-notificaciones",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-notificaciones\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"diligenciario-policy\"]"
             }
           },
           {
