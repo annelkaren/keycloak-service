@@ -291,6 +291,15 @@
             "JUZGADO"
           ]
         }
+      },
+      {
+        "id": "bde6eac5-2d5f-4d47-9ae7-5737842eb945",
+        "name": "PROYECTISTA",
+        "description": "",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
+        "attributes": {}
       }
     ],
     "client": {
@@ -2718,6 +2727,17 @@
             "config": {
               "fetchRoles": "false",
               "roles": "[{\"id\":\"AUXILIAR_OFICIAL_MAYOR_JUZGADO\",\"required\":false}]"
+            }
+          },
+          {
+            "name": "proyectista-policy",
+            "description": "",
+            "type": "role",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "fetchRoles": "false",
+              "roles": "[{\"id\":\"PROYECTISTA\",\"required\":false}]"
             }
           },
           {
