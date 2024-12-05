@@ -2542,6 +2542,21 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "workflow-documento-acuerdos",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-documento-acuerdos",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/documentos/acuerdos/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -3841,6 +3856,18 @@
               "resources": "[\"workflow-crearAudiencias\"]",
               "scopes": "[\"POST\"]",
               "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-documento-acuerdos",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-documento-acuerdos\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
             }
           }
           
