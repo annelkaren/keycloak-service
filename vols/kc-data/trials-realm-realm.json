@@ -1595,6 +1595,21 @@
             "icon_uri": ""
           },
           {
+            "name": "workflow-notificaciones",
+            "ownerManagedAccess": false,
+            "displayName": "notificaciones",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/notificaciones/create/*"
+            ],
+            "scopes": [
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "workflow-bandeja-notificaciones",
             "ownerManagedAccess": false,
             "displayName": "Notificaciones",
@@ -2916,6 +2931,18 @@
               "resources": "[\"core-personas\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"admin-juzgado-policy\",\"administrador-policy\",\"encargado-carrito-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-notificaciones",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-notificaciones\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           },
           {
