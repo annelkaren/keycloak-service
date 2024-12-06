@@ -291,6 +291,15 @@
             "JUZGADO"
           ]
         }
+      },
+      {
+        "id": "bde6eac5-2d5f-4d47-9ae7-5737842eb945",
+        "name": "PROYECTISTA",
+        "description": "",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
+        "attributes": {}
       }
     ],
     "client": {
@@ -1586,6 +1595,21 @@
             "icon_uri": ""
           },
           {
+            "name": "workflow-notificaciones",
+            "ownerManagedAccess": false,
+            "displayName": "notificaciones",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/notificaciones/create/*"
+            ],
+            "scopes": [
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "workflow-bandeja-notificaciones",
             "ownerManagedAccess": false,
             "displayName": "Notificaciones",
@@ -2721,6 +2745,17 @@
             }
           },
           {
+            "name": "proyectista-policy",
+            "description": "",
+            "type": "role",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "fetchRoles": "false",
+              "roles": "[{\"id\":\"PROYECTISTA\",\"required\":false}]"
+            }
+          },
+          {
             "name": "diligenciario-policy",
             "description": "",
             "type": "role",
@@ -2896,6 +2931,18 @@
               "resources": "[\"core-personas\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"admin-juzgado-policy\",\"administrador-policy\",\"encargado-carrito-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-notificaciones",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-notificaciones\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           },
           {
