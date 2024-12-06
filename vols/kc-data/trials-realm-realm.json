@@ -3786,7 +3786,7 @@
             "config": {
               "resources": "[\"workflow-movimientos\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"oficial_mayor_juzgado-policy\"]"
+              "applyPolicies": "[\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
             }
           },
           {
