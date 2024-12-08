@@ -2609,6 +2609,21 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "workflow-documentos-promocion",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-documentos-promocion",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/documentos/promocion/*"
+            ],
+            "scopes": [
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -3967,8 +3982,19 @@
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
             }
+          },
+          {
+            "name": "manage-workflow-documentos-promocion",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-documentos-promocion\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\"]"
+            }
           }
-          
         ],
         "scopes": [
           {
