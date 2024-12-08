@@ -1595,6 +1595,21 @@
             "icon_uri": ""
           },
           {
+            "name": "workflow-sentencia-publica",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-sentencia-publica",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/documentos/sentencia/publica/{docId}"
+            ],
+            "scopes": [
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "workflow-notificaciones",
             "ownerManagedAccess": false,
             "displayName": "notificaciones",
@@ -1616,6 +1631,21 @@
             "attributes": {},
             "uris": [
               "/api/workflow/bandeja/notificaciones/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "workflow-carpeta-sentencia",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-carpeta-sentencia",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/carpeta/sentencia"
             ],
             "scopes": [
               {
@@ -2922,6 +2952,18 @@
             }
           },
           {
+            "name": "manage-workflow-sentencia-publica",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-sentencia-publica\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"proyectista-policy\"]"
+            }
+          },
+          {
             "name": "read-core-personas",
             "description": "",
             "type": "scope",
@@ -2979,6 +3021,18 @@
               "resources": "[\"workflow-libro-gobierno\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"oficial_mayor-policy\",\"secretario-policy\",\"digitalizador-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"auxiliar-policy\",\"encargado-carrito-policy\",\"administrador-policy\",\"encargado-sala-policy\",\"capturista-policy\",\"juez-policy\",\"admin-juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-carpeta-sentencia",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-carpeta-sentencia\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"proyectista-policy\"]"
             }
           },
           {
