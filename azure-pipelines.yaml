@@ -10,12 +10,12 @@ resources:
   - repo: self
 
 variables:
-  # Container registry service connection established during pipeline creation
-  dockerRegistryServiceConnection: '61927f2e-b580-4647-9b3a-6b59e0eb9f32'
   imageRepository: 'kccustom'
   containerRegistry: 'pjpuebla.azurecr.io'
-  dockerfilePath: '**/Dockerfile'
-  tag: '$(Build.BuildNumber)'
+  ${{ if eq(variables['Build.SourceBranchName'], 'main') }}:
+    tag: '$(Build.BuildNumber)'
+  ${{ else }}:
+    tag: '$(Build.BuildId)'
   # Agent VM image name
   vmImageName: 'ubuntu-latest'
 
@@ -29,12 +29,13 @@ stages:
           vmImage: $(vmImageName)
         steps:
           - task: Docker@2
+            condition: and(succeeded(), in(variables['Build.SourceBranch'], 'refs/heads/develop', 'refs/heads/main'))
             displayName: Build and push an image to container registry
             inputs:
-              command: buildAndPush
+              containerRegistry: 'pjpueblanov'
               repository: $(imageRepository)
-              dockerfile: $(dockerfilePath)
-              containerRegistry: $(dockerRegistryServiceConnection)
+              command: 'buildAndPush'
+              Dockerfile: '**/Dockerfile'
               tags: |
                 $(tag)
   - stage: Deploy

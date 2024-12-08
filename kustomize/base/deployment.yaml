@@ -11,7 +11,7 @@ spec:
       initContainers:
         - name: kccustom
           image: pjpuebla.azurecr.io/kccustom:0.0.1
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
           command:
             - sh
           args:
@@ -27,7 +27,7 @@ spec:
               name: realm
       containers:
         - name: keycloak
-          image: quay.io/keycloak/keycloak:26.0.0
+          image: quay.io/keycloak/keycloak:26.0
           imagePullPolicy: IfNotPresent
           args:
             - start
