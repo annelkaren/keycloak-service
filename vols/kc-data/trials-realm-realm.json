@@ -2513,7 +2513,7 @@
             "displayName": "workflow-amparos",
             "attributes": {},
             "uris": [
-              "/api/workflow/documentos/amparo"
+              "/api/workflow/documentos/amparo/*"
             ],
             "icon_uri": "",
             "scopes": [
@@ -3048,6 +3048,30 @@
               "resources": "[\"workflow-sentencia-publica\"]",
               "scopes": "[\"POST\"]",
               "applyPolicies": "[\"proyectista-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-amparo",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-amparos\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-amparo",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-amparos\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\"]"
             }
           },
           {
