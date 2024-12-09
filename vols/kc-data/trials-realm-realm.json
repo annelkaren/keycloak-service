@@ -1595,6 +1595,21 @@
             "icon_uri": ""
           },
           {
+            "name": "workflow-bandeja-ListaEstrados",
+            "ownerManagedAccess": false,
+            "displayName": "Lista Estrados",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/listaestrado/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "workflow-sentencia-publica",
             "ownerManagedAccess": false,
             "displayName": "workflow-sentencia-publica",
@@ -3009,6 +3024,18 @@
               "resources": "[\"core-personas\"]",
               "scopes": "[\"DELETE\",\"PUT\",\"POST\"]",
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-ListaEstrado",
+            "description": "Lista Estrado",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-ListaEstrados\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"diligenciario-policy\"]"
             }
           },
           {
