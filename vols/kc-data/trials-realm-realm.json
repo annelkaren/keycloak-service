@@ -2714,6 +2714,21 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "workflow-enviar-notificaciones",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-enviar-notificaciones",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/documentos/enviarNotificacion"
+            ],
+            "scopes": [
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -4179,6 +4194,18 @@
               "resources": "[\"workflow-publicar-sentencia\"]",
               "scopes": "[\"POST\"]",
               "applyPolicies": "[\"proyectista-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-enviar-notificaciones",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-enviar-notificaciones\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
             }
           }
         ],
