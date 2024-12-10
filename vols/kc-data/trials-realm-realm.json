@@ -1650,6 +1650,9 @@
             "scopes": [
               {
                 "name": "GET"
+              },
+              {
+                "name": "POST"
               }
             ],
             "icon_uri": ""
@@ -3087,6 +3090,18 @@
               "resources": "[\"workflow-amparos\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-bandeja-notificaciones",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-notificaciones\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"diligenciario-policy\"]"
             }
           },
           {
