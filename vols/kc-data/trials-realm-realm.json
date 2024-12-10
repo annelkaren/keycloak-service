@@ -2944,7 +2944,7 @@
             "config": {
               "resources": "[\"core-menu\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"oficial_mayor-policy\",\"digitalizador-policy\",\"administrador-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"diligenciario-policy\",\"capturista-policy\",\"admin-juzgado-policy\",\"encargado-carrito-policy\",\"tecnico_juzgado-policy\",\"auxiliar-policy\",\"proyectista-policy\",\"encargado-sala-policy\"]"
+              "applyPolicies": "[\"oficial_mayor-policy\",\"digitalizador-policy\",\"administrador-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"diligenciario-policy\",\"capturista-policy\",\"admin-juzgado-policy\",\"encargado-carrito-policy\",\"tecnico_juzgado-policy\",\"auxiliar-policy\",\"proyectista-policy\",\"encargado-sala-policy\",\"comisario-policy\"]"
             }
           },
           {
@@ -3628,7 +3628,7 @@
             "config": {
               "resources": "[\"core-recursos\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\",\"capturista-policy\",\"digitalizador-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"diligenciario-policy\",\"proyectista-policy\",\"auxiliar-policy\"]"
+              "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\",\"capturista-policy\",\"digitalizador-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"diligenciario-policy\",\"proyectista-policy\",\"auxiliar-policy\",\"comisario-policy\"]"
             }
           },
           {
@@ -3810,7 +3810,7 @@
             "config": {
               "resources": "[\"caratula\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\",\"encargado-carrito-policy\",\"oficial_mayor-policy\",\"administrador-policy\",\"admin-juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"secretario-policy\",\"digitalizador-policy\",\"auxiliar-policy\""
+              "applyPolicies": "[\"capturista-policy\",\"encargado-carrito-policy\",\"oficial_mayor-policy\",\"administrador-policy\",\"admin-juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"secretario-policy\",\"digitalizador-policy\",\"auxiliar-policy\"]"
             }
           },
           {
