@@ -209,6 +209,32 @@
     "notBefore" : 0,
     "groups" : [ ]
   }, {
+    "id" : "972c8009-d70f-4056-9986-647d5186d311",
+    "username" : "diligenciario",
+    "firstName" : "Marisol",
+    "lastName" : "Diligenciario",
+    "email" : "diligenciario@diligenciario.dev",
+    "emailVerified" : true,
+    "attributes" : {
+      "locale" : [ "es" ]
+    },
+    "createdTimestamp" : 1733337600446,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "3b4b206a-4b8e-42a0-9346-d61aea10cbcd",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1733337644980,
+      "secretData" : "{\"value\":\"FzrLZYmHJl0a3AOqETNfsoJfG/nMBa2KWY7j6Ul2LB4=\",\"salt\":\"2kH04tVikZzhYCMYOJ7CSQ==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-trials-realm", "DILIGENCIARIO" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  },{
     "id" : "ce50f647-f646-4d1a-b04b-ef7e337f24c1",
     "username" : "encargadosala",
     "firstName" : "Mario",
@@ -335,6 +361,87 @@
     "disableableCredentialTypes" : [ ],
     "requiredActions" : [ ],
     "realmRoles" : [ "default-roles-trials-realm", "CAPTURISTA" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  },
+  {
+    "id" : "37c467af-6f04-4a81-9dc1-f4565cbb5278",
+    "username" : "juez",
+    "firstName" : "Armando",
+    "lastName" : "Pérez",
+    "email" : "juez@juez.dev",
+    "emailVerified" : true,
+    "attributes" : {
+      "locale" : [ "es" ]
+    },
+    "createdTimestamp" : 1733839028929,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "51778a2d-ab22-4473-816d-543fdd9be381",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1733839063226,
+      "secretData" : "{\"value\":\"S5ODLfxkU0+OAluAF4ht/2a9l/D55YyW9K0vCH9PTxg=\",\"salt\":\"Ef0G+/CcxhRIeNJVF+l+zw==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-trials-realm", "JUEZ" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  },
+  {
+    "id" : "9a8cbb8a-945c-4efa-9871-c66d730a38df",
+    "username" : "comisario",
+    "firstName" : "Silvia",
+    "lastName" : "Rodriguez",
+    "email" : "comisario@comisario.dev",
+    "emailVerified" : true,
+    "attributes" : {
+      "locale" : [ "es" ]
+    },
+    "createdTimestamp" : 1733839137588,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "9b3c9088-de29-4dd5-83a5-c32bcda0a96f",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1733839155173,
+      "secretData" : "{\"value\":\"3stlOgjRugVP+DRd+jYZZBk4Lx4szK1jOUoLNdXv0Fo=\",\"salt\":\"S7rVIk71AFnGI+ISt09t8A==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-trials-realm", "COMISARIO" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  },
+  {
+    "id" : "8b0db7e3-7cc0-4246-bed1-02d6ff3c5dd3",
+    "username" : "proyectista",
+    "firstName" : "Miguel",
+    "lastName" : "Proyectista",
+    "email" : "proyectista@proyectista.dev",
+    "emailVerified" : true,
+    "attributes" : {
+      "locale" : [ "es" ]
+    },
+    "createdTimestamp" : 1733345715086,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "4c3dfbb3-623b-4563-88f9-211886e3bbd2",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1733345729442,
+      "secretData" : "{\"value\":\"/YULaQiPFOzIzMSmaGwTRh35mAx61+E+0NGoIy/0igk=\",\"salt\":\"6K3qmd0DFEniEUe0YjpLog==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-trials-realm", "PROYECTISTA" ],
     "notBefore" : 0,
     "groups" : [ ]
   }, {
