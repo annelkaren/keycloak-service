@@ -3751,8 +3751,8 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"core-salas\"]",
-              "scopes": "[\"PUT\",\"DELETE\",\"POST\"]",
-              "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
+              "scopes": "[\"POST\",\"PUT\",\"DELETE\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"administrador-policy\",\"admin-juzgado-policy\",\"tecnico_juzgado-policy\",\"secretario-policy\"]"
             }
           },
           {
@@ -3788,7 +3788,7 @@
             "config": {
               "resources": "[\"core-salas\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"administrador-policy\",\"admin-juzgado-policy\",\"tecnico_juzgado-policy\",\"secretario-policy\"]"
             }
           },
           {
