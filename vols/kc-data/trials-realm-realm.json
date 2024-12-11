@@ -2655,21 +2655,6 @@
             "icon_uri": ""
           },
           {
-            "name": "workflow-libro-gobierno",
-            "ownerManagedAccess": false,
-            "displayName": "Libro de Gobierno",
-            "attributes": {},
-            "uris": [
-              "api/workflow/carpeta/librogobierno"
-            ],
-            "scopes": [
-              {
-                "name": "GET"
-              }
-            ],
-            "icon_uri": ""
-          },
-          {
             "name": "workflow-documento-acuerdos",
             "ownerManagedAccess": false,
             "displayName": "workflow-documento-acuerdos",
@@ -3190,18 +3175,6 @@
             }
           },
           {
-            "name": "read-workflow-libro-gobierno",
-            "description": "",
-            "type": "scope",
-            "logic": "POSITIVE",
-            "decisionStrategy": "AFFIRMATIVE",
-            "config": {
-              "resources": "[\"workflow-libro-gobierno\"]",
-              "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"oficial_mayor-policy\",\"secretario-policy\",\"digitalizador-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"auxiliar-policy\",\"encargado-carrito-policy\",\"administrador-policy\",\"encargado-sala-policy\",\"capturista-policy\",\"juez-policy\",\"admin-juzgado-policy\"]"
-            }
-          },
-          {
             "name": "read-workflow-carpeta-sentencia",
             "description": "",
             "type": "scope",
@@ -3427,7 +3400,7 @@
             "config": {
               "resources": "[\"workflow-oficio\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"administrador-policy\",\"secretario-policy\"]"
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"administrador-policy\",\"secretario-policy\",\"capturista-policy\"]"
             }
           },
           {
@@ -3981,7 +3954,7 @@
             "config": {
               "resources": "[\"workflow-carpeta\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"oficial_mayor-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"proyectista-policy\",\"auxiliar-policy\",\"encargado-sala-policy\"]"
+              "applyPolicies": "[\"oficial_mayor-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"proyectista-policy\",\"auxiliar-policy\",\"encargado-sala-policy\",\"capturista-policy\"]"
             }
           },
           {
