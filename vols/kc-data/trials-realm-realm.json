@@ -1548,21 +1548,6 @@
             "icon_uri": ""
           },
           {
-            "name": "workflow-etiquetas",
-            "ownerManagedAccess": false,
-            "displayName": "Tipo Juicio Etiquetas",
-            "attributes": {},
-            "uris": [
-              "/api/workflow/etiquetas/*"
-            ],
-            "scopes": [
-              {
-                "name": "GET"
-              }
-            ],
-            "icon_uri": ""
-          },
-          {
             "name": "core-especialidad",
             "ownerManagedAccess": false,
             "displayName": "Especialidad",
@@ -3629,18 +3614,6 @@
               "resources": "[\"core-recursos\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\",\"capturista-policy\",\"digitalizador-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"diligenciario-policy\",\"proyectista-policy\",\"auxiliar-policy\",\"comisario-policy\"]"
-            }
-          },
-          {
-            "name": "read-workflow-etiquetas",
-            "description": "",
-            "type": "scope",
-            "logic": "POSITIVE",
-            "decisionStrategy": "AFFIRMATIVE",
-            "config": {
-              "resources": "[\"workflow-etiquetas\"]",
-              "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"administrador-policy\"]"
             }
           },
           {
