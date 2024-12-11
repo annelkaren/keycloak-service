@@ -3771,7 +3771,7 @@
             "config": {
               "resources": "[\"sello\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\",\"encargado-carrito-policy\",\"oficial_mayor-policy\",\"administrador-policy\",\"admin-juzgado-policy\",\"digitalizador-policy\",\"oficial_mayor_juzgado-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"encargado-carrito-policy\",\"oficial_mayor-policy\",\"administrador-policy\",\"admin-juzgado-policy\",\"digitalizador-policy\",\"oficial_mayor_juzgado-policy\",\"auxiliar-policy\"]"
             }
           },
           {
@@ -3963,7 +3963,7 @@
             "config": {
               "resources": "[\"workflow-documentos\"]",
               "scopes": "[\"PUT\",\"POST\",\"DELETE\"]",
-              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\",\"oficial_mayor_juzgado-policy\",\"auxiliar-policy\"]"
             }
           },
           {
