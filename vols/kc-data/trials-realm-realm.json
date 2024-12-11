@@ -3541,7 +3541,7 @@
             "config": {
               "resources": "[\"workflow-documentoDetalle\"]",
               "scopes": "[\"POST\",\"GET\"]",
-              "applyPolicies": "[\"oficial_mayor-policy\",\"capturista-policy\"]"
+              "applyPolicies": "[\"oficial_mayor-policy\",\"capturista-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
             }
           },
           {
