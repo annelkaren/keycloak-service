@@ -169,7 +169,7 @@
       },
       {
         "id": "7baa2942-2d00-442d-ab73-b291470bd033",
-        "name": "ADMINISTRADOR",
+        "name": "ADMINISTRADOR_SISTEMA",
         "description": "Administrador (sistema)",
         "composite": false,
         "clientRole": false,
@@ -2739,7 +2739,7 @@
             "decisionStrategy": "UNANIMOUS",
             "config": {
               "fetchRoles": "false",
-              "roles": "[{\"id\":\"ADMINISTRADOR\",\"required\":false}]"
+              "roles": "[{\"id\":\"ADMINISTRADOR_SISTEMA\",\"required\":false}]"
             }
           },
           {
