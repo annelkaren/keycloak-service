@@ -2743,6 +2743,21 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "workflow-audiencias-agenda",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-audiencias-agenda",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/audiencias/getAgenda/{salaId}"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -4231,6 +4246,18 @@
               "resources": "[\"workflow-enviar-notificaciones\"]",
               "scopes": "[\"POST\"]",
               "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-audiencias-agenda",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-audiencias-agenda\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\"]"
             }
           }
         ],
