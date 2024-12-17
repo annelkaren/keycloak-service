@@ -1621,6 +1621,21 @@
             "icon_uri": ""
           },
           {
+            "name": "core-religiones",
+            "ownerManagedAccess": false,
+            "displayName": "religiones",
+            "attributes": {},
+            "uris": [
+              "/api/core/religiones/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "workflow-sentencia-publica",
             "ownerManagedAccess": false,
             "displayName": "workflow-sentencia-publica",
@@ -2728,6 +2743,21 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "workflow-audiencias-agenda",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-audiencias-agenda",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/audiencias/getAgenda/{salaId}"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -3037,6 +3067,18 @@
             "config": {
               "resources": "[\"core-estados\"]",
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\",\"capturista-policy\",\"oficial_mayor-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"auxiliar-policy\",\"proyectista-policy\",\"encargado-sala-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-religiones",
+            "description": "Religiones",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-religiones\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"secretario-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           },
           {
@@ -4204,6 +4246,18 @@
               "resources": "[\"workflow-enviar-notificaciones\"]",
               "scopes": "[\"POST\"]",
               "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-audiencias-agenda",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-audiencias-agenda\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\"]"
             }
           }
         ],
