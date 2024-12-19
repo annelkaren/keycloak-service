@@ -4089,7 +4089,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-oficio\"]",
               "scopes": "[\"PATCH\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"proyectista-policy\",\"comisario-policy\",\"digitalizador-policy\",\"oficial_mayor-policy\"]"
             }
           },
           {
