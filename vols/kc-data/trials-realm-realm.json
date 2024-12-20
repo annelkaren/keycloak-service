@@ -4101,7 +4101,7 @@
             "config": {
               "resources": "[\"workflow-documentoContenido\"]",
               "scopes": "[\"POST\",\"PATCH\",\"PUT\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\",\"capturista-policy\",\"diligenciario-policy\"]"
             }
           },
           {
