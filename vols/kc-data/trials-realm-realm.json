@@ -1636,6 +1636,21 @@
             "icon_uri": ""
           },
           {
+            "name": "workflow-asistencia-audiencia",
+            "ownerManagedAccess": false,
+            "displayName": "Asistencia Audiencia",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/audienciaasistencia/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "core-religiones",
             "ownerManagedAccess": false,
             "displayName": "religiones",
@@ -3094,6 +3109,18 @@
               "resources": "[\"core-materia-pericial\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"secretario-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-asistencia-audiencia",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-asistencia-audiencia\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"secretario-policy\",\"juez-policy\",\"encargado-sala-policy\"]"
             }
           },
           {
