@@ -3409,7 +3409,7 @@
             "config": {
               "resources": "[\"workflow-obtenerAcuerdos\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\"]"
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\",\"diligenciario-policy\"]"
             }
           },
           {
@@ -3457,7 +3457,7 @@
             "config": {
               "resources": "[\"workflow-obtenerPromociones\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\"]"
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\",\"diligenciario-policy\"]"
             }
           },
           {
@@ -3541,7 +3541,7 @@
             "config": {
               "resources": "[\"core-tipoacuerdo\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"secretario-policy\"]"
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"secretario-policy\",\"diligenciario-policy\"]"
             }
           },
           {
@@ -3553,7 +3553,7 @@
             "config": {
               "resources": "[\"core-acuerdo-rubros\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"tecnico_juzgado-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\"]"
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"diligenciario-policy\"]"
             }
           },
           {
@@ -3577,7 +3577,7 @@
             "config": {
               "resources": "[\"core-etapaprocesal\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\"]"
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\",\"diligenciario-policy\"]"
             }
           },
           {
