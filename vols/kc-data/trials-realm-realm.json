@@ -2788,6 +2788,27 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "workflow-transferencias",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-transferencias",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/transferencias/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              },
+              {
+                "name": "PUT"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -4312,6 +4333,42 @@
               "resources": "[\"workflow-audiencias-agenda\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-transferencias",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-transferencias\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"admin-juzgado-policy\",\"secretario-policy\",\"juez-policy\",\"diligenciario-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-transferencias-post",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-transferencias\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"admin-juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "workflow-transferencias-put",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-transferencias\"]",
+              "scopes": "[\"PUT\"]",
+              "applyPolicies": "[\"comisario-policy\",\"secretario-policy\",\"juez-policy\",\"tecnico_juzgado-policy\",\"diligenciario-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\"]"
             }
           }
         ],
