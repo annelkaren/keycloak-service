@@ -1,0 +1,14 @@
+services:
+#  postgres: 
+#    ports: !override
+#      - "5433:5432" 
+#     deploy:
+#       replicas: 0
+      
+  keycloak-server:
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: adminpjp
+      KC_BOOTSTRAP_ADMIN_PASSWORD: Alohomora.01
+      
+    #extra_hosts:
+    # - postgres:172.31.254.131
