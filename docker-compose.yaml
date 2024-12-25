@@ -7,7 +7,7 @@ services:
       POSTGRES_USER: trialsusr
       POSTGRES_PASSWORD: "Chang3Me!"
     ports:
-      - '5433:5432'
+      - '5432:5432'
     volumes:
       - ./vols/pg-data:/var/lib/postgresql/data
       - ./vols/setup.sql:/docker-entrypoint-initdb.d/setup.sql
