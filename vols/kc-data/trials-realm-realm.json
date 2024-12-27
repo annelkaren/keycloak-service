@@ -1661,6 +1661,9 @@
             "scopes": [
               {
                 "name": "GET"
+              },
+              {
+                "name": "POST"
               }
             ],
             "icon_uri": ""
@@ -3145,6 +3148,18 @@
               "resources": "[\"core-tipo-pruebas\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"secretario-policy\",\"tecnico_juzgado-policy\",\"proyectista-policy\",\"juez-policy\",\"oficial_mayor_juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-asistencia-audiencia",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-asistencia-audiencia\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"juez-policy\",\"secretario-policy\",\"encargado-sala-policy\"]"
             }
           },
           {
