@@ -1621,6 +1621,21 @@
             "icon_uri": ""
           },
           {
+            "name": "core-tipo-pruebas",
+            "ownerManagedAccess": false,
+            "displayName": "TipoPruebas",
+            "attributes": {},
+            "uris": [
+              "/api/core/tipoPruebas/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "core-materia-pericial",
             "ownerManagedAccess": false,
             "displayName": "Materia Pericial",
@@ -3118,6 +3133,18 @@
             "config": {
               "resources": "[\"core-estados\"]",
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\",\"capturista-policy\",\"oficial_mayor-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"auxiliar-policy\",\"proyectista-policy\",\"encargado-sala-policy\"]"
+            }
+          },
+          {
+            "name": "core-tipo-pruebas",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-tipo-pruebas\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"secretario-policy\",\"tecnico_juzgado-policy\",\"proyectista-policy\",\"juez-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           },
           {
