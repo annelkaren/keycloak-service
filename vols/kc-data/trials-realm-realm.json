@@ -1621,6 +1621,21 @@
             "icon_uri": ""
           },
           {
+            "name": "workflow-notificaciones-estado",
+            "ownerManagedAccess": false,
+            "displayName": "Actualizar estado notificaciones",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/bandeja/notificaciones/{estado}"
+            ],
+            "scopes": [
+              {
+                "name": "PATCH"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "core-tipo-pruebas",
             "ownerManagedAccess": false,
             "displayName": "TipoPruebas",
@@ -3497,6 +3512,18 @@
               "resources": "[\"core-roles\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-notificaciones-estado",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-notificaciones-estado\"]",
+              "scopes": "[\"PATCH\"]",
+              "applyPolicies": "[\"diligenciario-policy\"]"
             }
           },
           {
