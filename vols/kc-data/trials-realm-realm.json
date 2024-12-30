@@ -1621,6 +1621,21 @@
             "icon_uri": ""
           },
           {
+            "name": "core-cuestionario",
+            "ownerManagedAccess": false,
+            "displayName": "Cuestionario",
+            "attributes": {},
+            "uris": [
+              "/api/core/cuestionario/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "workflow-notificaciones-estado",
             "ownerManagedAccess": false,
             "displayName": "Actualizar estado notificaciones",
@@ -1987,6 +2002,21 @@
             "attributes": {},
             "uris": [
               "/api/workflow/documentos/obtenerPromociones/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "core-derechosHumanos",
+            "ownerManagedAccess": false,
+            "displayName": "Derechos Humanos",
+            "attributes": {},
+            "uris": [
+              "/api/core/derechosHumanos/*"
             ],
             "scopes": [
               {
@@ -3154,6 +3184,18 @@
             }
           },
           {
+            "name": "read-core-cuestionario",
+            "description": "Cuestionario",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-cuestionario\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"secretario-policy\",\"proyectista-policy\"]"
+            }
+          },
+          {
             "name": "core-tipo-pruebas",
             "description": "",
             "type": "scope",
@@ -3476,6 +3518,18 @@
               "resources": "[\"workflow-personas-documentos\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"secretario-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-derechosHumanos",
+            "description": "Derechos Humanos",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-derechosHumanos\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"secretario-policy\",\"proyectista-policy\"]"
             }
           },
           {
