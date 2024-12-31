@@ -1636,6 +1636,27 @@
             "icon_uri": ""
           },
           {
+            "name": "workflow-comentarios-asistentes",
+            "ownerManagedAccess": false,
+            "displayName": "Comentarios Asistentes",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/comentariosasistentes/*"
+            ],
+            "scopes": [
+              {
+                "name": "PATCH"
+              },
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "workflow-notificaciones-estado",
             "ownerManagedAccess": false,
             "displayName": "Actualizar estado notificaciones",
@@ -3196,6 +3217,18 @@
             }
           },
           {
+            "name": "read-workflow-comentarios-asistentes",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-comentarios-asistentes\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"encargado-sala-policy\",\"secretario-policy\",\"juez-policy\"]"
+            }
+          },
+          {
             "name": "core-tipo-pruebas",
             "description": "",
             "type": "scope",
@@ -3530,6 +3563,18 @@
               "resources": "[\"core-derechosHumanos\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"secretario-policy\",\"proyectista-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-comentarios-asistentes",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-comentarios-asistentes\"]",
+              "scopes": "[\"POST\",\"PATCH\"]",
+              "applyPolicies": "[\"encargado-sala-policy\",\"secretario-policy\",\"juez-policy\"]"
             }
           },
           {
