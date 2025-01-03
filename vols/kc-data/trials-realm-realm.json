@@ -1621,6 +1621,21 @@
             "icon_uri": ""
           },
           {
+            "name": "workflow-audiencias-pruebas",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-audiencias-pruebas",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/audiencias-pruebas"
+            ],
+            "scopes": [
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "core-cuestionario",
             "ownerManagedAccess": false,
             "displayName": "Cuestionario",
@@ -3205,6 +3220,18 @@
             }
           },
           {
+            "name": "manage-audiencia-pruebas",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-audiencias-pruebas\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"encargado-sala-policy\",\"secretario-policy\",\"juez-policy\"]"
+            }
+          },
+          {
             "name": "read-core-cuestionario",
             "description": "Cuestionario",
             "type": "scope",
@@ -3237,7 +3264,7 @@
             "config": {
               "resources": "[\"core-tipo-pruebas\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"secretario-policy\",\"tecnico_juzgado-policy\",\"proyectista-policy\",\"juez-policy\",\"oficial_mayor_juzgado-policy\"]"
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"juez-policy\",\"proyectista-policy\",\"tecnico_juzgado-policy\",\"encargado-sala-policy\",\"secretario-policy\"]"
             }
           },
           {
@@ -3261,7 +3288,7 @@
             "config": {
               "resources": "[\"core-materia-pericial\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"secretario-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"juez-policy\",\"tecnico_juzgado-policy\",\"encargado-sala-policy\",\"oficial_mayor-policy\",\"secretario-policy\"]"
             }
           },
           {
