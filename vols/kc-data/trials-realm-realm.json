@@ -1621,6 +1621,21 @@
             "icon_uri": ""
           },
           {
+            "name": "workflow-notificaciones-acuerdo",
+            "ownerManagedAccess": false,
+            "displayName": "Notificaciones Acuerdo",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/acuerdo/notificaciones/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "workflow-audiencias-pruebas",
             "ownerManagedAccess": false,
             "displayName": "workflow-audiencias-pruebas",
@@ -3217,6 +3232,18 @@
             "config": {
               "resources": "[\"core-estados\"]",
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\",\"capturista-policy\",\"oficial_mayor-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"auxiliar-policy\",\"proyectista-policy\",\"encargado-sala-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-notificaciones-acuerdo",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-notificaciones-acuerdo\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"secretario-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           },
           {
