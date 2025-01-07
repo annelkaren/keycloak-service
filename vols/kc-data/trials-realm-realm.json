@@ -168,6 +168,15 @@
         }
       },
       {
+        "id": "0ef7b9a7-4608-4cae-950f-062fb3110cc8",
+        "name": "LITIGANTE",
+        "description": "Litigante",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
+        "attributes": {}
+      },
+      {
         "id": "7baa2942-2d00-442d-ab73-b291470bd033",
         "name": "ADMINISTRADOR_SISTEMA",
         "description": "Administrador (sistema)",
@@ -2935,6 +2944,17 @@
             "config": {
               "fetchRoles": "false",
               "roles": "[{\"id\":\"ADMINISTRADOR_SISTEMA\",\"required\":false}]"
+            }
+          },
+          {
+            "name": "litigante-policy",
+            "description": "",
+            "type": "role",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "fetchRoles": "false",
+              "roles": "[{\"id\":\"LITIGANTE\",\"required\":false}]"
             }
           },
           {
