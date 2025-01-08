@@ -168,6 +168,15 @@
         }
       },
       {
+        "id": "0ef7b9a7-4608-4cae-950f-062fb3110cc8",
+        "name": "LITIGANTE",
+        "description": "Litigante",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
+        "attributes": {}
+      },
+      {
         "id": "7baa2942-2d00-442d-ab73-b291470bd033",
         "name": "ADMINISTRADOR_SISTEMA",
         "description": "Administrador (sistema)",
@@ -1621,6 +1630,102 @@
             "icon_uri": ""
           },
           {
+            "name": "workflow-notificaciones-acuerdo",
+            "ownerManagedAccess": false,
+            "displayName": "Notificaciones Acuerdo",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/acuerdo/notificaciones/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "workflow-audiencias-pruebas",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-audiencias-pruebas",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/audiencias-pruebas"
+            ],
+            "scopes": [
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "core-cuestionario",
+            "ownerManagedAccess": false,
+            "displayName": "Cuestionario",
+            "attributes": {},
+            "uris": [
+              "/api/core/cuestionario/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "workflow-comentarios-asistentes",
+            "ownerManagedAccess": false,
+            "displayName": "Comentarios Asistentes",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/comentariosasistentes/*"
+            ],
+            "scopes": [
+              {
+                "name": "PATCH"
+              },
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "workflow-notificaciones-estado",
+            "ownerManagedAccess": false,
+            "displayName": "Actualizar estado notificaciones",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/bandeja/notificaciones/{estado}"
+            ],
+            "scopes": [
+              {
+                "name": "PATCH"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "core-tipo-pruebas",
+            "ownerManagedAccess": false,
+            "displayName": "TipoPruebas",
+            "attributes": {},
+            "uris": [
+              "/api/core/tipoPruebas/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "core-materia-pericial",
             "ownerManagedAccess": false,
             "displayName": "Materia Pericial",
@@ -1646,6 +1751,9 @@
             "scopes": [
               {
                 "name": "GET"
+              },
+              {
+                "name": "POST"
               }
             ],
             "icon_uri": ""
@@ -1954,6 +2062,21 @@
             "attributes": {},
             "uris": [
               "/api/workflow/documentos/obtenerPromociones/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "core-derechosHumanos",
+            "ownerManagedAccess": false,
+            "displayName": "Derechos Humanos",
+            "attributes": {},
+            "uris": [
+              "/api/core/derechosHumanos/*"
             ],
             "scopes": [
               {
@@ -2824,6 +2947,17 @@
             }
           },
           {
+            "name": "litigante-policy",
+            "description": "",
+            "type": "role",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "fetchRoles": "false",
+              "roles": "[{\"id\":\"LITIGANTE\",\"required\":false}]"
+            }
+          },
+          {
             "name": "comisario-policy",
             "description": "",
             "type": "role",
@@ -3121,6 +3255,78 @@
             }
           },
           {
+            "name": "read-workflow-notificaciones-acuerdo",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-notificaciones-acuerdo\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"secretario-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "manage-audiencia-pruebas",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-audiencias-pruebas\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"encargado-sala-policy\",\"secretario-policy\",\"juez-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-cuestionario",
+            "description": "Cuestionario",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-cuestionario\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"secretario-policy\",\"proyectista-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-comentarios-asistentes",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-comentarios-asistentes\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"encargado-sala-policy\",\"secretario-policy\",\"juez-policy\"]"
+            }
+          },
+          {
+            "name": "core-tipo-pruebas",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-tipo-pruebas\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"juez-policy\",\"proyectista-policy\",\"tecnico_juzgado-policy\",\"encargado-sala-policy\",\"secretario-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-asistencia-audiencia",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-asistencia-audiencia\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"juez-policy\",\"secretario-policy\",\"encargado-sala-policy\"]"
+            }
+          },
+          {
             "name": "read-core-materiapericial",
             "description": "",
             "type": "scope",
@@ -3129,7 +3335,7 @@
             "config": {
               "resources": "[\"core-materia-pericial\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"secretario-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"juez-policy\",\"tecnico_juzgado-policy\",\"encargado-sala-policy\",\"oficial_mayor-policy\",\"secretario-policy\"]"
             }
           },
           {
@@ -3422,6 +3628,30 @@
             }
           },
           {
+            "name": "read-core-derechosHumanos",
+            "description": "Derechos Humanos",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-derechosHumanos\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"secretario-policy\",\"proyectista-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-comentarios-asistentes",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-comentarios-asistentes\"]",
+              "scopes": "[\"POST\",\"PATCH\"]",
+              "applyPolicies": "[\"encargado-sala-policy\",\"secretario-policy\",\"juez-policy\"]"
+            }
+          },
+          {
             "name": "read-workflow-obtenerAcuerdos",
             "description": "",
             "type": "scope",
@@ -3455,6 +3685,18 @@
               "resources": "[\"core-roles\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-notificaciones-estado",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-notificaciones-estado\"]",
+              "scopes": "[\"PATCH\"]",
+              "applyPolicies": "[\"diligenciario-policy\"]"
             }
           },
           {
