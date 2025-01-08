@@ -338,6 +338,33 @@
     "notBefore" : 0,
     "groups" : [ ]
   }, {
+    "id" : "d7cb8b48-ad23-4031-96f8-a930caae230b",
+    "username" : "litigante@litigante.dev",
+    "firstName" : "Lorena",
+    "lastName" : "Litigante",
+    "email" : "litigante@litigante.dev",
+    "emailVerified" : true,
+    "attributes" : {
+      "locale" : [ "es" ]
+    },
+    "createdTimestamp" : 1736362031471,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "9e187f13-a18e-46db-a186-f7313e8f9b01",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1736362046737,
+      "secretData" : "{\"value\":\"ZIR+QaReHiaAvnPn5FU4s6tjhypXJ8zOGOb77mWF8gI=\",\"salt\":\"3r5HXtX/02AGmn+xoN6vnA==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-trials-realm", "LITIGANTE" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  },
+    {
     "id" : "cacf013c-6fde-441a-a896-2249e6d6a73e",
     "username" : "capturista",
     "firstName" : "Norma",
