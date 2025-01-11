@@ -2509,6 +2509,21 @@
             "icon_uri": ""
           },
           {
+            "name": "litigante-all",
+            "ownerManagedAccess": false,
+            "displayName": "litigantes",
+            "attributes": {},
+            "uris": [
+              "/api/litigante/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "workflow-documentoContenido",
             "ownerManagedAccess": false,
             "displayName": "workflow-documentoContenido",
@@ -3121,6 +3136,18 @@
               "resources": "[\"core-juzgados\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\",\"capturista-policy\",\"oficial_mayor-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"secretario-policy\",\"auxiliar-policy\",\"proyectista-policy\",\"encargado-sala-policy\"]"
+            }
+          },
+          {
+            "name": "read-litigante",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"litigante-all\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"litigante-policy\"]"
             }
           },
           {
