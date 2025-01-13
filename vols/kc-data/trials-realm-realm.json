@@ -2533,6 +2533,21 @@
             "icon_uri": ""
           },
           {
+            "name": "litigante-all",
+            "ownerManagedAccess": false,
+            "displayName": "litigantes",
+            "attributes": {},
+            "uris": [
+              "/api/litigante/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "workflow-documentoContenido",
             "ownerManagedAccess": false,
             "displayName": "workflow-documentoContenido",
@@ -3148,6 +3163,18 @@
             }
           },
           {
+            "name": "read-litigante",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"litigante-all\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"litigante-policy\"]"
+            }
+          },
+          {
             "name": "read-core-menu",
             "description": "",
             "type": "scope",
@@ -3613,6 +3640,18 @@
               "resources": "[\"workflow-documentos-exhorto-salida\"]",
               "scopes": "[\"POST\"]",
               "applyPolicies": "[\"secretario-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-evento",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-evento\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"diligenciario-policy\",\"administrador-policy\",\"capturista-policy\",\"secretario-policy\",\"encargado-sala-policy\",\"oficial_mayor_juzgado-policy\",\"juez-policy\",\"oficial_mayor-policy\",\"auxiliar-policy\",\"digitalizador-policy\",\"proyectista-policy\",\"comisario-policy\",\"tecnico_juzgado-policy\",\"admin-juzgado-policy\",\"encargado-carrito-policy\"]"
             }
           },
           {
