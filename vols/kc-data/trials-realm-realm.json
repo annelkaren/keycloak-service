@@ -1654,6 +1654,34 @@
             "icon_uri": ""
           },
           {
+            "name": "core-evento",
+            "ownerManagedAccess": false,
+            "displayName": "Evento",
+            "attributes": {},
+            "uris": [
+              "/api/core/evento/*"
+            ],
+            "scopes": [
+              {
+                "name": "DELETE"
+              },
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              },
+              {
+                "name": "PUT"
+              }
+            ],
+            "icon_uri": ""
+          },
+
+
+
+          
+          {
             "name": "workflow-notificaciones-acuerdo",
             "ownerManagedAccess": false,
             "displayName": "Notificaciones Acuerdo",
@@ -3305,6 +3333,19 @@
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\",\"capturista-policy\",\"oficial_mayor-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"auxiliar-policy\",\"proyectista-policy\",\"encargado-sala-policy\"]"
             }
           },
+          {
+            "name": "manage-core-evento",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-evento\"]",
+              "scopes": "[\"POST\",\"PUT\",\"DELETE\"]",
+              "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
+            }
+          },
+
           {
             "name": "manage-core-template",
             "description": "",
