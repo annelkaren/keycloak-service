@@ -2713,7 +2713,19 @@
             ],
             "scopes": [
               {
+                "name": "PATCH"
+              },
+              {
+                "name": "DELETE"
+              },
+              {
                 "name": "GET"
+              },
+              {
+                "name": "POST"
+              },
+              {
+                "name": "PUT"
               }
             ],
             "icon_uri": ""
@@ -3320,6 +3332,18 @@
               "resources": "[\"workflow-exhorto\"]",
               "scopes": "[\"POST\"]",
               "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\"]"
+            }
+          },
+          {
+            "name": "manage-core-conceptos",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-conceptos\"]",
+              "scopes": "[\"PUT\",\"POST\",\"GET\",\"DELETE\",\"PATCH\"]",
+              "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
             }
           },
           {
