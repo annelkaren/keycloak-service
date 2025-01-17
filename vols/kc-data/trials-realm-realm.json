@@ -2897,6 +2897,9 @@
             "scopes": [
               {
                 "name": "POST"
+              },
+              {
+                "name": "GET"
               }
             ],
             "icon_uri": ""
