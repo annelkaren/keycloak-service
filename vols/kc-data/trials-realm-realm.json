@@ -2374,21 +2374,6 @@
             "icon_uri": ""
           },
           {
-            "name": "workflow-documento-promocion",
-            "ownerManagedAccess": false,
-            "displayName": "workflow-documento-promocion",
-            "attributes": {},
-            "uris": [
-              "/api/workflow/documento/promocion/{id}"
-            ],
-            "scopes": [
-              {
-                "name": "GET"
-              }
-            ],
-            "icon_uri": ""
-          },
-          {
             "name": "workflow-promocion",
             "ownerManagedAccess": false,
             "displayName": "Promoción",
@@ -2912,6 +2897,9 @@
             "scopes": [
               {
                 "name": "POST"
+              },
+              {
+                "name": "GET"
               }
             ],
             "icon_uri": ""
@@ -4098,9 +4086,9 @@
             "logic": "POSITIVE",
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
-              "resources": "[\"workflow-documento-promocion\"]",
+              "resources": "[\"workflow-documentos-promocion\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\",\"digitalizador-policy\"]"
+              "applyPolicies": "[\"oficial_mayor-policy\",\"digitalizador-policy\",\"capturista-policy\"]"
             }
           },
           {
