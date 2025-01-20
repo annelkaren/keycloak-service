@@ -2999,6 +2999,66 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "core-jueces-penal",
+            "ownerManagedAccess": false,
+            "displayName": "core-jueces-penal",
+            "attributes": {},
+            "uris": [
+              "/api/core/personas/jueces"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "core-tipoParte-penal",
+            "ownerManagedAccess": false,
+            "displayName": "core-tipoParte-penal",
+            "attributes": {},
+            "uris": [
+              "/api/core/tipopartes/tipojuicio/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "tipoAudiencia-penal",
+            "ownerManagedAccess": false,
+            "displayName": "tipoAudiencia-penal",
+            "attributes": {},
+            "uris": [
+              "/api/core/tipoaudiencia/materia/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "demanda-penal",
+            "ownerManagedAccess": false,
+            "displayName": "demanda-penal",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/crear/demandaPenal"
+            ],
+            "scopes": [
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
           }
         ],
         "policies": [
@@ -4739,6 +4799,50 @@
               "resources": "[\"workflow-transferencias\"]",
               "scopes": "[\"PUT\"]",
               "applyPolicies": "[\"comisario-policy\",\"secretario-policy\",\"juez-policy\",\"tecnico_juzgado-policy\",\"diligenciario-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-jueces-penal",
+            "description": "",
+            "type": "resource",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-jueces-penal\"]",
+              "applyPolicies": "[\"capturista-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-tipoParte-penal",
+            "description": "",
+            "type": "resource",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-tipoParte-penal\"]",
+              "applyPolicies": "[\"capturista-policy\"]"
+            }
+          },
+          {
+            "name": "read-tipoAudiencia-penal",
+            "description": "",
+            "type": "resource",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"tipoAudiencia-penal\"]",
+              "applyPolicies": "[\"capturista-policy\"]"
+            }
+          },
+          {
+            "name": "read-tipoAudiencia-penal",
+            "description": "",
+            "type": "resource",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"tipoAudiencia-penal\"]",
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           }
         ],
