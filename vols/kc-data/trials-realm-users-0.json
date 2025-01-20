@@ -75,7 +75,7 @@
     } ],
     "disableableCredentialTypes" : [ ],
     "requiredActions" : [ ],
-    "realmRoles" : [ "default-roles-trials-realm" ],
+    "realmRoles" : [ "default-roles-trials-realm", "CAPTURISTA" ],
     "notBefore" : 0,
     "groups" : [ ]
   }, {
