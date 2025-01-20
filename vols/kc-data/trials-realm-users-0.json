@@ -78,6 +78,29 @@
     "realmRoles" : [ "default-roles-trials-realm", "CAPTURISTA" ],
     "notBefore" : 0,
     "groups" : [ ]
+  },
+  {
+    "id" : "7f44ae81-fef9-49df-8077-15229bce99cd",
+    "username" : "juezPenal",
+    "firstName" : "juez",
+    "lastName" : "oralidad penal",
+    "email" : "juezpenal@juezpenal.dev",
+    "emailVerified" : true,
+    "createdTimestamp" : 1737389923818,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "cd6cf900-8bf7-4264-9759-1fbd0b2255a3",
+      "type" : "password",
+      "createdDate" : 1737389923923,
+      "secretData" : "{\"value\":\"A6rBAyXBojnNSvylA/g0T0OmzfNw8hrfOIByjJS4DAA=\",\"salt\":\"JCq/7Ay3RXVQWxO1uyA0bQ==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-trials-realm", "JUEZ" ],
+    "notBefore" : 0,
+    "groups" : [ ]
   }, {
     "id" : "be3f9af7-b332-4002-8ff8-4555aa767981",
     "username" : "oficialmayor",
