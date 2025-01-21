@@ -520,6 +520,28 @@
     "realmRoles" : [ "default-roles-trials-realm", "PROYECTISTA" ],
     "notBefore" : 0,
     "groups" : [ ]
+  },{
+    "id" : "af75606a-b1a9-40c0-95a5-0112fbf6bec7",
+    "username" : "pruebajuezja@gmail.com",
+    "firstName" : "Pedro",
+    "lastName" : "Mendez",
+    "email" : "pruebajuezja@gmail.com",
+    "emailVerified" : true,
+    "createdTimestamp" : 1737482808931,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "0ebdbe7d-5f20-498f-9d23-349fe241d1ff",
+      "type" : "password",
+      "createdDate" : 1737482809048,
+      "secretData" : "{\"value\":\"J1P+2/cjrrUUksAGZ4k80WhfFaUzNzJcdA3WMuG0I+I=\",\"salt\":\"AxtGzm3HbSh2BYlcFX5XnA==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-trials-realm", "JUEZ" ],
+    "notBefore" : 0,
+    "groups" : [ ]
   }, {
     "id" : "60e495fd-1830-4431-a571-fb6e2c3cc092",
     "username" : "service-account-trials-service",
