@@ -1630,6 +1630,58 @@
             "icon_uri": ""
           },
           {
+            "name": "core-template",
+            "ownerManagedAccess": false,
+            "displayName": "Templete",
+            "attributes": {},
+            "uris": [
+              "/api/core/templates/*"
+            ],
+            "scopes": [
+              {
+                "name": "DELETE"
+              },
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              },
+              {
+                "name": "PUT"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "core-evento",
+            "ownerManagedAccess": false,
+            "displayName": "Evento",
+            "attributes": {},
+            "uris": [
+              "/api/core/evento/*"
+            ],
+            "scopes": [
+              {
+                "name": "DELETE"
+              },
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              },
+              {
+                "name": "PUT"
+              }
+            ],
+            "icon_uri": ""
+          },
+
+
+
+          
+          {
             "name": "workflow-notificaciones-acuerdo",
             "ownerManagedAccess": false,
             "displayName": "Notificaciones Acuerdo",
@@ -2322,21 +2374,6 @@
             "icon_uri": ""
           },
           {
-            "name": "workflow-documento-promocion",
-            "ownerManagedAccess": false,
-            "displayName": "workflow-documento-promocion",
-            "attributes": {},
-            "uris": [
-              "/api/workflow/documento/promocion/{id}"
-            ],
-            "scopes": [
-              {
-                "name": "GET"
-              }
-            ],
-            "icon_uri": ""
-          },
-          {
             "name": "workflow-promocion",
             "ownerManagedAccess": false,
             "displayName": "Promoción",
@@ -2509,6 +2546,21 @@
             "icon_uri": ""
           },
           {
+            "name": "litigante-all",
+            "ownerManagedAccess": false,
+            "displayName": "litigantes",
+            "attributes": {},
+            "uris": [
+              "/api/litigante/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
             "name": "workflow-documentoContenido",
             "ownerManagedAccess": false,
             "displayName": "workflow-documentoContenido",
@@ -2646,7 +2698,19 @@
             ],
             "scopes": [
               {
+                "name": "PATCH"
+              },
+              {
+                "name": "DELETE"
+              },
+              {
                 "name": "GET"
+              },
+              {
+                "name": "POST"
+              },
+              {
+                "name": "PUT"
               }
             ],
             "icon_uri": ""
@@ -2833,6 +2897,9 @@
             "scopes": [
               {
                 "name": "POST"
+              },
+              {
+                "name": "GET"
               }
             ],
             "icon_uri": ""
@@ -2929,6 +2996,66 @@
               },
               {
                 "name": "PUT"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "core-jueces-penal",
+            "ownerManagedAccess": false,
+            "displayName": "core-jueces-penal",
+            "attributes": {},
+            "uris": [
+              "/api/core/personas/jueces/materia/{materiaId}"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "core-tipoParte-penal",
+            "ownerManagedAccess": false,
+            "displayName": "core-tipoParte-penal",
+            "attributes": {},
+            "uris": [
+              "/api/core/tipopartes/tipojuicio/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "tipoAudiencia-penal",
+            "ownerManagedAccess": false,
+            "displayName": "tipoAudiencia-penal",
+            "attributes": {},
+            "uris": [
+              "/api/core/tipoaudiencia/materia/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "demanda-penal",
+            "ownerManagedAccess": false,
+            "displayName": "demanda-penal",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/crear/demandaPenal"
+            ],
+            "scopes": [
+              {
+                "name": "POST"
               }
             ],
             "icon_uri": ""
@@ -3124,6 +3251,18 @@
             }
           },
           {
+            "name": "read-litigante",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"litigante-all\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"litigante-policy\"]"
+            }
+          },
+          {
             "name": "read-core-menu",
             "description": "",
             "type": "scope",
@@ -3232,6 +3371,18 @@
             }
           },
           {
+            "name": "manage-worflow-demanda-penal",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"demanda-penal\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"capturista-policy\"]"
+            }
+          },
+          {
             "name": "manage-workflow-exhorto",
             "description": "",
             "type": "scope",
@@ -3244,6 +3395,18 @@
             }
           },
           {
+            "name": "manage-core-conceptos",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-conceptos\"]",
+              "scopes": "[\"PUT\",\"POST\",\"GET\",\"DELETE\",\"PATCH\"]",
+              "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
+            }
+          },
+          {
             "name": "read-core-estados",
             "description": "",
             "type": "resource",
@@ -3252,6 +3415,31 @@
             "config": {
               "resources": "[\"core-estados\"]",
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\",\"capturista-policy\",\"oficial_mayor-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"auxiliar-policy\",\"proyectista-policy\",\"encargado-sala-policy\"]"
+            }
+          },
+          {
+            "name": "manage-core-evento",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-evento\"]",
+              "scopes": "[\"POST\",\"PUT\",\"DELETE\"]",
+              "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
+            }
+          },
+
+          {
+            "name": "manage-core-template",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-template\"]",
+              "scopes": "[\"PUT\",\"POST\",\"GET\",\"DELETE\"]",
+              "applyPolicies": "[\"secretario-policy\",\"proyectista-policy\"]"
             }
           },
           {
@@ -3577,6 +3765,18 @@
               "resources": "[\"workflow-documentos-exhorto-salida\"]",
               "scopes": "[\"POST\"]",
               "applyPolicies": "[\"secretario-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-evento",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-evento\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"diligenciario-policy\",\"administrador-policy\",\"capturista-policy\",\"secretario-policy\",\"encargado-sala-policy\",\"oficial_mayor_juzgado-policy\",\"juez-policy\",\"oficial_mayor-policy\",\"auxiliar-policy\",\"digitalizador-policy\",\"proyectista-policy\",\"comisario-policy\",\"tecnico_juzgado-policy\",\"admin-juzgado-policy\",\"encargado-carrito-policy\"]"
             }
           },
           {
@@ -3958,9 +4158,9 @@
             "logic": "POSITIVE",
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
-              "resources": "[\"workflow-documento-promocion\"]",
+              "resources": "[\"workflow-documentos-promocion\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\",\"digitalizador-policy\"]"
+              "applyPolicies": "[\"oficial_mayor-policy\",\"digitalizador-policy\",\"capturista-policy\"]"
             }
           },
           {
@@ -4322,7 +4522,7 @@
             "config": {
               "resources": "[\"workflow-documentos\"]",
               "scopes": "[\"PUT\",\"POST\",\"DELETE\"]",
-              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\",\"oficial_mayor_juzgado-policy\",\"auxiliar-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\",\"oficial_mayor_juzgado-policy\",\"auxiliar-policy\",\"litigante-policy\"]"
             }
           },
           {
@@ -4611,6 +4811,50 @@
               "resources": "[\"workflow-transferencias\"]",
               "scopes": "[\"PUT\"]",
               "applyPolicies": "[\"comisario-policy\",\"secretario-policy\",\"juez-policy\",\"tecnico_juzgado-policy\",\"diligenciario-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-jueces-penal",
+            "description": "",
+            "type": "resource",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-jueces-penal\"]",
+              "applyPolicies": "[\"capturista-policy\"]"
+            }
+          },
+          {
+            "name": "read-core-tipoParte-penal",
+            "description": "",
+            "type": "resource",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"core-tipoParte-penal\"]",
+              "applyPolicies": "[\"capturista-policy\"]"
+            }
+          },
+          {
+            "name": "read-tipoAudiencia-penal",
+            "description": "",
+            "type": "resource",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"tipoAudiencia-penal\"]",
+              "applyPolicies": "[\"capturista-policy\"]"
+            }
+          },
+          {
+            "name": "read-tipoAudiencia-penal",
+            "description": "",
+            "type": "resource",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"tipoAudiencia-penal\"]",
+              "applyPolicies": "[\"capturista-policy\"]"
             }
           }
         ],
