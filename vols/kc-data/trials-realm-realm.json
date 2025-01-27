@@ -3402,7 +3402,7 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"core-conceptos\"]",
-              "scopes": "[\"PUT\",\"POST\",\"GET\",\"DELETE\",\"PATCH\"]",
+              "scopes": "[\"PUT\",\"POST\",\"DELETE\",\"PATCH\"]",
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
             }
           },
