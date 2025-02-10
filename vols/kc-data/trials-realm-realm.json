@@ -3059,7 +3059,41 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "workflow-reasignacion-expediente",
+            "ownerManagedAccess": false,
+            "displayName": "Reasignación de expediente",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/reasignacionExpediente"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "workflow-reactivacion-expediente",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-reactivacion-expediente",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/reactivacionExpediente/{carpetaId}"
+            ],
+            "scopes": [
+              {
+                "name": "PATCH"
+              }
+            ],
+            "icon_uri": ""
           }
+
         ],
         "policies": [
           {
@@ -4856,7 +4890,32 @@
               "resources": "[\"tipoAudiencia-penal\"]",
               "applyPolicies": "[\"capturista-policy\"]"
             }
+          },
+          {
+            "name": "manage-workflow-reasignacion-expediente",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-reasignacion-expediente\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"capturista-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-reactivacion-expediente",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-reactivacion-expediente\"]",
+              "scopes": "[\"PATCH\"]",
+              "applyPolicies": "[\"capturista-policy\"]"
+            }
           }
+
         ],
         "scopes": [
           {
