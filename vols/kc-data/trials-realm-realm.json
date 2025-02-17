@@ -3379,7 +3379,7 @@
             "config": {
               "resources": "[\"demanda-penal\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\"]"
             }
           },
           {
@@ -4821,7 +4821,7 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"core-jueces-penal\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\"]"
             }
           },
           {
@@ -4832,7 +4832,7 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"core-tipoParte-penal\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\"]"
             }
           },
           {
@@ -4843,18 +4843,7 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"tipoAudiencia-penal\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
-            }
-          },
-          {
-            "name": "read-tipoAudiencia-penal",
-            "description": "",
-            "type": "resource",
-            "logic": "POSITIVE",
-            "decisionStrategy": "AFFIRMATIVE",
-            "config": {
-              "resources": "[\"tipoAudiencia-penal\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\"]"
             }
           }
         ],
