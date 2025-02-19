@@ -3413,7 +3413,7 @@
             "config": {
               "resources": "[\"demanda-penal\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\"]"
             }
           },
           {
@@ -3557,7 +3557,7 @@
             "config": {
               "resources": "[\"core-materia-pericial\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"juez-policy\",\"tecnico_juzgado-policy\",\"encargado-sala-policy\",\"oficial_mayor-policy\",\"secretario-policy\"]"
+              "applyPolicies": "[\"juez-policy\",\"tecnico_juzgado-policy\",\"encargado-sala-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\"]"
             }
           },
           {
@@ -3665,7 +3665,7 @@
             "config": {
               "resources": "[\"core-personas\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"admin-juzgado-policy\",\"administrador-policy\",\"encargado-carrito-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"admin-juzgado-policy\",\"administrador-policy\",\"encargado-carrito-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor-policy\",\"proyectista-policy\"]"
             }
           },
           {
@@ -4110,7 +4110,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-asignados\"]",
               "scopes": "[\"POST\",\"DELETE\"]",
-              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"proyectista-policy\"]"
             }
           },
           {
@@ -4158,7 +4158,7 @@
             "config": {
               "resources": "[\"core-conceptos\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"proyectista-policy\"]"
             }
           },
           {
@@ -4170,7 +4170,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-recepcion\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\"]"
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"proyectista-policy\"]"
             }
           },
           {
@@ -4855,7 +4855,7 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"core-jueces-penal\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\"]"
             }
           },
           {
@@ -4866,7 +4866,7 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"core-tipoParte-penal\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\"]"
             }
           },
           {
@@ -4877,18 +4877,7 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"tipoAudiencia-penal\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
-            }
-          },
-          {
-            "name": "read-tipoAudiencia-penal",
-            "description": "",
-            "type": "resource",
-            "logic": "POSITIVE",
-            "decisionStrategy": "AFFIRMATIVE",
-            "config": {
-              "resources": "[\"tipoAudiencia-penal\"]",
-              "applyPolicies": "[\"capturista-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"oficial_mayor-policy\"]"
             }
           },
           {
