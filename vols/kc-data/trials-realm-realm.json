@@ -3092,6 +3092,24 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "workflow-bandeja-envios",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-bandeja-envios",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/bandejaEnvios/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
           }
 
         ],
@@ -4902,6 +4920,30 @@
               "resources": "[\"workflow-reactivacion-expediente\"]",
               "scopes": "[\"PATCH\"]",
               "applyPolicies": "[\"capturista-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-bandeja-envios",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-envios\"]",
+              "scopes": "[\"POST\",\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor-policy\",\"oficial_mayor_juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-bandeja-envios",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-envios\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"oficial_mayor-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           }
 
