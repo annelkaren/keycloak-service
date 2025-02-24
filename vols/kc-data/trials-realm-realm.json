@@ -335,6 +335,22 @@
             "JUZGADO"
           ]
         }
+      },
+      {
+        "id": "dbc0547a-6139-4219-80be-b658daf8a448",
+        "name": "MENSAJERO",
+        "description": "MENSAJERO OCP",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
+        "attributes": {
+          "client-role": [
+            "true"
+          ],
+          "centro-trabajo": [
+            "JUZGADO"
+          ]
+        }
       }
     ],
     "client": {
