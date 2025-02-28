@@ -4192,7 +4192,7 @@
             "config": {
               "resources": "[\"core-conceptos\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"proyectista-policy\"]"
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"proyectista-policy\", \"administrador-policy\",\"admin-juzgado-policy\"]"
             }
           },
           {
