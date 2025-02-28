@@ -335,6 +335,22 @@
             "JUZGADO"
           ]
         }
+      },
+      {
+        "id": "dbc0547a-6139-4219-80be-b658daf8a448",
+        "name": "MENSAJERO",
+        "description": "MENSAJERO OCP",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
+        "attributes": {
+          "client-role": [
+            "true"
+          ],
+          "centro-trabajo": [
+            "JUZGADO"
+          ]
+        }
       }
     ],
     "client": {
@@ -3092,6 +3108,24 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "workflow-bandeja-envios",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-bandeja-envios",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/bandejaEnvios/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
           }
 
         ],
@@ -4902,6 +4936,30 @@
               "resources": "[\"workflow-reactivacion-expediente\"]",
               "scopes": "[\"PATCH\"]",
               "applyPolicies": "[\"capturista-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-bandeja-envios",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-envios\"]",
+              "scopes": "[\"POST\",\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor-policy\",\"oficial_mayor_juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-bandeja-envios",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-envios\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"oficial_mayor-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           }
 
