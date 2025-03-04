@@ -4578,7 +4578,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-historial\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"digitalizador-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"capturista-policy\",\"administrador-policy\",\"admin-juzgado-policy\"]"
+              "applyPolicies": "[\"digitalizador-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"capturista-policy\",\"administrador-policy\",\"admin-juzgado-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           },
           {
