@@ -3141,6 +3141,21 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "centro-trabajo-login",
+            "ownerManagedAccess": false,
+            "displayName": "centro-trabajo-login",
+            "attributes": {},
+            "uris": [
+              "/api/core/personas/centroTrabajo/login"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
           }
 
         ],
@@ -4987,6 +5002,18 @@
               "resources": "[\"workflow-reporte-etiquetas\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"oficial_mayor_juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "read-centro-trabajo-login",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"centro-trabajo-login\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"diligenciario-policy\",\"encargado-carrito-policy\",\"encargado-sala-policy\",\"oficial_mayor_juzgado-policy\",\"administrador-policy\",\"juez-policy\",\"auxiliar-policy\",\"oficial_mayor-policy\",\"comisario-policy\",\"admin-juzgado-policy\",\"capturista-policy\",\"digitalizador-policy\"]"
             }
           }
 
