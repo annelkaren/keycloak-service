@@ -291,7 +291,7 @@
       {
         "id": "8bd0178f-cd42-43ad-be54-c26d336820bc",
         "name": "DILIGENCIARIO",
-        "descriptioren": "Diligenciario",
+        "description": "Diligenciario",
         "composite": false,
         "clientRole": false,
         "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
