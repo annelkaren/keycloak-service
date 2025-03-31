@@ -4310,7 +4310,7 @@
             "config": {
               "resources": "[\"core-tipojuicio\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"administrador-policy\",\"capturista-policy\",\"oficial_mayor-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\"]"
+              "applyPolicies": "[\"administrador-policy\",\"capturista-policy\",\"oficial_mayor-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"admin-juzgado-policy\"]"
             }
           },
           {
