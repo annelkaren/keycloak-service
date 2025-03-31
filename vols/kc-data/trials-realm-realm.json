@@ -4716,7 +4716,7 @@
             "config": {
               "resources": "[\"workflow-documentoContenido\"]",
               "scopes": "[\"POST\",\"PATCH\",\"PUT\"]",
-              "applyPolicies": "[\"tecnico_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\",\"capturista-policy\",\"diligenciario-policy\"]"
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\",\"capturista-policy\",\"diligenciario-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           },
           {
