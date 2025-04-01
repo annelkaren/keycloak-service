@@ -3156,6 +3156,21 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "bandeja-devueltos",
+            "ownerManagedAccess": false,
+            "displayName": "bandeja-devueltos",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/bandeja/devueltos/ocp"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
           }
 
         ],
@@ -4295,7 +4310,7 @@
             "config": {
               "resources": "[\"core-tipojuicio\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"administrador-policy\",\"capturista-policy\",\"oficial_mayor-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\"]"
+              "applyPolicies": "[\"administrador-policy\",\"capturista-policy\",\"oficial_mayor-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"admin-juzgado-policy\"]"
             }
           },
           {
@@ -4716,7 +4731,7 @@
             "config": {
               "resources": "[\"workflow-documentoContenido\"]",
               "scopes": "[\"POST\",\"PATCH\",\"PUT\"]",
-              "applyPolicies": "[\"tecnico_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\",\"capturista-policy\",\"diligenciario-policy\"]"
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\",\"capturista-policy\",\"diligenciario-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           },
           {
@@ -5014,6 +5029,18 @@
               "resources": "[\"centro-trabajo-login\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"diligenciario-policy\",\"encargado-carrito-policy\",\"encargado-sala-policy\",\"oficial_mayor_juzgado-policy\",\"administrador-policy\",\"juez-policy\",\"auxiliar-policy\",\"oficial_mayor-policy\",\"comisario-policy\",\"admin-juzgado-policy\",\"capturista-policy\",\"digitalizador-policy\"]"
+            }
+          },
+          {
+            "name": "bandeja-devueltos",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"bandeja-devueltos\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor-policy\"]"
             }
           }
 
