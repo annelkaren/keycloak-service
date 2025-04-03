@@ -543,6 +543,25 @@
     "notBefore" : 0,
     "groups" : [ ]
   }, {
+    "id" : "436ca573-7026-47b4-90b3-18a1762dd4d3",
+    "username" : "mensajero",
+    "firstName" : "Julian",
+    "lastName" : "Gutierrez",
+    "email" : "mensajero@mensajero.dev",
+    "emailVerified" : false,
+    "attributes" : {
+      "locale" : [ "es" ]
+    },
+    "createdTimestamp" : 1740414146277,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "MENSAJERO", "default-roles-trials-realm" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
     "id" : "60e495fd-1830-4431-a571-fb6e2c3cc092",
     "username" : "service-account-trials-service",
     "emailVerified" : false,

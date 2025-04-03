@@ -335,6 +335,22 @@
             "JUZGADO"
           ]
         }
+      },
+      {
+        "id": "dbc0547a-6139-4219-80be-b658daf8a448",
+        "name": "MENSAJERO",
+        "description": "MENSAJERO OCP",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
+        "attributes": {
+          "client-role": [
+            "true"
+          ],
+          "centro-trabajo": [
+            "JUZGADO"
+          ]
+        }
       }
     ],
     "client": {
@@ -3092,6 +3108,69 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "workflow-bandeja-envios",
+            "ownerManagedAccess": false,
+            "displayName": "workflow-bandeja-envios",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/bandejaEnvios/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "workflow-reporte-etiquetas",
+            "ownerManagedAccess": false,
+            "displayName": "reporte-etiquetas",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/generarQR/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "centro-trabajo-login",
+            "ownerManagedAccess": false,
+            "displayName": "centro-trabajo-login",
+            "attributes": {},
+            "uris": [
+              "/api/core/personas/centroTrabajo/login"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "bandeja-devueltos",
+            "ownerManagedAccess": false,
+            "displayName": "bandeja-devueltos",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/bandeja/devueltos/ocp"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
           }
 
         ],
@@ -4158,7 +4237,7 @@
             "config": {
               "resources": "[\"core-conceptos\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"proyectista-policy\"]"
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"proyectista-policy\", \"administrador-policy\",\"admin-juzgado-policy\"]"
             }
           },
           {
@@ -4231,7 +4310,7 @@
             "config": {
               "resources": "[\"core-tipojuicio\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"administrador-policy\",\"capturista-policy\",\"oficial_mayor-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\"]"
+              "applyPolicies": "[\"administrador-policy\",\"capturista-policy\",\"oficial_mayor-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"admin-juzgado-policy\"]"
             }
           },
           {
@@ -4436,7 +4515,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-oficios\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"tecnico_juzgado-policy\",\"auxiliar-policy\",\"oficial_mayor_juzgado-policy\",\"capturista-policy\",\"oficial_mayor-policy\",\"proyectista-policy\",\"secretario-policy\",\"digitalizador-policy\",\"encargado-sala-policy\",\"diligenciario-policy\",\"admin-juzgado-policy\"]"
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"auxiliar-policy\",\"oficial_mayor_juzgado-policy\",\"oficial_mayor-policy\",\"proyectista-policy\",\"secretario-policy\",\"encargado-sala-policy\",\"diligenciario-policy\",\"admin-juzgado-policy\"]"
             }
           },
           {
@@ -4544,7 +4623,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-historial\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"digitalizador-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"capturista-policy\",\"administrador-policy\",\"admin-juzgado-policy\"]"
+              "applyPolicies": "[\"digitalizador-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"capturista-policy\",\"administrador-policy\",\"admin-juzgado-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           },
           {
@@ -4628,7 +4707,7 @@
             "config": {
               "resources": "[\"workflow-oficios\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"capturista-policy\",\"auxiliar-policy\",\"oficial_mayor-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"secretario-policy\",\"proyectista-policy\",\"encargado-sala-policy\"]"
+              "applyPolicies": "[\"auxiliar-policy\",\"oficial_mayor-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"secretario-policy\",\"proyectista-policy\",\"encargado-sala-policy\"]"
             }
           },
           {
@@ -4652,7 +4731,7 @@
             "config": {
               "resources": "[\"workflow-documentoContenido\"]",
               "scopes": "[\"POST\",\"PATCH\",\"PUT\"]",
-              "applyPolicies": "[\"tecnico_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\",\"capturista-policy\",\"diligenciario-policy\"]"
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\",\"capturista-policy\",\"diligenciario-policy\",\"oficial_mayor_juzgado-policy\"]"
             }
           },
           {
@@ -4902,6 +4981,66 @@
               "resources": "[\"workflow-reactivacion-expediente\"]",
               "scopes": "[\"PATCH\"]",
               "applyPolicies": "[\"capturista-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-bandeja-envios",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-envios\"]",
+              "scopes": "[\"POST\",\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor-policy\",\"oficial_mayor_juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "manage-workflow-bandeja-envios",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-bandeja-envios\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"oficial_mayor-policy\",\"oficial_mayor_juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "read-workflow-reporte-etiquetas",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflow-reporte-etiquetas\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "read-centro-trabajo-login",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"centro-trabajo-login\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"diligenciario-policy\",\"encargado-carrito-policy\",\"encargado-sala-policy\",\"oficial_mayor_juzgado-policy\",\"administrador-policy\",\"juez-policy\",\"auxiliar-policy\",\"oficial_mayor-policy\",\"comisario-policy\",\"admin-juzgado-policy\",\"capturista-policy\",\"digitalizador-policy\"]"
+            }
+          },
+          {
+            "name": "bandeja-devueltos",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"bandeja-devueltos\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor-policy\"]"
             }
           }
 
