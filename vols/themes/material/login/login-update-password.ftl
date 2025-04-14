@@ -1,42 +1,75 @@
 <#import "template.ftl" as layout>
 <@layout.registrationLayout displayInfo=true; section>
+    
     <#if section = "title">
         ${msg("updatePasswordTitle")?no_esc}
     <#elseif section = "header">
-        ${msg("updatePasswordTitle")?no_esc}
+        <div class="title">
+            ${msg("updatePasswordTitle")?no_esc}
+        </div>
     <#elseif section = "form">
-        <form id="kc-passwd-update-form" class="form update-password ${properties.kcFormClass!}" action="${url.loginAction}" method="post">
-            <input type="text" readonly value="this is not a login form" style="display: none;">
-            <input type="password" readonly value="this is not a login form" style="display: none;">
-
-            <div class="update-password-field ${properties.kcFormGroupClass!}">
-                <div class="${properties.kcLabelWrapperClass!}">
-                    <label for="password-new" class="${properties.kcLabelClass!}">${msg("passwordNew")}</label>
+        <#if realm.password>
+            <form id="kc-form-update-password" class="form ${properties.kcFormClass!}" action="${url.loginAction}" method="post">
+                <!-- Nueva contraseña -->
+                <div class="password-container ${properties.kcFormGroupClass!}">
+                    <div class="${properties.kcInputWrapperClass!}">
+                        <div id="form-password-new" class="mdc-text-field mdc-text-field--outlined mdc-text-field--with-leading-icon ${properties.kcLabelClass!}">
+                            <i class="material-icons mdc-text-field__icon" tabindex="-1" role="button">lock</i>
+                            <input required id="password-new" class="mdc-text-field__input ${properties.kcInputClass!}" name="password-new" type="password" autocomplete="off">
+                            <div class="${properties.kcLabelWrapperClass!}">
+                                <label for="password-new" class="mdc-floating-label ${properties.kcLabelClass!}">${msg("passwordNew")}</label>
+                            </div>
+                            <div class="mdc-notched-outline">
+                                <svg>
+                                    <path class="mdc-notched-outline__path"/>
+                                </svg>
+                            </div>
+                            <div class="mdc-notched-outline__idle"></div>
+                        </div>
+                    </div>
                 </div>
-                <div class="${properties.kcInputWrapperClass!}">
-                    <input type="password" id="password-new" name="password-new" class="form-control ${properties.kcInputClass!}" autofocus autocomplete="off" />
-                </div>
-            </div>
-
-            <div class="update-password-field ${properties.kcFormGroupClass!}">
-                <div class="${properties.kcLabelWrapperClass!}">
-                    <label for="password-confirm" class="${properties.kcLabelClass!}">${msg("passwordConfirm")}</label>
-                </div>
-                <div class="${properties.kcInputWrapperClass!}">
-                    <input type="password" id="password-confirm" name="password-confirm" class="form-control ${properties.kcInputClass!}" autocomplete="off" />
-                </div>
-            </div>
-
-            <div class="${properties.kcFormGroupClass!} row update-password-button-container">
-                <div id="kc-form-options" class="${properties.kcFormOptionsClass!} col-xs-6 col-sm-8">
-                    <div class="${properties.kcFormOptionsWrapperClass!}">
+                <!-- Confirmar nueva contraseña -->
+                <div class="password-container ${properties.kcFormGroupClass!}">
+                    <div class="${properties.kcInputWrapperClass!}">
+                        <div id="form-password-confirm" class="mdc-text-field mdc-text-field--outlined mdc-text-field--with-leading-icon ${properties.kcLabelClass!}">
+                            <i class="material-icons mdc-text-field__icon" tabindex="-1" role="button">lock</i>
+                            <input required id="password-confirm" class="mdc-text-field__input ${properties.kcInputClass!}" name="password-confirm" type="password" autocomplete="off">
+                            <div class="${properties.kcLabelWrapperClass!}">
+                                <label for="password-confirm" class="mdc-floating-label ${properties.kcLabelClass!}">${msg("passwordConfirm")}</label>
+                            </div>
+                            <div class="mdc-notched-outline">
+                                <svg>
+                                    <path class="mdc-notched-outline__path"/>
+                                </svg>
+                            </div>
+                            <div class="mdc-notched-outline__idle"></div>
+                        </div>
                     </div>
                 </div>
 
-                <div id="kc-form-buttons" class="${properties.kcFormButtonsClass!} col-xs-6 col-sm-4">
-                    <input class="btn btn-primary btn-flat btn-block ${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonLargeClass!}" type="submit" value="${msg("doSubmit")}"/>
+                <!-- Botones -->
+                <div class="form-buttons ${properties.kcFormButtonsClass!} mt-2">
+                    <div class="col-xs-6 mt-2">
+                        <button 
+                            class="mdc-button mdc-button--raised ${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonLargeClass!}" 
+                            name="updatePassword" 
+                            type="submit"
+                        >
+                            ${msg("doSubmit")}
+                        </button>
+                    </div>
                 </div>
+            </form>
+        </#if>
+    <#elseif section = "info" >
+        <#if realm.password && social.providers??>
+            <div id="kc-social-providers">
+                <ul>
+                    <#list social.providers as p>
+                        <li><a href="${p.loginUrl}" id="zocial-${p.alias}" class="zocial ${p.providerId}"> <span class="text">${p.displayName}</span></a></li>
+                    </#list>
+                </ul>
             </div>
-        </form>
+        </#if>
     </#if>
 </@layout.registrationLayout>
