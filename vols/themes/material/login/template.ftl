@@ -61,11 +61,11 @@
                                 <#if message.type = 'warning'><span class="${properties.kcFeedbackWarningIcon!}"></span></#if>
                                 <#if message.type = 'error'><span class="${properties.kcFeedbackErrorIcon!}"></span></#if>
                                 <#if message.type = 'info'><span class="${properties.kcFeedbackInfoIcon!}"></span></#if>
-                                <span class="kc-feedback-text">Credenciales inválidas. Por favor, inténtalo de nuevo.</span>
+                                <span class="kc-feedback-text">${message.summary}</span>
                             </div>
                         </div>
                     </#if>
-
+                   
                     <div id="title-form-material" >
                         ACCEDE A TU CUENTA
                     </div>
