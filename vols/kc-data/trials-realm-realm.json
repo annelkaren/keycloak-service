@@ -3305,6 +3305,21 @@
               }
             ],
             "icon_uri": ""
+          },
+           {
+            "name": "workflows-filtroBandejas",
+            "ownerManagedAccess": false,
+            "displayName": "workflows-filtroBandejas",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/filtroBandeja"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
           }
 
         ],
@@ -5224,6 +5239,18 @@
               "resources": "[\"workflow-prorrogas-listar\"]",
               "scopes": "[\"GET\"]",
               "applyPolicies": "[\"juez-policy\"]"
+            }
+          },
+           {
+            "name": "read-workflows-filtroBandejas",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"workflows-filtroBandejas\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"secretario-policy\",\"juez-policy\",\"capturista-policy\",\"digitalizador-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\"]"
             }
           }
         ],
