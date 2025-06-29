@@ -5277,7 +5277,7 @@
             "config": {
               "resources": "[\"core-update-password\"]",
               "scopes": "[\"PUT\"]",
-              "applyPolicies": "[\"secretario-policy\",\"capturista-policy\",\"admin-juzgado-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"digitalizador-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"encargado-sala-policy\",\"auxiliar-policy\",\"proyectista-policy\",\"diligenciario-policy\"]"
+              "applyPolicies": "[\"secretario-policy\",\"litigante-policy\",\"capturista-policy\",\"admin-juzgado-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"digitalizador-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"encargado-sala-policy\",\"auxiliar-policy\",\"proyectista-policy\",\"diligenciario-policy\"]"
             }
           }
         ],
