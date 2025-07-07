@@ -3883,7 +3883,7 @@
             "decisionStrategy": "AFFIRMATIVE",
             "config": {
               "resources": "[\"workflow-bandeja-notificaciones\"]",
-              "scopes": "[\"POST\"]",
+              "scopes": "[\"POST\", \"GET\" ,\"PATCH\"]",
               "applyPolicies": "[\"diligenciario-policy\"]"
             }
           },
