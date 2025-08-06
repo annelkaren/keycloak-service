@@ -5229,7 +5229,7 @@
             "config": {
               "resources": "[\"workflow-movimiento-prorroga\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"oficial_mayor-policy\",\"auxiliar-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"capturista-policy\",\"diligenciario-policy\",\"comisario-policy\"]"
+              "applyPolicies": "[\"oficial_mayor-policy\",\"auxiliar-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"capturista-policy\",\"diligenciario-policy\",\"comisario-policy\",\"proyectista-policy\"]"
             }
           },
           {
