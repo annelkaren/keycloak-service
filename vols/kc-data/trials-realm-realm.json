@@ -4125,7 +4125,7 @@
             "config": {
               "resources": "[\"workflow-obtenerAcuerdos\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\",\"diligenciario-policy\"]"
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\",\"diligenciario-policy\",\"juez-policy\"]"
             }
           },
           {
