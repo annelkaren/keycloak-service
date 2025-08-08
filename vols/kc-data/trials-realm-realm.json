@@ -3728,7 +3728,7 @@
             "config": {
               "resources": "[\"workflow-notificaciones-acuerdo\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"secretario-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\"]"
+              "applyPolicies": "[\"secretario-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"juez-policy\"]"
             }
           },
           {
@@ -4931,7 +4931,7 @@
             "config": {
               "resources": "[\"workflow-obtenerAcuerdo\"]",
               "scopes": "[\"GET\"]",
-             "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\",\"litigante-policy\",\"diligenciario-policy\"]"
+             "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\",\"litigante-policy\",\"diligenciario-policy\",\"juez-policy\"]"
             }
           },
           {
@@ -4967,7 +4967,7 @@
             "config": {
               "resources": "[\"workflow-documento-acuerdos\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"litigante-policy\", \"proyectista-policy\"]"
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"litigante-policy\", \"proyectista-policy\",\"juez-policy\"]"
             }
           },
           {
