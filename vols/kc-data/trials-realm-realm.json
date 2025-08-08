@@ -260,7 +260,12 @@
         "id": "68fc6e96-4f79-4307-b074-771b4e993631",
         "name": "COMISARIO",
         "description": "Comisario",
-        "composite": false,
+        "composite": true,
+        "composites": {
+          "realm": [
+            "TECNICO_JUZGADO"
+          ]
+        },
         "clientRole": false,
         "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
         "attributes": {
