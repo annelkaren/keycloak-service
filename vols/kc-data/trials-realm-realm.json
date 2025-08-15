@@ -3834,7 +3834,7 @@
             "config": {
               "resources": "[\"core-tipo-pruebas\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"juez-policy\",\"proyectista-policy\",\"tecnico_juzgado-policy\",\"encargado-sala-policy\",\"secretario-policy\"]"
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"juez-policy\",\"proyectista-policy\",\"tecnico_juzgado-policy\",\"encargado-sala-policy\",\"secretario-policy\",\"diligenciario-policy\",\"comisario-policy\"]"
             }
           },
           {
@@ -3858,7 +3858,7 @@
             "config": {
               "resources": "[\"core-materia-pericial\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"juez-policy\",\"tecnico_juzgado-policy\",\"encargado-sala-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\"]"
+              "applyPolicies": "[\"juez-policy\",\"tecnico_juzgado-policy\",\"encargado-sala-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"diligenciario-policy\",\"comisario-policy\"]"
             }
           },
           {
@@ -3954,7 +3954,7 @@
             "config": {
               "resources": "[\"core-personas\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"admin-juzgado-policy\",\"administrador-policy\",\"encargado-carrito-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor-policy\",\"proyectista-policy\",\"juez-policy\",\"diligenciario-policy\"]"
+              "applyPolicies": "[\"admin-juzgado-policy\",\"administrador-policy\",\"encargado-carrito-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor-policy\",\"proyectista-policy\",\"juez-policy\",\"diligenciario-policy\",\"comisario-policy\"]"
             }
           },
           {
@@ -4363,7 +4363,7 @@
             "config": {
               "resources": "[\"core-etapaprocesal\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\",\"diligenciario-policy\"]"
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\",\"diligenciario-policy\",\"juez-policy\",\"comisario-policy\"]"
             }
           },
           {
@@ -4399,7 +4399,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-asignados\"]",
               "scopes": "[\"POST\",\"DELETE\"]",
-              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"proyectista-policy\",\"auxiliar-policy\",\"encargado-sala-policy\",\"diligenciario-policy\",\"comisario-policy\"]"
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"proyectista-policy\",\"auxiliar-policy\",\"encargado-sala-policy\",\"diligenciario-policy\",\"comisario-policy\",\"juez-policy\"]"
             }
           },
           {
@@ -4435,7 +4435,7 @@
             "config": {
               "resources": "[\"workflow-documentos-indicadores\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"secretario-policy\",\"juez-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"diligenciario-policy\",\"proyectista-policy\"]"
+              "applyPolicies": "[\"secretario-policy\",\"juez-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"diligenciario-policy\",\"proyectista-policy\",\"comisario-policy\"]"
             }
           },
           {
@@ -4447,7 +4447,7 @@
             "config": {
               "resources": "[\"core-conceptos\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"secretario-policy\",\"administrador-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"diligenciario-policy\",\"proyectista-policy\",\"admin-juzgado-policy\"]"
+              "applyPolicies": "[\"secretario-policy\",\"administrador-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"diligenciario-policy\",\"proyectista-policy\",\"admin-juzgado-policy\",\"juez-policy\",\"comisario-policy\"]"
             }
           },
           {
@@ -4459,7 +4459,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-recepcion\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"diligenciario-policy\",\"proyectista-policy\"]"
+              "applyPolicies": "[\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"diligenciario-policy\",\"proyectista-policy\",\"juez-policy\",\"comisario-policy\"]"
             }
           },
           {
@@ -4520,7 +4520,7 @@
             "config": {
               "resources": "[\"core-tipojuicio\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"oficial_mayor-policy\",\"secretario-policy\",\"administrador-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"capturista-policy\",\"admin-juzgado-policy\"]"
+              "applyPolicies": "[\"oficial_mayor-policy\",\"secretario-policy\",\"administrador-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"capturista-policy\",\"admin-juzgado-policy\",\"juez-policy\",\"diligenciario-policy\",\"comisario-policy\"]"
             }
           },
           {
@@ -4809,7 +4809,7 @@
             "config": {
               "resources": "[\"workflow-carpeta\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"oficial_mayor-policy\",\"admin-juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"proyectista-policy\",\"auxiliar-policy\",\"encargado-sala-policy\",\"capturista-policy\",\"juez-policy\",\"administrador-policy\"]"
+              "applyPolicies": "[\"oficial_mayor-policy\",\"admin-juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"proyectista-policy\",\"auxiliar-policy\",\"encargado-sala-policy\",\"capturista-policy\",\"juez-policy\",\"administrador-policy\",\"digitalizador-policy\",\"comisario-policy\"]"
             }
           },
           {
@@ -4869,7 +4869,7 @@
             "config": {
               "resources": "[\"workflow-movimientos\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"capturista-policy\",\"encargado-carrito-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor-policy\"]"
+              "applyPolicies": "[\"capturista-policy\",\"encargado-carrito-policy\",\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor-policy\",\"juez-policy\",\"diligenciario-policy\",\"comisario-policy\"]"
             }
           },
           {
@@ -4881,7 +4881,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-recepcion\"]",
               "scopes": "[\"GET\"]",
-             "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\"]"
+             "applyPolicies": "[\"juez-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\",\"diligenciario-policy\",\"comisario-policy\"]"
             }
           },
           {
@@ -4965,7 +4965,7 @@
             "config": {
               "resources": "[\"workflow-bandeja-asignados\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\",\"juez-policy\"]"
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\",\"juez-policy\",\"diligenciario-policy\",\"comisario-policy\"]"
             }
           },
           {
@@ -5287,7 +5287,7 @@
             "config": {
               "resources": "[\"workflow-movimiento-prorroga\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"oficial_mayor-policy\",\"auxiliar-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"capturista-policy\",\"diligenciario-policy\",\"comisario-policy\"]"
+              "applyPolicies": "[\"oficial_mayor-policy\",\"auxiliar-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"capturista-policy\",\"diligenciario-policy\",\"comisario-policy\",\"proyectista-policy\"]"
             }
           },
           {
@@ -5323,7 +5323,7 @@
             "config": {
               "resources": "[\"workflows-filtroBandejas\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"secretario-policy\",\"juez-policy\",\"capturista-policy\",\"digitalizador-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\"]"
+              "applyPolicies": "[\"secretario-policy\",\"juez-policy\",\"capturista-policy\",\"digitalizador-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\",\"comisario-policy\",\"diligenciario-policy\"]"
             }
           },
           {
