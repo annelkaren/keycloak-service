@@ -152,6 +152,22 @@
         }
       },
       {
+        "id": "a0fe0efb-bd15-42f1-b530-3620b80c4217",
+        "name": "ESTADISTICA",
+        "description": "Personal de la dirección de Estadística",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
+        "attributes": {
+          "client-role": [
+            "true"
+          ],
+          "centro-trabajo": [
+            "-"
+          ]
+        }
+      },
+      {
         "id": "58a90581-ac30-491b-b122-724ad48d5ba9",
         "name": "OFICIAL_MAYOR_JUZGADO",
         "description": "Oficial Mayor del Juzgado",
@@ -1693,6 +1709,25 @@
             "attributes": {},
             "uris": [
               "/api/workflow/listaestrado/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "reportes",
+            "ownerManagedAccess": false,
+            "displayName": "Reportes",
+            "attributes": {
+              "menu": [
+                "false"
+              ]
+            },
+            "uris": [
+              "/api/reportes/*"
             ],
             "scopes": [
               {
@@ -3351,6 +3386,17 @@
             }
           },
           {
+            "name": "estadistica-policy",
+            "description": "",
+            "type": "role",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "fetchRoles": "false",
+              "roles": "[{\"id\":\"ESTADISTICA\",\"required\":false}]"
+            }
+          },
+          {
             "name": "litigante-policy",
             "description": "",
             "type": "role",
@@ -3548,7 +3594,7 @@
             "config": {
               "resources": "[\"core-menu\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"oficial_mayor-policy\",\"digitalizador-policy\",\"administrador-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"diligenciario-policy\",\"capturista-policy\",\"admin-juzgado-policy\",\"encargado-carrito-policy\",\"tecnico_juzgado-policy\",\"auxiliar-policy\",\"proyectista-policy\",\"encargado-sala-policy\",\"comisario-policy\",\"litigante-policy\",\"juez-policy\"]"
+              "applyPolicies": "[\"oficial_mayor-policy\",\"estadistica-policy\",\"digitalizador-policy\",\"administrador-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"diligenciario-policy\",\"capturista-policy\",\"admin-juzgado-policy\",\"encargado-carrito-policy\",\"tecnico_juzgado-policy\",\"auxiliar-policy\",\"proyectista-policy\",\"encargado-sala-policy\",\"comisario-policy\",\"litigante-policy\",\"juez-policy\"]"
             }
           },
           {
@@ -3645,6 +3691,18 @@
               "resources": "[\"core-juzgados\"]",
               "scopes": "[\"DELETE\",\"PUT\",\"POST\",\"PATCH\"]",
               "applyPolicies": "[\"administrador-policy\",\"admin-juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "read-reportes",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "resources": "[\"reportes\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"estadistica-policy\"]"
             }
           },
           {
@@ -4437,7 +4495,7 @@
             "config": {
               "resources": "[\"core-recursos\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"oficial_mayor-policy\",\"administrador-policy\",\"juez-policy\",\"oficial_mayor_juzgado-policy\",\"capturista-policy\",\"diligenciario-policy\",\"admin-juzgado-policy\",\"digitalizador-policy\",\"auxiliar-policy\",\"secretario-policy\",\"encargado-carrito-policy\",\"tecnico_juzgado-policy\",\"comisario-policy\",\"proyectista-policy\"]"
+              "applyPolicies": "[\"oficial_mayor-policy\",\"estadistica-policy\",\"administrador-policy\",\"juez-policy\",\"oficial_mayor_juzgado-policy\",\"capturista-policy\",\"diligenciario-policy\",\"admin-juzgado-policy\",\"digitalizador-policy\",\"auxiliar-policy\",\"secretario-policy\",\"encargado-carrito-policy\",\"tecnico_juzgado-policy\",\"comisario-policy\",\"proyectista-policy\"]"
             }
           },
           {
