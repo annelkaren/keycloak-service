@@ -276,7 +276,12 @@
         "id": "68fc6e96-4f79-4307-b074-771b4e993631",
         "name": "COMISARIO",
         "description": "Comisario",
-        "composite": false,
+        "composite": true,
+        "composites": {
+          "realm": [
+            "TECNICO_JUZGADO"
+          ]
+        },
         "clientRole": false,
         "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
         "attributes": {
@@ -3786,7 +3791,7 @@
             "config": {
               "resources": "[\"workflow-notificaciones-acuerdo\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"secretario-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\"]"
+              "applyPolicies": "[\"secretario-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"juez-policy\"]"
             }
           },
           {
@@ -4183,7 +4188,7 @@
             "config": {
               "resources": "[\"workflow-obtenerAcuerdos\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\",\"diligenciario-policy\"]"
+              "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\",\"diligenciario-policy\",\"juez-policy\"]"
             }
           },
           {
@@ -4989,7 +4994,7 @@
             "config": {
               "resources": "[\"workflow-obtenerAcuerdo\"]",
               "scopes": "[\"GET\"]",
-             "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\",\"litigante-policy\",\"diligenciario-policy\"]"
+             "applyPolicies": "[\"tecnico_juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"proyectista-policy\",\"secretario-policy\",\"litigante-policy\",\"diligenciario-policy\",\"juez-policy\"]"
             }
           },
           {
@@ -5025,7 +5030,7 @@
             "config": {
               "resources": "[\"workflow-documento-acuerdos\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"litigante-policy\", \"proyectista-policy\"]"
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\",\"secretario-policy\",\"tecnico_juzgado-policy\",\"litigante-policy\", \"proyectista-policy\",\"juez-policy\"]"
             }
           },
           {
