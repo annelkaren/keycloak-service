@@ -3375,7 +3375,71 @@
               }
             ],
             "icon_uri": ""
+          },
+          {
+            "name": "migracion-juzgados",
+            "ownerManagedAccess": false,
+            "displayName": "migracion-juzgados",
+            "attributes": {},
+            "uris": [
+              "/api/migracion/juzgados"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "migracion-expediente",
+            "ownerManagedAccess": false,
+            "displayName": "migracion-expediente",
+            "attributes": {},
+            "uris": [
+              "/api/migracion/expediente/*"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
+          },
+          {
+            "name": "bandeja-migracion",
+            "ownerManagedAccess": false,
+            "displayName": "bandeja-migracion",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/bandeja/migracion"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              }
+            ],
+            "icon_uri": ""
+          },
+                    {
+            "name": "migracion-turnado",
+            "ownerManagedAccess": false,
+            "displayName": "migracion-turnado",
+            "attributes": {},
+            "uris": [
+              "/api/workflow/bandeja/migracion/turnar"
+            ],
+            "scopes": [
+              {
+                "name": "POST"
+              }
+            ],
+            "icon_uri": ""
           }
+
 
         ],
         "policies": [
@@ -5342,7 +5406,54 @@
               "scopes": "[\"PUT\"]",
               "applyPolicies": "[\"secretario-policy\",\"litigante-policy\",\"capturista-policy\",\"admin-juzgado-policy\",\"oficial_mayor-policy\",\"encargado-carrito-policy\",\"digitalizador-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"encargado-sala-policy\",\"auxiliar-policy\",\"proyectista-policy\",\"diligenciario-policy\"]"
             }
+          },
+          {
+            "name": "workflow-migracion-juzgados",
+            "description": "",
+            "type": "resource",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"migracion-juzgados\"]",
+              "applyPolicies": "[\"admin-juzgado-policy\",\"oficial_mayor_juzgado-policy\",\"administrador-policy\"]"
+            }
+          },
+          {
+            "name": "manage-migracion-expediente",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"migracion-expediente\"]",
+              "scopes": "[\"POST\",\"GET\"]",
+              "applyPolicies": "[\"admin-juzgado-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\",\"administrador-policy\"]"
+            }
+          },
+          {
+            "name": "read-bandeja-migracion",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"bandeja-migracion\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"oficial_mayor_juzgado-policy\"]"
+            }
+          },
+          {
+            "name": "manage-migracion-turnado",
+            "description": "",
+            "type": "resource",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"migracion-turnado\"]",
+              "applyPolicies": "[\"admin-juzgado-policy\",\"secretario-policy\",\"oficial_mayor_juzgado-policy\"]"
+            }
           }
+
         ],
         "scopes": [
           {
