@@ -562,29 +562,6 @@
     "notBefore" : 0,
     "groups" : [ ]
   }, {
-      "id" : "cc64c866-f340-4a59-9fb7-cd6e9af63ad4",
-      "username" : "estadistica",
-      "firstName" : "Alejandra",
-      "lastName" : "Estadistica",
-      "email" : "estadistica@estadistica.dev",
-      "emailVerified" : true,
-      "createdTimestamp" : 1737482808931,
-      "enabled" : true,
-      "totp" : false,
-      "credentials" : [ {
-        "id" : "54acafb7-373f-4064-889b-021f04394966",
-        "type" : "password",
-        "userLabel" : "My password",
-        "createdDate" : 1721033501888,
-        "secretData" : "{\"value\":\"J421RuyU05p0Eso37T3OwkP/xgV1du8Ij+VGfjM7QjQ=\",\"salt\":\"I1sqEyi7iDujXVvT22VMkg==\",\"additionalParameters\":{}}",
-        "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
-      } ],
-      "disableableCredentialTypes" : [ ],
-      "requiredActions" : [ ],
-      "realmRoles" : [ "default-roles-trials-realm", "ESTADISTICA" ],
-      "notBefore" : 0,
-      "groups" : [ ]
-    },{
     "id" : "60e495fd-1830-4431-a571-fb6e2c3cc092",
     "username" : "service-account-trials-service",
     "emailVerified" : false,
