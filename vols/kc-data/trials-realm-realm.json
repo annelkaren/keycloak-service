@@ -247,6 +247,17 @@
         "centro-trabajo" : [ "JUZGADO" ]
       }
     }, {
+        "id": "ffc43e00-2a38-4d8d-8127-597e55c8274f",
+        "name": "ARCHIVO_JUDICIAL",
+        "description": "Archivo judicial",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
+        "attributes": {
+          "client-role": [ "true" ],
+          "centro-trabajo": [ "JUZGADO" ]
+        }
+      }, {
       "id" : "0ef7b9a7-4608-4cae-950f-062fb3110cc8",
       "name" : "LITIGANTE",
       "description" : "Litigante",
@@ -2427,6 +2438,16 @@
           "roles" : "[{\"id\":\"ESTADISTICA\",\"required\":false}]"
         }
       }, {
+        "name" : "archivo-judicial-policy",
+        "description" : "",
+        "type" : "role",
+        "logic" : "POSITIVE",
+        "decisionStrategy" : "UNANIMOUS",
+        "config" : {
+          "fetchRoles" : "false",
+          "roles" : "[{\"id\":\"ARCHIVO_JUDICIAL\",\"required\":false}]"
+        }
+      }, {
         "name" : "litigante-policy",
         "description" : "",
         "type" : "role",
@@ -2607,7 +2628,7 @@
         "config" : {
           "resources" : "[\"core-menu\"]",
           "scopes" : "[\"GET\"]",
-          "applyPolicies" : "[\"oficial_mayor_juzgado-policy\",\"admin-juzgado-policy\",\"tecnico_juzgado-policy\",\"digitalizador-policy\",\"administrador-policy\",\"encargado-carrito-policy\",\"estadistica-policy\",\"secretario-policy\",\"juez-policy\",\"auxiliar-policy\",\"oficial_mayor-policy\",\"encargado-sala-policy\",\"diligenciario-policy\",\"litigante-policy\",\"comisario-policy\",\"capturista-policy\",\"proyectista-policy\"]"
+          "applyPolicies" : "[\"oficial_mayor_juzgado-policy\",\"admin-juzgado-policy\",\"tecnico_juzgado-policy\",\"digitalizador-policy\",\"administrador-policy\",\"encargado-carrito-policy\",\"estadistica-policy\",\"secretario-policy\",\"juez-policy\",\"auxiliar-policy\",\"oficial_mayor-policy\",\"encargado-sala-policy\",\"diligenciario-policy\",\"litigante-policy\",\"comisario-policy\",\"capturista-policy\",\"proyectista-policy\",\"archivo-judicial-policy\"]"
         }
       }, {
         "name" : "read-core-escolaridades",
@@ -3431,7 +3452,7 @@
         "config" : {
           "resources" : "[\"core-recursos\"]",
           "scopes" : "[\"GET\"]",
-          "applyPolicies" : "[\"oficial_mayor_juzgado-policy\",\"admin-juzgado-policy\",\"tecnico_juzgado-policy\",\"digitalizador-policy\",\"administrador-policy\",\"encargado-carrito-policy\",\"estadistica-policy\",\"secretario-policy\",\"juez-policy\",\"auxiliar-policy\",\"oficial_mayor-policy\",\"diligenciario-policy\",\"comisario-policy\",\"capturista-policy\",\"proyectista-policy\"]"
+          "applyPolicies" : "[\"archivo-judicial-policy\",\"oficial_mayor_juzgado-policy\",\"admin-juzgado-policy\",\"tecnico_juzgado-policy\",\"digitalizador-policy\",\"administrador-policy\",\"encargado-carrito-policy\",\"estadistica-policy\",\"secretario-policy\",\"juez-policy\",\"auxiliar-policy\",\"oficial_mayor-policy\",\"diligenciario-policy\",\"comisario-policy\",\"capturista-policy\",\"proyectista-policy\"]"
         }
       }, {
         "name" : "read-core-especialidad",
@@ -4111,7 +4132,7 @@
         "config" : {
           "resources" : "[\"centro-trabajo-login\"]",
           "scopes" : "[\"GET\"]",
-          "applyPolicies" : "[\"oficial_mayor_juzgado-policy\",\"encargado-carrito-policy\",\"secretario-policy\",\"auxiliar-policy\",\"oficial_mayor-policy\",\"admin-juzgado-policy\",\"encargado-sala-policy\",\"diligenciario-policy\",\"tecnico_juzgado-policy\",\"digitalizador-policy\",\"capturista-policy\",\"proyectista-policy\"]"
+          "applyPolicies" : "[\"archivo-judicial-policy\",\"oficial_mayor_juzgado-policy\",\"encargado-carrito-policy\",\"secretario-policy\",\"auxiliar-policy\",\"oficial_mayor-policy\",\"admin-juzgado-policy\",\"encargado-sala-policy\",\"diligenciario-policy\",\"tecnico_juzgado-policy\",\"digitalizador-policy\",\"capturista-policy\",\"proyectista-policy\"]"
         }
       }, {
         "name" : "bandeja-devueltos",
