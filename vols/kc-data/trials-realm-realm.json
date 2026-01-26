@@ -1265,7 +1265,31 @@
           "name" : "GET"
         } ],
         "icon_uri" : ""
-      }, {
+      },
+        {
+          "name": "workflow-archivo-judicial",
+          "ownerManagedAccess": false,
+          "displayName": "Archivo Judicial",
+          "attributes": {},
+          "uris": [
+            "/api/workflow/archivojudicial/*"
+          ],
+          "scopes": [
+            {
+              "name": "DELETE"
+            },
+            {
+              "name": "GET"
+            },
+            {
+              "name": "POST"
+            },
+            {
+              "name": "PUT"
+            }
+          ],
+          "icon_uri": ""
+        }, {
         "name" : "reportes",
         "ownerManagedAccess" : false,
         "displayName" : "Reportes",
@@ -2695,6 +2719,17 @@
           "resources" : "[\"core-estadocivil\"]",
           "scopes" : "[\"GET\"]",
           "applyPolicies" : "[\"admin-juzgado-policy\",\"administrador-policy\"]"
+        }
+      }, {
+        "name": "workflow-archivo-judicial",
+        "description": "Archivo judicial",
+        "type": "scope",
+        "logic": "POSITIVE",
+        "decisionStrategy": "AFFIRMATIVE",
+        "config": {
+          "resources": "[\"workflow-archivo-judicial\"]",
+          "scopes": "[\"PUT\",\"POST\",\"DELETE\",\"GET\"]",
+          "applyPolicies": "[\"archivo-judicial-policy\"]"
         }
       }, {
         "name" : "read-core-organismos",
