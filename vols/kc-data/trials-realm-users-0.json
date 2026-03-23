@@ -53,6 +53,32 @@
     "notBefore" : 0,
     "groups" : [ ]
   }, {
+    "id" : "37920a49-9a62-42a8-87a8-feefaa976f01",
+    "username" : "archivojudicial",
+    "firstName" : "Carlos",
+    "lastName" : "Morales",
+    "email" : "archivo@judicial.dev",
+    "emailVerified" : false,
+    "attributes" : {
+      "locale" : [ "es" ]
+    },
+    "createdTimestamp" : 1774282640699,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "91956fbb-65e4-433d-889c-d1f35662c7a7",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1774282660328,
+      "secretData" : "{\"value\":\"MzKgZsr9nI1zLts0631N1Tas6LCpu7lvtaEUISoVKVE=\",\"salt\":\"sit+46PdDqOw0T34OpCcJg==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-trials-realm", "ARCHIVO_JUDICIAL" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
     "id" : "cc6581af-c792-4255-9331-ead71c3235c3",
     "username" : "auxiliar",
     "firstName" : "Gustavo",
