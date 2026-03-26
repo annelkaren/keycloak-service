@@ -32,73 +32,94 @@
         </#list>
     </#if>
     <script type="text/javascript">
-    document.addEventListener("DOMContentLoaded", function() {
-        document.getElementById("kc-form-login").reset(); // Resetea el formulario
-    });
-</script>
-
+        (function() {
+            var themeKey = "kc-theme-mode";
+            var theme = "light";
+            try {
+                var storedTheme = window.localStorage.getItem(themeKey);
+                if (storedTheme === "dark" || storedTheme === "light") {
+                    theme = storedTheme;
+                }
+            } catch (error) {
+                theme = "light";
+            }
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
 </head>
 
-<body class="${properties.kcBodyClass!} template">
+<body class="${properties.kcBodyClass!} template" data-theme="light">
     <div id="kc-logo"><a href="${properties.kcLogoLink!'#'}"><div id="kc-logo-wrapper"></div></a></div>
 
     <div id="kc-container" class="${properties.kcContainerClass!}">
         <div id="kc-container-wrapper" class="${properties.kcContainerWrapperClass!}">
-
-            <div id="kc-header" class="${properties.kcHeaderClass!}">
-                <div id="kc-header-wrapper" class="${properties.kcHeaderWrapperClass!}">
-                    <img src="${url.resourcesPath}/img/logo_dorado.png" alt="Login Header"/>
+            <div class="login-shell">
+                <div id="kc-header" class="${properties.kcHeaderClass!}">
+                    <div id="kc-header-wrapper" class="${properties.kcHeaderWrapperClass!}">
+                        <img class="theme-logo theme-logo-light" src="${url.resourcesPath}/img/logo_dorado.png" alt="Login Header"/>
+                        <img class="theme-logo theme-logo-dark" src="${url.resourcesPath}/img/logo.png" alt="Login Header"/>
+                    </div>
                 </div>
-            </div>
 
-            <div id="kc-content" class="mdc-card ${properties.kcContentClass!}">
-                <div id="kc-content-wrapper" class="${properties.kcContentWrapperClass!}">
+                <div id="kc-content" class="mdc-card ${properties.kcContentClass!}">
+                    <div id="kc-content-wrapper" class="${properties.kcContentWrapperClass!}">
+                        <div class="theme-toggle-row">
+                            <button
+                                id="theme-toggle-button"
+                                class="mdc-button theme-toggle-button"
+                                type="button"
+                                aria-pressed="false"
+                                aria-label="Cambiar a modo oscuro"
+                            >
+                                <span class="material-icons theme-toggle-icon" aria-hidden="true">dark_mode</span>
+                            </button>
+                        </div>
+                        <#if displayMessage && message?has_content>
+                            <div class="${properties.kcFeedbackAreaClass!}">
+                                <div class="alert alert-${message.type}">
+                                    <#if message.type = 'success'><span class="${properties.kcFeedbackSuccessIcon!}"></span></#if>
+                                    <#if message.type = 'warning'><span class="${properties.kcFeedbackWarningIcon!}"></span></#if>
+                                    <#if message.type = 'error'><span class="${properties.kcFeedbackErrorIcon!}"></span></#if>
+                                    <#if message.type = 'info'><span class="${properties.kcFeedbackInfoIcon!}"></span></#if>
+                                    <span class="kc-feedback-text">${message.summary}</span>
+                                </div>
+                            </div>
+                        </#if>
 
-                    <#if displayMessage && message?has_content>
-                        <div class="${properties.kcFeedbackAreaClass!}">
-                            <div class="alert alert-${message.type}">
-                                <#if message.type = 'success'><span class="${properties.kcFeedbackSuccessIcon!}"></span></#if>
-                                <#if message.type = 'warning'><span class="${properties.kcFeedbackWarningIcon!}"></span></#if>
-                                <#if message.type = 'error'><span class="${properties.kcFeedbackErrorIcon!}"></span></#if>
-                                <#if message.type = 'info'><span class="${properties.kcFeedbackInfoIcon!}"></span></#if>
-                                <span class="kc-feedback-text">${message.summary}</span>
+                        <div id="title-form-material">
+                            ACCEDE A TU CUENTA
+                        </div>
+
+                        <div id="kc-form" class="${properties.kcFormAreaClass!}">
+                            <div id="kc-form-wrapper" class="${properties.kcFormAreaWrapperClass!}">
+                                <#nested "form">
                             </div>
                         </div>
-                    </#if>
-                   
-                    <div id="title-form-material" >
-                        ACCEDE A TU CUENTA
-                    </div>
 
-                    <div id="kc-form" class="${properties.kcFormAreaClass!}">
-                        <div id="kc-form-wrapper" class="${properties.kcFormAreaWrapperClass!}">
-                            <#nested "form">
-                        </div>
-                    </div>
-
-                    <#if displayInfo>
-                        <div id="kc-info" class="${properties.kcInfoAreaClass!}">
-                            <div id="kc-info-wrapper" class="${properties.kcInfoAreaWrapperClass!}">
-                                <#nested "info">
+                        <#if displayInfo>
+                            <div id="kc-info" class="${properties.kcInfoAreaClass!}">
+                                <div id="kc-info-wrapper" class="${properties.kcInfoAreaWrapperClass!}">
+                                    <#nested "info">
+                                </div>
                             </div>
-                        </div>
-                    </#if>
+                        </#if>
+                    </div>
                 </div>
-                
             </div>
-           
         </div>
     </div>
 
     <script type="text/javascript">
         document.addEventListener("DOMContentLoaded", function() {
+            var activeTheme = document.documentElement.getAttribute("data-theme") || "light";
+            document.body.setAttribute("data-theme", activeTheme);
             const form = document.getElementById("kc-form-login");
-        if (form) {
-            form.querySelectorAll('input[type="text"], input[type="password"]').forEach(input => {
-                input.value = ' ';
-            });
-            form.reset();
-        }
+            if (form) {
+                form.querySelectorAll('input[type="text"], input[type="password"]').forEach(input => {
+                    input.value = '';
+                });
+                form.reset();
+            }
         });
     </script>
 </body>

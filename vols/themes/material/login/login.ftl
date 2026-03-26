@@ -10,9 +10,9 @@
     <#elseif section = "form">
         <#if realm.password>
             <form id="kc-form-login" class="form ${properties.kcFormClass!}" action="${url.loginAction}" method="post">
-                <div class="username-container ${properties.kcFormGroupClass!}">
+                <div class="login-field username-container ${properties.kcFormGroupClass!}">
                     <div class="${properties.kcInputWrapperClass!}">
-                        <div id="form-login" class="mdc-text-field mdc-text-field--outlined mdc-text-field--with-leading-icon ${properties.kcLabelClass!} <#if usernameEditDisabled??>mdc-text-field--disabled</#if>">
+                        <div class="login-text-field mdc-text-field mdc-text-field--outlined mdc-text-field--with-leading-icon ${properties.kcLabelClass!} <#if usernameEditDisabled??>mdc-text-field--disabled</#if>">
                             <i class="material-icons mdc-text-field__icon" tabindex="-1" role="button">person</i>
                             <input required id="username" class="mdc-text-field__input ${properties.kcInputClass!}" name="username" value="${(login.username!'')}" type="text" autocomplete="off" <#if usernameEditDisabled??>disabled</#if>>
                             <div class="${properties.kcLabelWrapperClass!}">
@@ -35,10 +35,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="password-container ${properties.kcFormGroupClass!}">
+                <div class="login-field password-container ${properties.kcFormGroupClass!}">
                     <div class="${properties.kcInputWrapperClass!}">
-
-                        <div id="form-login" class="mdc-text-field mdc-text-field--outlined mdc-text-field--with-leading-icon ${properties.kcLabelClass!}">
+                        <div class="login-text-field mdc-text-field mdc-text-field--outlined mdc-text-field--with-leading-icon ${properties.kcLabelClass!}">
                             <i class="material-icons mdc-text-field__icon" tabindex="-1" role="button">lock</i>
                             <input required id="password" class="mdc-text-field__input ${properties.kcInputClass!}" name="password" type="password" autocomplete="off">
                             <div class="${properties.kcLabelWrapperClass!}">
@@ -60,70 +59,63 @@
 
                 <div class="${properties.kcFormGroupClass!}">
                     <div id="kc-form-options" class="${properties.kcFormOptionsClass!}">
-                        <div class="col-xs-7">
-                            <#if realm.rememberMe && !usernameEditDisabled??>
-
-                                <div class="mdc-form-field remember-me-checkbox">
-                                    <div class="mdc-checkbox">
-                                        <input type="checkbox"
-                                               name="rememberMe"
-                                               class="mdc-checkbox__native-control"
-                                               id="rememberMe"
-                                               <#if login.rememberMe??>checked</#if>
-                                               />
-                                        <div class="mdc-checkbox__background">
-                                            <svg class="mdc-checkbox__checkmark"
-                                                viewBox="0 0 24 24">
-                                                <path class="mdc-checkbox__checkmark-path"
-                                                    fill="none"
-                                                    stroke="white"
-                                                    d="M1.73,12.91 8.1,19.28 22.79,4.59"/>
-                                            </svg>
-                                            <div class="mdc-checkbox__mixedmark"></div>
+                        <div class="login-options-row">
+                            <div class="remember-option">
+                                <#if realm.rememberMe && !usernameEditDisabled??>
+                                    <div class="mdc-form-field remember-me-checkbox">
+                                        <div class="mdc-checkbox">
+                                            <input type="checkbox"
+                                                   name="rememberMe"
+                                                   class="mdc-checkbox__native-control"
+                                                   id="rememberMe"
+                                                   <#if login.rememberMe??>checked</#if>
+                                                   />
+                                            <div class="mdc-checkbox__background">
+                                                <svg class="mdc-checkbox__checkmark"
+                                                    viewBox="0 0 24 24">
+                                                    <path class="mdc-checkbox__checkmark-path"
+                                                        fill="none"
+                                                        stroke="white"
+                                                        d="M1.73,12.91 8.1,19.28 22.79,4.59"/>
+                                                </svg>
+                                                <div class="mdc-checkbox__mixedmark"></div>
+                                            </div>
                                         </div>
+                                        <label for="rememberMe">${msg("rememberMe")}</label>
                                     </div>
-                                    <label for="rememberMe">${msg("rememberMe")}</label>
-                                </div>
-                            </#if>
-                            
-                        </div>
+                                </#if>
+                            </div>
 
-                        <div id="kc-form-buttons" class="col-xs-5 ${properties.kcFormButtonsClass!}">
-                        
-                            <div id="url-forgot-password" class="${properties.kcFormOptionsWrapperClass!} col-xs-12">
+                            <div id="url-forgot-password" class="${properties.kcFormOptionsWrapperClass!}">
                                 <#if realm.resetPasswordAllowed>
                                     <span><a href="${url.loginResetCredentialsUrl}">${msg("doForgotPassword")}</a></span>
                                 </#if>
                             </div>
-                            
-                            <div class="${properties.kcFormButtonsWrapperClass!}">
-                                <button 
-                                    class="mdc-button mdc-button--raised ${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonLargeClass!}" 
-                                    name="login" 
-                                    id="kc-login" 
+                        </div>
+
+                        <div id="kc-form-buttons" class="${properties.kcFormButtonsClass!}">
+                            <div class="login-actions ${properties.kcFormButtonsWrapperClass!}">
+                                <button
+                                    class="mdc-button mdc-button--raised ${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonLargeClass!}"
+                                    name="login"
+                                    id="kc-login"
                                     type="submit"
                                 >
                                     ${msg("doLogIn")}
                                 </button>
                             </div>
                             <div class="clearfix"></div>
-                        </div> 
+                        </div>
                     </div>
                     <#if (realm.password && realm.registrationAllowed && !usernameEditDisabled??) || realm.resetPasswordAllowed>
-                        <#--  <div>
-                            <div class="col-xs-12">
-                                <hr class="separator" />
-                            </div>
-                        </div>  -->
                         <div>
                             <#if realm.password && realm.registrationAllowed && !usernameEditDisabled??>
-                                <div id="kc-registration" class="col-xs-12" style="margin-bottom: 15px;">
+                                <div id="kc-registration">
                                     <span>${msg("noAccount")} <a href="${url.registrationUrl}">${msg("doRegister")}</a></span>
                                 </div>
                             </#if>
                         </div>
                     </#if>
-                        
                 </div>
             </form>
         </#if>
