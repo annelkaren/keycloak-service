@@ -33,12 +33,28 @@
     </#if>
     <script type="text/javascript">
         (function() {
-            var themeKey = "kc-theme-mode";
+            var themeCookieKey = "app-theme";
+            var themeStorageKey = "kc-theme-mode";
             var theme = "light";
+            function getCookie(name) {
+                var cookieParts = document.cookie ? document.cookie.split(";") : [];
+                for (var i = 0; i < cookieParts.length; i++) {
+                    var cookie = cookieParts[i].trim();
+                    if (cookie.indexOf(name + "=") === 0) {
+                        return decodeURIComponent(cookie.substring(name.length + 1));
+                    }
+                }
+                return null;
+            }
             try {
-                var storedTheme = window.localStorage.getItem(themeKey);
-                if (storedTheme === "dark" || storedTheme === "light") {
-                    theme = storedTheme;
+                var cookieTheme = getCookie(themeCookieKey);
+                if (cookieTheme === "dark" || cookieTheme === "light") {
+                    theme = cookieTheme;
+                } else {
+                    var storedTheme = window.localStorage.getItem(themeStorageKey);
+                    if (storedTheme === "dark" || storedTheme === "light") {
+                        theme = storedTheme;
+                    }
                 }
             } catch (error) {
                 theme = "light";

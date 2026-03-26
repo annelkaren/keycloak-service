@@ -1,4 +1,5 @@
 window.onload = function() {
+    var themeCookieKey = 'app-theme';
     var themeStorageKey = 'kc-theme-mode';
     var themeRoot = document.documentElement;
     var themeBody = document.body;
@@ -6,8 +7,28 @@ window.onload = function() {
     var themeToggleLabel = themeToggleButton ? themeToggleButton.querySelector('.theme-toggle-label') : null;
     var themeToggleIcon = themeToggleButton ? themeToggleButton.querySelector('.theme-toggle-icon') : null;
 
+    function getCookie(name) {
+        var cookieParts = document.cookie ? document.cookie.split(';') : [];
+        for (var i = 0; i < cookieParts.length; i++) {
+            var cookie = cookieParts[i].trim();
+            if (cookie.indexOf(name + '=') === 0) {
+                return decodeURIComponent(cookie.substring(name.length + 1));
+            }
+        }
+        return null;
+    }
+
+    function persistThemeCookie(theme) {
+        var maxAge = 60 * 60 * 24 * 365;
+        document.cookie = themeCookieKey + '=' + encodeURIComponent(theme) + '; Path=/; Max-Age=' + maxAge + '; SameSite=Lax';
+    }
+
     function getStoredTheme() {
         try {
+            var cookieTheme = getCookie(themeCookieKey);
+            if (cookieTheme === 'dark' || cookieTheme === 'light') {
+                return cookieTheme;
+            }
             var storedTheme = window.localStorage.getItem(themeStorageKey);
             if (storedTheme === 'dark' || storedTheme === 'light') {
                 return storedTheme;
@@ -19,6 +40,7 @@ window.onload = function() {
     }
 
     function persistTheme(theme) {
+        persistThemeCookie(theme);
         try {
             window.localStorage.setItem(themeStorageKey, theme);
         } catch (error) {
