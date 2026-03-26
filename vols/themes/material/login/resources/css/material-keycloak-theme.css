@@ -12,11 +12,11 @@ body {
 
 body {
   font-family: "Roboto", sans-serif; /* Aplica la fuente "Roboto" a todo el documento. */
-  background-image: url("../img/poder_judicial_sistema-03.png"); /* Reemplaza con la URL de tu imagen. */
+  background-image: url("../img/fondo.jpeg"); /* Reemplaza con la URL de tu imagen. */
   background-size: cover; /* Asegura que la imagen cubra todo el fondo sin distorsionarse. */
   background-position: center; /* Centra la imagen en el fondo. */
   background-repeat: no-repeat; /* Evita que la imagen se repita. */
-  background-color: #636569;
+  background-color: #ffffff;
 }
 
 title {
@@ -199,42 +199,6 @@ hr {
   margin-top: 20px;
 } /* Añade un margen superior de 20px al contenedor de botones de actualización de perfil. */
 
-.template .language-picker {
-  position: relative; /* Posiciona el selector de idioma de manera relativa. */
-  margin: 0 auto; /* Centra el selector de idioma horizontalmente. */
-  margin-top: 30px; /* Añade un margen superior de 30px al selector de idioma. */
-  margin-bottom: 20px; /* Añade un margen inferior de 20px al selector de idioma. */
-  width: 195px; /* Establece un ancho fijo para el selector de idioma. */
-  display: flex; /* Utiliza flexbox para alinear sus hijos. */
-  align-items: center; /* Alinea verticalmente los elementos dentro del contenedor. */
-  justify-content: center; /* Centra horizontalmente los elementos dentro del contenedor. */
-}
-
-.template .language-picker .language-icon {
-  color: rgba(
-    0,
-    0,
-    0,
-    0.54
-  ); /* Establece un color gris muy claro para el icono del idioma. */
-  margin-right: 10px; /* Añade un margen a la derecha del icono de idioma. */
-}
-
-.template .language-picker .mdc-select {
-  width: auto; /* Establece el ancho automático para el selector de idioma. */
-  margin-top: 0; /* Elimina el margen superior del selector de idioma. */
-}
-.template .language-picker .mdc-select__native-control {
-  padding-left: 5px;
-} /* Añade un espaciado interno a la izquierda del control nativo del selector de idioma. */
-
-.template .language-picker .mdc-select option {
-  font-weight: normal; /* Establece un peso de fuente normal para las opciones del selector de idioma. */
-  display: block; /* Muestra las opciones del selector como bloques. */
-  white-space: pre; /* Conserva el espacio en blanco de las opciones. */
-  min-height: 1.2em; /* Establece una altura mínima de 1.2em para las opciones del selector. */
-  padding: 0px 2px 1px; /* Añade espaciado interno a las opciones del selector. */
-}
 
 /* FORM */
 input.mdc-text-field__input {
@@ -279,4 +243,9 @@ input.mdc-text-field__input:-webkit-autofill {
   background-color: #8c92bc; /* Cambia el color de fondo a un morado más oscuro al pasar el ratón. */
 
   box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2); /* Añade una sombra más pronunciada al pasar el ratón. */
+}
+
+.mdc-card{
+   box-shadow: 0px 4px 40px 13px rgba(247,219,102,0.31)
+
 }
