@@ -1,282 +1,667 @@
-@import url("https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i");
-/* Importa la fuente "Roboto" desde Google Fonts en varios grosores. */
-
+@import url("https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,700,700i");
 @import url("https://fonts.googleapis.com/icon?family=Material+Icons");
-/* Importa los iconos de Material Design desde Google Fonts. */
+
+:root {
+  --brand-primary: #3e4068;
+  --brand-primary-strong: #2d2f4f;
+  --brand-accent: #f7db66;
+  --brand-surface: #cda052;
+  --brand-warm: #a4641c;
+  --brand-text: #191919;
+  --brand-muted: rgba(25, 25, 25, 0.72);
+  --body-text: var(--brand-text);
+  --card-background: rgba(255, 251, 243, 0.94);
+  --card-border: rgba(247, 219, 102, 0.36);
+  --card-shadow: 0 24px 60px rgba(62, 64, 104, 0.30);
+  --overlay-top: rgba(255, 255, 255, 0.04);
+  --overlay-bottom: rgba(255, 255, 255, 0.08);
+  --field-border: rgba(62, 64, 104, 0.28);
+  --field-border-hover: rgba(62, 64, 104, 0.56);
+  --field-background: rgba(255, 255, 255, 0.98);
+  --link-color: var(--brand-warm);
+  --button-text: #ffffff;
+  --toggle-background: rgba(255, 255, 255, 0.68);
+  --toggle-border: rgba(62, 64, 104, 0.14);
+  --toggle-text: var(--brand-primary);
+  --toggle-hover: rgba(247, 219, 102, 0.24);
+  --message-success-bg: rgba(29, 90, 52, 0.1);
+  --message-success-border: rgba(29, 90, 52, 0.18);
+  --message-success-text: #1d5a34;
+  --message-warning-bg: rgba(247, 219, 102, 0.18);
+  --message-warning-border: rgba(164, 100, 28, 0.24);
+  --message-warning-text: #6d4e02;
+  --message-danger-bg: rgba(176, 0, 32, 0.08);
+  --message-danger-border: rgba(176, 0, 32, 0.22);
+  --message-danger-text: #7b1026;
+  --message-info-bg: rgba(62, 64, 104, 0.08);
+  --message-info-border: rgba(62, 64, 104, 0.16);
+  --message-info-text: var(--brand-primary);
+  --danger: #b00020;
+}
+
+html[data-theme="dark"] {
+  --brand-text: #f5f1e8;
+  --brand-muted: rgba(245, 241, 232, 0.74);
+  --body-text: #f5f1e8;
+  --card-background: rgba(22, 24, 35, 0.9);
+  --card-border: rgba(247, 219, 102, 0.28);
+  --card-shadow: 0 26px 64px rgba(0, 0, 0, 0.45);
+  --overlay-top: rgba(8, 10, 18, 0.62);
+  --overlay-bottom: rgba(18, 20, 34, 0.78);
+  --field-border: rgba(247, 219, 102, 0.18);
+  --field-border-hover: rgba(247, 219, 102, 0.34);
+  --field-background: rgba(34, 37, 54, 0.92);
+  --link-color: #f7db66;
+  --button-text: #fdf8ee;
+  --toggle-background: rgba(255, 255, 255, 0.06);
+  --toggle-border: rgba(247, 219, 102, 0.16);
+  --toggle-text: #f7db66;
+  --toggle-hover: rgba(247, 219, 102, 0.14);
+  --message-success-bg: rgba(53, 125, 83, 0.18);
+  --message-success-border: rgba(93, 175, 124, 0.24);
+  --message-success-text: #b8f0cb;
+  --message-warning-bg: rgba(205, 160, 82, 0.16);
+  --message-warning-border: rgba(247, 219, 102, 0.24);
+  --message-warning-text: #f5dda0;
+  --message-danger-bg: rgba(176, 0, 32, 0.16);
+  --message-danger-border: rgba(255, 122, 148, 0.22);
+  --message-danger-text: #ffb8c4;
+  --message-info-bg: rgba(62, 64, 104, 0.3);
+  --message-info-border: rgba(205, 160, 82, 0.18);
+  --message-info-text: #e0d7ff;
+}
 
 html,
 body {
-  height: 100%; /* Asegura que el body y el html ocupen el 100% de la altura de la ventana. */
-  margin: 0; /* Elimina los márgenes por defecto del body. */
+  min-height: 100%;
+  margin: 0;
 }
 
 body {
-  font-family: "Roboto", sans-serif; /* Aplica la fuente "Roboto" a todo el documento. */
-  background-image: url("../img/poder_judicial_sistema-03.png"); /* Reemplaza con la URL de tu imagen. */
-  background-size: cover; /* Asegura que la imagen cubra todo el fondo sin distorsionarse. */
-  background-position: center; /* Centra la imagen en el fondo. */
-  background-repeat: no-repeat; /* Evita que la imagen se repita. */
-  background-color: #636569;
+  font-family: "Roboto", sans-serif;
+  color: var(--body-text);
+  position: relative;
+  background-color: #151721;
+  background-image: url("../img/fondo.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-title {
-  margin-bottom: 15px; /* Añade un margen inferior de 15px al título. */
-  font-size: 36px; /* Establece el tamaño de la fuente del título a 36px. */
-  font-weight: 600; /* Establece negrita para el título. */
-  color: #000000; /* Establece el color del texto del título en negro. */
-  padding: 10px; /* Añade un espaciado interno de 10px alrededor del título. */
-  text-align: center; /* Centra el texto dentro del título. */
-  border-radius: 8px; /* Redondea los bordes del título. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, var(--overlay-top), var(--overlay-bottom));
+  pointer-events: none;
+  z-index: 0;
 }
-.mdc-text-field {
-  margin-top: 16px; /* Añade un margen superior de 16px a los campos de texto de Material Design. */
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus {
+  color: var(--brand-primary);
+  text-decoration: underline;
+}
+
+#kc-logo {
+  display: none;
+}
+
+#kc-container {
+  min-height: 100vh;
+  padding: 32px 16px;
+  position: relative;
+  z-index: 1;
+}
+
+#kc-container-wrapper {
+  width: min(100%, 1120px);
+  min-height: calc(100vh - 64px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-shell {
+  width: 100%;
 }
 
 #kc-header,
 #kc-content {
-  margin-left: auto;
-  margin-right: auto; /* Centra horizontalmente los elementos #kc-header y #kc-content. */
+  margin: 0 auto;
 }
 
 #kc-header {
-  width: 90%; /* Establece el ancho del encabezado al 90% de su elemento contenedor. */
-  font-size: 35px; /* Establece el tamaño de la fuente en el encabezado a 35px. */
-  text-align: center; /* Centra el texto en el encabezado. */
-  margin-bottom: 25px; /* Añade un margen inferior de 25px al encabezado. */
-  font-weight: 300; /* Establece una fuente para el encabezado. */
-  margin-top: 7%; /* Añade un margen superior del 7% al encabezado. */
-  color: white; /* Establece el color del texto en el encabezado a un gris oscuro. */
+  width: min(100%, 520px);
+  margin-bottom: 20px;
+  text-align: center;
 }
 
-/* Tamaño del contenido del formulario */
-#kc-content {
-  padding-left: 10%; /* Coloca las opciones del formulario a la izquierda, permitiendo que otros elementos floten a su alrededor. */
-  padding-right: 10%; /* Coloca las opciones del formulario a la izquierda, permitiendo que otros elementos floten a su alrededor. */
-  padding-top: 20px; /* Coloca las opciones del formulario a la izquierda, permitiendo que otros elementos floten a su alrededor. */
-  padding-bottom: 25px; /* Coloca las opciones del formulario a la izquierda, permitiendo que otros elementos floten a su alrededor. */
-  border-bottom: 35px solid #ebe6d6;
+#kc-header-wrapper {
+  display: flex;
+  justify-content: center;
+  position: relative;
 }
-/* propiedades titulo de form */
+
+.theme-logo {
+  width: min(100%, 340px);
+  height: auto;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.2));
+}
+
+.theme-logo-dark {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-logo-light {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-logo-dark {
+  display: block;
+}
+
+#kc-content {
+  width: min(100%, 520px);
+  padding: 32px;
+  border: 1px solid var(--card-border);
+  border-bottom: 6px solid var(--brand-accent);
+  border-radius: 28px;
+  background: var(--card-background);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(10px);
+}
+
+#kc-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.theme-toggle-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.theme-toggle-button {
+  min-width: 0;
+  height: auto;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--toggle-background) !important;
+  border: 1px solid var(--toggle-border) !important;
+  color: var(--toggle-text) !important;
+  backdrop-filter: blur(8px);
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.theme-toggle-button:hover,
+.theme-toggle-button:focus {
+  background: var(--toggle-hover) !important;
+  border-color: var(--brand-accent) !important;
+  color: var(--brand-primary) !important;
+  text-decoration: none;
+}
+
+html[data-theme="dark"] .theme-toggle-button:hover,
+html[data-theme="dark"] .theme-toggle-button:focus {
+  color: var(--brand-accent) !important;
+}
+
+.theme-toggle-button:active {
+  transform: scale(0.98);
+}
+
+.theme-toggle-icon {
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+.theme-toggle-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: none;
+}
+
 #title-form-material {
-  width: 90%;
-  font-size: 25px;
+  margin: 0;
   text-align: center;
-  margin-bottom: 25px;
-  font-weight: 300;
-  margin-top: 7%;
-  color: #636569;
-  font-family: Geneva, Verdana, sans-serif;;
+  font-size: clamp(1.65rem, 2vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-primary);
+}
+
+html[data-theme="dark"] #title-form-material {
+  color: white;
+}
+
+#kc-form,
+#kc-form-wrapper,
+#kc-form-login {
+  width: 100%;
 }
 
 #kc-form-wrapper {
-  margin-bottom: 25px;
+  margin: 0;
 }
 
-/* Coloca las opciones del formulario de registro a la izquierda. */
-#kc-reset-password-form #kc-form-options {
-  float: left;
+#kc-form-login {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
-#kc-reset-password-form #kc-form-buttons {
-  float: right;
-}
-
-#button-reset-password {
-    background-color: #8c92bc !important;
-}
-
-#button-back-resetpassword {
-    color: #636569 !important;
-}
-
-#kc-register-form #kc-form-options {
-  float: left;
-}
-
-#kc-register-form #kc-form-buttons {
-  float: right;
-}
-
-.clearfix {
-  float: none;
-  clear: both;
-} /* Esta clase se utiliza para evitar problemas de diseño al hacer que el contenedor reconozca los elementos flotantes dentro de él. */
-
-hr {
-  margin-top: 20px;
-  margin-bottom: 20px;
-  border: 0;
-  border-top: 1px solid rgba(0, 0, 0, 0.24);
-} /* Establece un separador horizontal con márgenes y un color de borde ligero. */
-
-@media (max-width: 768px) {
-  #kc-content {
-    width: 100%;
-  } /* Ajusta el ancho del contenido al 90% en pantallas más pequeñas. */
-}
-
-@media (min-width: 769px) {
-  #kc-content {
-    width: 860px;
-  } /* Establece el ancho del contenido a 360px en pantallas más grandes. */
+.login-field {
+  width: 100%;
 }
 
 .mdc-text-field {
   width: 100%;
-} /* Establece el ancho de los campos de texto al 100% de su contenedor. */
+  margin-top: 0;
+  --mdc-theme-primary: var(--brand-primary);
+}
 
-#kc-form-login #kc-form-options {
-  margin-top: 15px;
-} /* Añade un margen superior de 15px a las opciones del formulario de inicio de sesión. */
+.login-text-field {
+  background: var(--field-background);
+  border-radius: 16px;
+  overflow: visible;
+  box-shadow: inset 0 0 0 1px var(--field-border);
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
 
-#kc-login {
-  background-color: #8c92bc;
-  margin-top: 25px;
+.login-text-field .mdc-notched-outline,
+.login-text-field .mdc-notched-outline__idle,
+.login-text-field .mdc-notched-outline__path,
+.login-text-field .mdc-notched-outline svg {
+  overflow: visible;
+}
+
+.login-text-field .mdc-notched-outline,
+.login-text-field .mdc-notched-outline__idle {
+  border: 0 !important;
+  border-radius: 16px;
+}
+
+.login-text-field .mdc-notched-outline__path {
+  stroke: transparent !important;
+  stroke-width: 0 !important;
+}
+
+.login-text-field:hover {
+  box-shadow: inset 0 0 0 1px var(--field-border-hover);
+}
+
+.login-text-field.mdc-text-field--focused {
+  box-shadow:
+    inset 0 0 0 2px rgba(62, 64, 104, 0.72),
+    0 0 0 4px rgba(247, 219, 102, 0.18);
+}
+
+.login-text-field .mdc-text-field__icon {
+  color: var(--brand-primary);
+}
+
+html[data-theme="dark"] .login-text-field .mdc-text-field__icon {
+  color: var(--brand-accent);
+}
+
+input.mdc-text-field__input {
+  background-color: transparent;
+  color: var(--brand-text);
+  -webkit-text-fill-color: var(--brand-text);
+  padding: 16px 14px 14px;
+  font-size: 16px;
+  caret-color: var(--brand-primary);
+}
+
+html[data-theme="dark"] input.mdc-text-field__input {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: var(--brand-accent);
+}
+
+.login-text-field .mdc-floating-label {
+  background: var(--field-background);
+  padding: 0 6px;
+  border-radius: 999px;
+}
+
+input.mdc-text-field__input:-webkit-autofill {
+  -webkit-text-fill-color: var(--brand-text) !important;
+  box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.98) inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+html[data-theme="dark"] input.mdc-text-field__input:-webkit-autofill {
+  -webkit-text-fill-color: #ffffff !important;
+  box-shadow: 0 0 0 1000px rgba(34, 37, 54, 0.92) inset !important;
+}
+
+.mdc-floating-label {
+  color: var(--brand-muted) !important;
+}
+
+.mdc-text-field--focused:not(.mdc-text-field--disabled) .mdc-floating-label {
+  color: var(--brand-primary) !important;
+}
+
+html[data-theme="dark"] .mdc-text-field--focused:not(.mdc-text-field--disabled) .mdc-floating-label {
+  color: var(--brand-accent) !important;
+}
+
+.mdc-text-field--invalid:not(.mdc-text-field--disabled) .mdc-floating-label {
+  color: var(--danger) !important;
+}
+
+.mdc-text-field--outlined .mdc-notched-outline,
+.mdc-text-field--outlined .mdc-notched-outline__idle,
+.mdc-text-field--outlined .mdc-notched-outline__path {
+  border-color: transparent;
+}
+
+.mdc-text-field--outlined:hover .mdc-notched-outline,
+.mdc-text-field--outlined:hover .mdc-notched-outline__idle,
+.mdc-text-field--outlined:hover .mdc-notched-outline__path {
+  border-color: transparent;
+}
+
+#kc-form-options {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 4px;
+}
+
+.login-options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.remember-option {
+  display: flex;
+  align-items: center;
+}
+
+.mdc-form-field.remember-me-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--brand-text);
+}
+
+.remember-me-checkbox label {
+  font-size: 0.95rem;
+  color: var(--brand-text);
+}
+
+html[data-theme="dark"] .remember-me-checkbox label {
+  color: var(--brand-accent);
+}
+
+.mdc-checkbox__background {
+  border-color: rgba(62, 64, 104, 0.5) !important;
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+html[data-theme="dark"] .mdc-checkbox__background {
+  border-color: rgba(247, 219, 102, 0.32) !important;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.mdc-checkbox__native-control:enabled:checked ~ .mdc-checkbox__background,
+.mdc-checkbox__native-control:enabled:indeterminate ~ .mdc-checkbox__background {
+  border-color: var(--brand-primary) !important;
+  background-color: var(--brand-primary) !important;
+}
+
+html[data-theme="dark"] .mdc-checkbox__native-control:enabled:checked ~ .mdc-checkbox__background,
+html[data-theme="dark"] .mdc-checkbox__native-control:enabled:indeterminate ~ .mdc-checkbox__background {
+  border-color: var(--brand-accent) !important;
+  background-color: var(--brand-accent) !important;
+}
+
+#kc-form-buttons {
   width: 100%;
-  height: 45px;
 }
 
-#form-login {
-  /* Contorno de los cuadros de form login*/
-  --mdc-theme-primary: #8c92bc;
-}
-
-.mdc-text-field--focused:not(.mdc-text-field--disable) .mdc-floating-label {
-  color: #8c92bc;
-}
-
-.mdc-text-field--invalid:not(.mdc-text-field--disable) .mdc-floating-label {
-  color: #b00020;
+.login-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 #url-forgot-password {
-  float: right; /* Coloca el botón de inicio de sesión a la derecha de su contenedor. */
-  color: #636569;
-  padding-top: 8px;
+  font-size: 0.95rem;
+  color: var(--link-color);
+}
+
+#url-forgot-password span,
+#url-forgot-password a {
+  color: inherit;
+}
+
+#kc-login {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 0;
+}
+
+.mdc-button.mdc-button--raised {
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-strong));
+  color: var(--button-text);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 12px 20px;
+  box-shadow: 0 16px 24px rgba(62, 64, 104, 0.24);
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.mdc-button.mdc-button--raised:hover,
+.mdc-button.mdc-button--raised:focus {
+  background: linear-gradient(135deg, var(--brand-primary-strong), var(--brand-warm));
+  box-shadow: 0 18px 32px rgba(62, 64, 104, 0.28);
+  transform: translateY(-1px);
+}
+
+.mdc-button.mdc-button--raised:active {
+  transform: translateY(0);
+  box-shadow: 0 12px 18px rgba(62, 64, 104, 0.22);
+}
+
+#kc-registration {
+  margin-top: 4px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--brand-muted);
 }
 
 #kc-error-message p {
   margin: 0;
-} /* Elimina el margen de los párrafos dentro del mensaje de error. */
+}
 
-.remember-me-checkbox {
-  float: left;
-} /* Coloca la casilla de "Recordar" a la izquierda de su contenedor. */
+.alert {
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
 
-.register .register-field {
-  margin-bottom: 15px;
-} /* Añade un margen inferior de 15px a los campos de registro. */
+.kc-feedback-text {
+  display: inline-block;
+}
 
-.register .register-button-container {
-  margin-top: 20px;
-} /* Añade un margen superior de 20px al contenedor de botones de registro. */
+.alert-error,
+.alert-danger {
+  color: var(--message-danger-text);
+  background: var(--message-danger-bg);
+  border-color: var(--message-danger-border);
+}
 
-.reset-password .reset-password-field {
-  margin-bottom: 15px;
-} /* Añade un margen inferior de 15px a los campos de restablecimiento de contraseña. */
+.alert-success {
+  color: var(--message-success-text);
+  background: var(--message-success-bg);
+  border-color: var(--message-success-border);
+}
 
-.update-password .update-password-field {
-  margin-bottom: 15px;
-} /* Añade un margen inferior de 15px a los campos de actualización de contraseña. */
+.alert-warning {
+  color: var(--message-warning-text);
+  background: var(--message-warning-bg);
+  border-color: var(--message-warning-border);
+}
 
-.update-password .update-password-button-container {
-  margin-top: 20px;
-} /* Añade un margen superior de 20px al contenedor de botones de actualización de contraseña. */
+.alert-info {
+  color: var(--message-info-text);
+  background: var(--message-info-bg);
+  border-color: var(--message-info-border);
+}
 
-.config-totp .config-totp-button-container {
-  margin-top: 15px;
-} /* Añade un margen superior de 15px al contenedor de botones de configuración TOTP. */
-
-.totp .totp-button-container {
-  margin-top: 15px;
-} /* Añade un margen superior de 15px al contenedor de botones TOTP. */
-
+.register .register-field,
+.reset-password .reset-password-field,
+.update-password .update-password-field,
 .update-profile .update-profile-field {
-  margin-top: 15px;
-} /* Añade un margen superior de 15px a los campos de actualización de perfil. */
+  margin-bottom: 15px;
+}
 
+.register .register-button-container,
+.update-password .update-password-button-container,
+.config-totp .config-totp-button-container,
+.totp .totp-button-container,
 .update-profile .update-profile-button-container {
   margin-top: 20px;
-} /* Añade un margen superior de 20px al contenedor de botones de actualización de perfil. */
-
-.template .language-picker {
-  position: relative; /* Posiciona el selector de idioma de manera relativa. */
-  margin: 0 auto; /* Centra el selector de idioma horizontalmente. */
-  margin-top: 30px; /* Añade un margen superior de 30px al selector de idioma. */
-  margin-bottom: 20px; /* Añade un margen inferior de 20px al selector de idioma. */
-  width: 195px; /* Establece un ancho fijo para el selector de idioma. */
-  display: flex; /* Utiliza flexbox para alinear sus hijos. */
-  align-items: center; /* Alinea verticalmente los elementos dentro del contenedor. */
-  justify-content: center; /* Centra horizontalmente los elementos dentro del contenedor. */
 }
 
-.template .language-picker .language-icon {
-  color: rgba(
-    0,
-    0,
-    0,
-    0.54
-  ); /* Establece un color gris muy claro para el icono del idioma. */
-  margin-right: 10px; /* Añade un margen a la derecha del icono de idioma. */
+#button-reset-password {
+  background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-strong)) !important;
 }
 
-.template .language-picker .mdc-select {
-  width: auto; /* Establece el ancho automático para el selector de idioma. */
-  margin-top: 0; /* Elimina el margen superior del selector de idioma. */
-}
-.template .language-picker .mdc-select__native-control {
-  padding-left: 5px;
-} /* Añade un espaciado interno a la izquierda del control nativo del selector de idioma. */
-
-.template .language-picker .mdc-select option {
-  font-weight: normal; /* Establece un peso de fuente normal para las opciones del selector de idioma. */
-  display: block; /* Muestra las opciones del selector como bloques. */
-  white-space: pre; /* Conserva el espacio en blanco de las opciones. */
-  min-height: 1.2em; /* Establece una altura mínima de 1.2em para las opciones del selector. */
-  padding: 0px 2px 1px; /* Añade espaciado interno a las opciones del selector. */
+#button-back-resetpassword {
+  color: var(--brand-primary) !important;
 }
 
-/* FORM */
-input.mdc-text-field__input {
-  background-color: #fff; /* Establece el fondo blanco para los campos de texto. */
-  color: #000; /* Establece el color del texto en negro. */
-  padding: 10px; /* Añade un espaciado interno de 10px. */
-  font-size: 16px; /* Establece el tamaño de la fuente en los campos de texto a 16px. */
-  border-radius: 8px; /* Redondea los bordes de los campos de texto. */
+html[data-theme="dark"] #button-back-resetpassword {
+  color: #ffffff !important;
 }
 
-input.mdc-text-field__input:-webkit-autofill {
-  background-color: #fff !important; /* Establece el fondo blanco para la función de autocompletar en navegadores WebKit. */
-  -webkit-text-fill-color: #000 !important; /* Establece el color del texto en negro para la función de autocompletar en navegadores WebKit. */
-  transition: background-color 5000s ease-in-out 0s; /* Asegura que el fondo no cambie al autocompletar. */
+html[data-theme="dark"] #kc-info,
+html[data-theme="dark"] #kc-info-wrapper,
+html[data-theme="dark"] .reset-password,
+html[data-theme="dark"] .reset-password .mdc-button:not(.mdc-button--raised),
+html[data-theme="dark"] .reset-password .mdc-button__icon,
+html[data-theme="dark"] .reset-password span,
+html[data-theme="dark"] .reset-password p,
+html[data-theme="dark"] .reset-password label {
+  color: #ffffff !important;
 }
 
-.mdc-text-field--outlined .mdc-notched-outline {
-  border-radius: 8px; /* Redondea los bordes del contorno de los campos de texto. */
+hr {
+  margin: 20px 0;
+  border: 0;
+  border-top: 1px solid rgba(25, 25, 25, 0.12);
 }
 
-.mdc-text-field--outlined:hover .mdc-notched-outline {
-  border-color: #8c92bc ;; /* Cambia el color del borde al pasar el ratón por encima. */
+.clearfix {
+  clear: both;
 }
 
-.mdc-button.mdc-button--raised {
-  background-color: #8c92bc; /* Establece un fondo morado para los botones elevados. */
+@media (max-width: 768px) {
+  #kc-container {
+    padding: 24px 14px;
+  }
 
-  border: none; /* Elimina el borde del botón. */
+  #kc-container-wrapper {
+    min-height: calc(100vh - 48px);
+  }
 
-  border-radius: 8px; /* Redondea los bordes del botón. */
+  #kc-content {
+    padding: 24px 20px;
+    border-radius: 24px;
+  }
 
-  color: #ffffff; /* Establece el color del texto en blanco en el botón. */
+  .theme-toggle-row {
+    justify-content: center;
+  }
 
-  padding: 10px 20px; /* Añade espaciado interno de 10px en la parte superior/inferior y 20px en los lados. */
-
-  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Añade una sombra ligera al botón. */
-
-  font-size: 16px; /* Establece el tamaño de la fuente en los botones a 16px. */
+  .theme-logo {
+    width: min(100%, 210px);
+  }
 }
 
-.mdc-button.mdc-button--raised:hover {
-  background-color: #8c92bc; /* Cambia el color de fondo a un morado más oscuro al pasar el ratón. */
+@media (max-width: 480px) {
+  #kc-container {
+    padding: 16px 10px;
+  }
 
-  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2); /* Añade una sombra más pronunciada al pasar el ratón. */
+  #kc-container-wrapper {
+    align-items: flex-start;
+  }
+
+  #kc-header {
+    margin-bottom: 16px;
+  }
+
+  #kc-content {
+    width: 100%;
+    padding: 22px 16px 20px;
+    border-radius: 20px;
+  }
+
+  #title-form-material {
+    font-size: 1.45rem;
+    letter-spacing: 0.06em;
+  }
+
+  .theme-toggle-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .login-options-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .remember-option {
+    justify-content: flex-start;
+  }
+
+  #url-forgot-password {
+    width: 100%;
+    text-align: left;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 769px) {
+  #kc-container {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  #kc-header {
+    margin-bottom: 16px;
+  }
+
+  .theme-logo {
+    width: min(100%, 200px);
+  }
+
+  #kc-content {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
 }

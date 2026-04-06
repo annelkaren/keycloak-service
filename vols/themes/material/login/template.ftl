@@ -32,122 +32,110 @@
         </#list>
     </#if>
     <script type="text/javascript">
-    document.addEventListener("DOMContentLoaded", function() {
-        document.getElementById("kc-form-login").reset(); // Resetea el formulario
-    });
-</script>
-
+        (function() {
+            var themeCookieKey = "app-theme";
+            var themeStorageKey = "kc-theme-mode";
+            var theme = "light";
+            function getCookie(name) {
+                var cookieParts = document.cookie ? document.cookie.split(";") : [];
+                for (var i = 0; i < cookieParts.length; i++) {
+                    var cookie = cookieParts[i].trim();
+                    if (cookie.indexOf(name + "=") === 0) {
+                        return decodeURIComponent(cookie.substring(name.length + 1));
+                    }
+                }
+                return null;
+            }
+            try {
+                var cookieTheme = getCookie(themeCookieKey);
+                if (cookieTheme === "dark" || cookieTheme === "light") {
+                    theme = cookieTheme;
+                } else {
+                    var storedTheme = window.localStorage.getItem(themeStorageKey);
+                    if (storedTheme === "dark" || storedTheme === "light") {
+                        theme = storedTheme;
+                    }
+                }
+            } catch (error) {
+                theme = "light";
+            }
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
 </head>
 
-<body class="${properties.kcBodyClass!} template">
+<body class="${properties.kcBodyClass!} template" data-theme="light">
     <div id="kc-logo"><a href="${properties.kcLogoLink!'#'}"><div id="kc-logo-wrapper"></div></a></div>
 
     <div id="kc-container" class="${properties.kcContainerClass!}">
         <div id="kc-container-wrapper" class="${properties.kcContainerWrapperClass!}">
-
-            <div id="kc-header" class="${properties.kcHeaderClass!}">
-                <div id="kc-header-wrapper" class="${properties.kcHeaderWrapperClass!}">
-                    <img src="${url.resourcesPath}/img/poder_judicial_sistema-05.png" alt="Login Header"/>
-                </div>
-            </div>
-
-            <div id="kc-content" class="mdc-card ${properties.kcContentClass!}">
-                <div id="kc-content-wrapper" class="${properties.kcContentWrapperClass!}">
-
-                    <#if displayMessage && message?has_content>
-                        <div class="${properties.kcFeedbackAreaClass!}">
-                            <div class="alert alert-${message.type}">
-                                <#if message.type = 'success'><span class="${properties.kcFeedbackSuccessIcon!}"></span></#if>
-                                <#if message.type = 'warning'><span class="${properties.kcFeedbackWarningIcon!}"></span></#if>
-                                <#if message.type = 'error'><span class="${properties.kcFeedbackErrorIcon!}"></span></#if>
-                                <#if message.type = 'info'><span class="${properties.kcFeedbackInfoIcon!}"></span></#if>
-                                <span class="kc-feedback-text">${message.summary}</span>
-                            </div>
-                        </div>
-                    </#if>
-                   
-                    <div id="title-form-material" >
-                        ACCEDE A TU CUENTA
+            <div class="login-shell">
+                <div id="kc-header" class="${properties.kcHeaderClass!}">
+                    <div id="kc-header-wrapper" class="${properties.kcHeaderWrapperClass!}">
+                        <img class="theme-logo theme-logo-light" src="${url.resourcesPath}/img/logo_dorado.png" alt="Login Header"/>
+                        <img class="theme-logo theme-logo-dark" src="${url.resourcesPath}/img/logo.png" alt="Login Header"/>
                     </div>
-
-                    <div id="kc-form" class="${properties.kcFormAreaClass!}">
-                        <div id="kc-form-wrapper" class="${properties.kcFormAreaWrapperClass!}">
-                            <#nested "form">
-                        </div>
-                    </div>
-
-                    <#if displayInfo>
-                        <div id="kc-info" class="${properties.kcInfoAreaClass!}">
-                            <div id="kc-info-wrapper" class="${properties.kcInfoAreaWrapperClass!}">
-                                <#nested "info">
-                            </div>
-                        </div>
-                    </#if>
                 </div>
-                
-            </div>
-            <#-- 
-                <#if realm.internationalizationEnabled>
-                    <div id="kc-locale" class="${properties.kcLocaleClass!}">
-                        <div id="kc-locale-wrapper" class="${properties.kcLocaleWrapperClass!}">
-                            <div class="kc-dropdown language-picker" id="kc-locale-dropdown">
-                                <i class="language-icon material-icons mdc-text-field__icon" tabindex="-1" role="button">language</i>
-                                <div class="mdc-select">
-                                    <select id="language-picker-dropdown" class="mdc-select__native-control">
-                                        <option value="" disabled></option>
 
-                                        <#list locale.supported as l>
-                                            <#if l.label = locale.current>
-                                                <option value="" selected>${l.label}</option>
-                                            <#else>
-                                                <option value="${l.url}">${l.label}</option>
-                                            </#if>
-                                            
-                                        </#list>
-                                    </select>
-                                    esto es para agregar el label de language al escoger uno nuevo
-                                    <label class="mdc-floating-label mdc-floating-label--float-above">Language!</label>  
-
-                                    <div class="mdc-line-ripple"></div>
+                <div id="kc-content" class="mdc-card ${properties.kcContentClass!}">
+                    <div id="kc-content-wrapper" class="${properties.kcContentWrapperClass!}">
+                        <div class="theme-toggle-row">
+                            <button
+                                id="theme-toggle-button"
+                                class="mdc-button theme-toggle-button"
+                                type="button"
+                                aria-pressed="false"
+                                aria-label="Cambiar a modo oscuro"
+                            >
+                                <span class="material-icons theme-toggle-icon" aria-hidden="true">dark_mode</span>
+                            </button>
+                        </div>
+                        <#if displayMessage && message?has_content>
+                            <div class="${properties.kcFeedbackAreaClass!}">
+                                <div class="alert alert-${message.type}">
+                                    <#if message.type = 'success'><span class="${properties.kcFeedbackSuccessIcon!}"></span></#if>
+                                    <#if message.type = 'warning'><span class="${properties.kcFeedbackWarningIcon!}"></span></#if>
+                                    <#if message.type = 'error'><span class="${properties.kcFeedbackErrorIcon!}"></span></#if>
+                                    <#if message.type = 'info'><span class="${properties.kcFeedbackInfoIcon!}"></span></#if>
+                                    <span class="kc-feedback-text">${message.summary}</span>
                                 </div>
-                                este es otro diseño para mostrar los language
-                                <div class="form-inline">
-                                    <div class="form-group">
-                                        <label for="language-picker-dropdown" class="language-picker-dropdown-label">
-                                            <i class="fa fa-2x fa-globe"></i>
-                                        </label>
-                                        <select id="language-picker-dropdown" class="form-control" onchange="languageSelected()">
-                                            <#list locale.supported as l>
-                                                <#if l.label = locale.current>
-                                                    <option value="" selected>${l.label}</option>
-                                                <#else>
-                                                    <option value="${l.url}">${l.label}</option>
-                                                </#if>
-                                                
-                                            </#list>
-                                        </select>
+                            </div>
+                        </#if>
 
-                                        
-                                    </div>
-                                </div>  
+                        <div id="title-form-material">
+                            ACCEDE A TU CUENTA
+                        </div>
 
+                        <div id="kc-form" class="${properties.kcFormAreaClass!}">
+                            <div id="kc-form-wrapper" class="${properties.kcFormAreaWrapperClass!}">
+                                <#nested "form">
                             </div>
                         </div>
+
+                        <#if displayInfo>
+                            <div id="kc-info" class="${properties.kcInfoAreaClass!}">
+                                <div id="kc-info-wrapper" class="${properties.kcInfoAreaWrapperClass!}">
+                                    <#nested "info">
+                                </div>
+                            </div>
+                        </#if>
                     </div>
-                </#if>
-            -->
+                </div>
+            </div>
         </div>
     </div>
 
     <script type="text/javascript">
         document.addEventListener("DOMContentLoaded", function() {
+            var activeTheme = document.documentElement.getAttribute("data-theme") || "light";
+            document.body.setAttribute("data-theme", activeTheme);
             const form = document.getElementById("kc-form-login");
-        if (form) {
-            form.querySelectorAll('input[type="text"], input[type="password"]').forEach(input => {
-                input.value = ' ';
-            });
-            form.reset();
-        }
+            if (form) {
+                form.querySelectorAll('input[type="text"], input[type="password"]').forEach(input => {
+                    input.value = '';
+                });
+                form.reset();
+            }
         });
     </script>
 </body>
