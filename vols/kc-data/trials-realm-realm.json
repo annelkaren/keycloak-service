@@ -158,7 +158,31 @@
         "client-role" : [ "true" ],
         "centro-trabajo" : [ "OFICIALIA_COMUN" ]
       }
-    }, {
+    },
+    {
+      "id" : "5ea967af-c597-476f-99e3-de7b8f92c586",
+      "name" : "ADMINISTRADOR_CENTRAL_COM",
+      "description" : "Administrador Central de Comisarios",
+      "composite" : false,
+      "clientRole" : false,
+      "containerId" : "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
+      "attributes" : {
+        "client-role" : [ "true" ],
+        "centro-trabajo" : [ "-" ]
+      }
+    },
+    {
+      "id" : "37012b48-8a6c-4f38-9669-eaab361bb28f",
+      "name" : "COM_CENTRAL",
+      "description" : "Comisario de la Central de Comisarios",
+      "composite" : false,
+      "clientRole" : false,
+      "containerId" : "b06bd8d8-03cf-4c7d-a802-c0448a88c7f9",
+      "attributes" : {
+        "client-role" : [ "true" ],
+        "centro-trabajo" : [ "-" ]
+      }
+    },{
       "id" : "5837c55a-aa6e-45ae-b5db-6aa5508acbad",
       "name" : "JUEZ",
       "description" : "Juez",
@@ -1010,6 +1034,36 @@
           "name" : "POST"
         }, {
           "name" : "PUT"
+        } ],
+        "icon_uri" : ""
+      }, {
+        "name" : "workflow-central-comisarios",
+        "ownerManagedAccess" : false,
+        "displayName" : "Central de Comisarios",
+        "attributes" : { },
+        "uris" : [ "/api/workflow/documentos/central-comisarios/oficios/*" ],
+        "scopes" : [ {
+          "name" : "GET"
+        } ],
+        "icon_uri" : ""
+      }, {
+        "name" : "workflow-central-comisarios-enviar",
+        "ownerManagedAccess" : false,
+        "displayName" : "Central de Comisarios (Enviar)",
+        "attributes" : { },
+        "uris" : [ "/api/workflow/documentos/central-comisarios/oficios/{oficioId}/enviar" ],
+        "scopes" : [ {
+          "name" : "POST"
+        } ],
+        "icon_uri" : ""
+      }, {
+        "name" : "workflow-central-comisarios-actualizar",
+        "ownerManagedAccess" : false,
+        "displayName" : "Central de Comisarios (Actualizar)",
+        "attributes" : { },
+        "uris" : [ "/api/workflow/documentos/central-comisarios/oficios/{oficioId}/estado" ],
+        "scopes" : [ {
+          "name" : "POST"
         } ],
         "icon_uri" : ""
       }, {
@@ -2571,6 +2625,26 @@
           "roles" : "[{\"id\":\"ESTADISTICA\",\"required\":false}]"
         }
       }, {
+        "name" : "comisario-central-policy",
+        "description" : "",
+        "type" : "role",
+        "logic" : "POSITIVE",
+        "decisionStrategy" : "UNANIMOUS",
+        "config" : {
+          "fetchRoles" : "false",
+          "roles" : "[{\"id\":\"COM_CENTRAL\",\"required\":false}]"
+        }
+      }, {
+        "name" : "admin-central-comisarios-policy",
+        "description" : "",
+        "type" : "role",
+        "logic" : "POSITIVE",
+        "decisionStrategy" : "UNANIMOUS",
+        "config" : {
+          "fetchRoles" : "false",
+          "roles" : "[{\"id\":\"ADMINISTRADOR_CENTRAL_COM\",\"required\":false}]"
+        }
+      }, {
         "name" : "admin-juzgado-policy",
         "description" : "",
         "type" : "role",
@@ -2783,6 +2857,39 @@
           "applyPolicies" : "[\"secretario-policy\",\"admin-juzgado-policy\",\"proyectista-policy\",\"notificador-sala-policy\",\"capturista-policy\",\"administrador-policy\",\"oficial_mayor_juzgado-policy\",\"tecnico_juzgado-policy\",\"oficial_mayor-policy\",\"encargado-sala-policy\",\"auxiliar-policy\"]"
         }
       }, {
+          "name" : "read-workflow-central-comisarios",
+          "description" : "",
+          "type" : "scope",
+          "logic" : "POSITIVE",
+          "decisionStrategy" : "AFFIRMATIVE",
+          "config" : {
+            "resources" : "[\"workflow-central-comisarios\"]",
+            "scopes" : "[\"GET\"]",
+            "applyPolicies" : "[\"admin-central-comisarios-policy\",\"comisario-central-policy\",\"comisario-policy\"]"
+          }
+        }, {
+          "name" : "manage-workflow-central-comisarios-enviar",
+          "description" : "",
+          "type" : "scope",
+          "logic" : "POSITIVE",
+          "decisionStrategy" : "AFFIRMATIVE",
+          "config" : {
+            "resources" : "[\"workflow-central-comisarios-enviar\"]",
+            "scopes" : "[\"POST\"]",
+            "applyPolicies" : "[\"comisario-policy\"]"
+          }
+        }, {
+          "name" : "manage-workflow-central-comisarios-actualizar",
+          "description" : "",
+          "type" : "scope",
+          "logic" : "POSITIVE",
+          "decisionStrategy" : "AFFIRMATIVE",
+          "config" : {
+            "resources" : "[\"workflow-central-comisarios-actualizar\"]",
+            "scopes" : "[\"POST\"]",
+            "applyPolicies" : "[\"admin-central-comisarios-policy\",\"comisario-central-policy\"]"
+          }
+        },{
         "name" : "read-litigante",
         "description" : "",
         "type" : "scope",
