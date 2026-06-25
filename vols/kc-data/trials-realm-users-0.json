@@ -530,6 +530,29 @@
     "groups" : [ ]
   },
   {
+    "id" : "e6db48d1-1a71-4ef0-8c9a-a4aa09261e94",
+    "username" : "VISITADOR",
+    "firstName" : "Marco",
+    "lastName" : "Olivares",
+    "email" : "visitador@visitador.dev",
+    "emailVerified" : true,
+    "createdTimestamp" : 1761322586066,
+    "enabled" : true,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "60c37a88-3764-4044-b6e9-105de7ce1c5c",
+      "type" : "password",
+      "createdDate" : 1761322586129,
+      "secretData" : "{\"value\":\"XiXoO9l6GjEeCMd8lGO1CmdkEk4KWjNZJF7C756IsjE=\",\"salt\":\"Tzy/UAnfkEPGVvqmmGdwkg==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "VISITADOR" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  },
+  {
     "id" : "bd010a3f-d119-4fff-b94f-c00b08267bb0",
     "username" : "alejandrocapturista@dev.com",
     "firstName" : "Juan",
