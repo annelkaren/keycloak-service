@@ -600,29 +600,6 @@
     "notBefore" : 0,
     "groups" : [ ]
   }, {
-    "id" : "98bfb71e-6a31-46f4-bc60-f1f6e1f1aa05",
-    "username" : "comisario1familiarcholula@dev.com",
-    "firstName" : "Mario",
-    "lastName" : "Comisario Primero Familiar",
-    "email" : "comisario1familiarcholula@dev.com",
-    "emailVerified" : true,
-    "createdTimestamp" : 1781997501614,
-    "enabled" : true,
-    "totp" : false,
-    "credentials" : [ {
-      "id" : "7fa8ac4f-8917-4127-8fd5-47c3067e3bb3",
-      "type" : "password",
-      "userLabel" : "My password",
-      "createdDate" : 1781998259992,
-      "secretData" : "{\"value\":\"diq2zBx92nLxgdBs+FOUzYfi6E5DBA45e4RFDrGC/Lw=\",\"salt\":\"kOIVKV89UK6D2LaudyGgkg==\",\"additionalParameters\":{}}",
-      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
-    } ],
-    "disableableCredentialTypes" : [ ],
-    "requiredActions" : [ ],
-    "realmRoles" : [ "default-roles-trials-realm", "COMISARIO" ],
-    "notBefore" : 0,
-    "groups" : [ ]
-  }, {
     "id" : "7ea13d7d-33d0-4811-97ee-237a2ddccc52",
     "username" : "comisariocentral@dev.com",
     "firstName" : "Comisario",
@@ -642,29 +619,6 @@
     "disableableCredentialTypes" : [ ],
     "requiredActions" : [ ],
     "realmRoles" : [ "default-roles-trials-realm", "COM_CENTRAL" ],
-    "notBefore" : 0,
-    "groups" : [ ]
-  }, {
-    "id" : "13884dd6-3149-4e3d-96e1-c14406dc0f14",
-    "username" : "comisarioralfamcholula@dev.com",
-    "firstName" : "Mario",
-    "lastName" : "Comisario Oral Familiar",
-    "email" : "comisarioralfamcholula@dev.com",
-    "emailVerified" : true,
-    "createdTimestamp" : 1781997777988,
-    "enabled" : true,
-    "totp" : false,
-    "credentials" : [ {
-      "id" : "8fa8bc7a-0855-465b-b365-8c767e5a1b39",
-      "type" : "password",
-      "userLabel" : "My password",
-      "createdDate" : 1781998280748,
-      "secretData" : "{\"value\":\"zEIti2gIpzOKPDWFtmYUw97X3Mv9bOAslOI7SIT8TSg=\",\"salt\":\"+fvK015dhnIi/NqmxZrijg==\",\"additionalParameters\":{}}",
-      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
-    } ],
-    "disableableCredentialTypes" : [ ],
-    "requiredActions" : [ ],
-    "realmRoles" : [ "default-roles-trials-realm", "COMISARIO" ],
     "notBefore" : 0,
     "groups" : [ ]
   },
@@ -715,29 +669,6 @@
     "notBefore" : 0,
     "groups" : [ ]
   }, {
-    "id" : "f8ec91ee-984c-4a7c-87d8-c126c1919dc9",
-    "username" : "juezoralfamcholula@dev.com",
-    "firstName" : "Neto",
-    "lastName" : "Juez Oral Familiar",
-    "email" : "juezoralfamcholula@dev.com",
-    "emailVerified" : true,
-    "createdTimestamp" : 1781998054721,
-    "enabled" : true,
-    "totp" : false,
-    "credentials" : [ {
-      "id" : "bf659077-e46f-46f2-83d2-d4b639517db0",
-      "type" : "password",
-      "userLabel" : "My password",
-      "createdDate" : 1781998348967,
-      "secretData" : "{\"value\":\"D04PhuwIbTsOsHE61wZVh+IuxkxdUh7bG5hfBY/JoiQ=\",\"salt\":\"jyi1LRnAZp3SzI8EU2g4Wg==\",\"additionalParameters\":{}}",
-      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
-    } ],
-    "disableableCredentialTypes" : [ ],
-    "requiredActions" : [ ],
-    "realmRoles" : [ "default-roles-trials-realm", "JUEZ" ],
-    "notBefore" : 0,
-    "groups" : [ ]
-  }, {
     "id" : "da3c146a-a5cf-4307-bfd0-f8fec0700525",
     "username" : "oficial1civilcholula@dev.com",
     "firstName" : "Jose",
@@ -753,29 +684,6 @@
       "userLabel" : "My password",
       "createdDate" : 1781998399875,
       "secretData" : "{\"value\":\"rPcIBXOclW2GA1Qp2GNL37CyqQbGCVDisNg6VXOryro=\",\"salt\":\"45Iqk/FtFql2iKW90iKwfw==\",\"additionalParameters\":{}}",
-      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
-    } ],
-    "disableableCredentialTypes" : [ ],
-    "requiredActions" : [ ],
-    "realmRoles" : [ "OFICIAL_MAYOR_JUZGADO", "default-roles-trials-realm" ],
-    "notBefore" : 0,
-    "groups" : [ ]
-  }, {
-    "id" : "872830b0-4f56-463a-a71f-7e4c94d71781",
-    "username" : "oficial1familiarcholula@dev.com",
-    "firstName" : "Jose",
-    "lastName" : "Oficial Primero Familiar",
-    "email" : "oficial1familiarcholula@dev.com",
-    "emailVerified" : true,
-    "createdTimestamp" : 1781997264014,
-    "enabled" : true,
-    "totp" : false,
-    "credentials" : [ {
-      "id" : "9a4b0cc4-b5cd-4ae3-a178-a6329c0d80a5",
-      "type" : "password",
-      "userLabel" : "My password",
-      "createdDate" : 1781998415162,
-      "secretData" : "{\"value\":\"TRr0iRUZ7zGBsdLYo8zMiBEMJoofkE8MkEJNTOWNJ/g=\",\"salt\":\"CmCbj9ajvQvdRNgo9G0+8w==\",\"additionalParameters\":{}}",
       "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
     } ],
     "disableableCredentialTypes" : [ ],
@@ -807,125 +715,8 @@
     "realmRoles" : [ "OFICIAL_MAYOR_JUZGADO", "default-roles-trials-realm" ],
     "notBefore" : 0,
     "groups" : [ ]
-  }, 
-{
-    "id" : "67aaa78e-c987-44dc-8860-adf9c30f9f43",
-    "username" : "secretario1civilcholula@dev.com",
-    "firstName" : "Jose",
-    "lastName" : "Secretario Primero Civil",
-    "email" : "secretario1civilcholula@dev.com",
-    "emailVerified" : true,
-    "createdTimestamp" : 1781996966853,
-    "enabled" : true,
-    "totp" : false,
-    "credentials" : [ {
-      "id" : "adf783ce-9291-4077-9dea-7444458e29b3",
-      "type" : "password",
-      "userLabel" : "My password",
-      "createdDate" : 1781998446153,
-      "secretData" : "{\"value\":\"ga5v87hz06dC4UYeswEdGv5PkyxLAy69QsxGkWWTV8M=\",\"salt\":\"4tlTkTeUyRrNKiApXyN0fA==\",\"additionalParameters\":{}}",
-      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
-    } ],
-    "disableableCredentialTypes" : [ ],
-    "requiredActions" : [ ],
-    "realmRoles" : [ "SECRETARIO", "default-roles-trials-realm" ],
-    "notBefore" : 0,
-    "groups" : [ ]
-  }, {
-    "id" : "c7ad6947-6f36-4bd3-b76d-6ee5dc18e139",
-    "username" : "secretario1familiarcholula@dev.com",
-    "firstName" : "Pedro",
-    "lastName" : "Secretario Primero Familiar",
-    "email" : "secretario1familiarcholula@dev.com",
-    "emailVerified" : true,
-    "createdTimestamp" : 1781997358370,
-    "enabled" : true,
-    "totp" : false,
-    "credentials" : [ {
-      "id" : "ce44b5d9-3c92-4d23-8d12-e6921a909dd7",
-      "type" : "password",
-      "userLabel" : "My password",
-      "createdDate" : 1781998461688,
-      "secretData" : "{\"value\":\"s8FgOM5Hbp7mbp2x1hwwCmDYQYMu+jXAiWclHVcoj8g=\",\"salt\":\"EkN+lUls5xJnLLXgVm9bLA==\",\"additionalParameters\":{}}",
-      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
-    } ],
-    "disableableCredentialTypes" : [ ],
-    "requiredActions" : [ ],
-    "realmRoles" : [ "SECRETARIO", "default-roles-trials-realm" ],
-    "notBefore" : 0,
-    "groups" : [ ]
-  }, {
-    "id" : "f45eb997-c614-49f8-957f-e8cb0130babb",
-    "username" : "secretariooralfamcholula@dev.com",
-    "firstName" : "Mario",
-    "lastName" : "Secretario Oral Familiar",
-    "email" : "secretariooralfamcholula@dev.com",
-    "emailVerified" : true,
-    "createdTimestamp" : 1781997688385,
-    "enabled" : true,
-    "totp" : false,
-    "credentials" : [ {
-      "id" : "4d816a76-4a8a-4d48-ac66-72253afdb336",
-      "type" : "password",
-      "userLabel" : "My password",
-      "createdDate" : 1781998487264,
-      "secretData" : "{\"value\":\"bkvyARPX7MnAR6swQEamsHodXznSu0Cevb5aigRxQTM=\",\"salt\":\"TbFLf4fgCcwALLFUkPAB1Q==\",\"additionalParameters\":{}}",
-      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
-    } ],
-    "disableableCredentialTypes" : [ ],
-    "requiredActions" : [ ],
-    "realmRoles" : [ "SECRETARIO", "default-roles-trials-realm" ],
-    "notBefore" : 0,
-    "groups" : [ ]
   },
-    {
-      "id" : "bd010a3f-d119-4fff-b94f-c00b08267bb0",
-      "username" : "alejandrocapturista@dev.com",
-      "firstName" : "Juan",
-      "lastName" : "Capturista Cholula",
-      "email" : "alejandrocapturista@dev.com",
-      "emailVerified" : true,
-      "createdTimestamp" : 1781996765966,
-      "enabled" : true,
-      "totp" : false,
-      "credentials" : [ {
-        "id" : "369cc0c1-8476-4cce-a6b2-5da78d3a0269",
-        "type" : "password",
-        "userLabel" : "My password",
-        "createdDate" : 1781998897042,
-        "secretData" : "{\"value\":\"U0kzjRKrZ14uPefm/CB1Mu2hAAYuBXDcMrqhQSr9tXo=\",\"salt\":\"noE94Z6BxYTSaAM3pVhZAQ==\",\"additionalParameters\":{}}",
-        "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
-      } ],
-      "disableableCredentialTypes" : [ ],
-      "requiredActions" : [ ],
-      "realmRoles" : [ "default-roles-trials-realm", "CAPTURISTA", "DIGITALIZADOR", "ENCARGADO_CARRITO" ],
-      "notBefore" : 0,
-      "groups" : [ ]
-    },
-    {
-      "id" : "bade3ee4-94fa-47ec-b666-cd8b158b47dd",
-      "username" : "comisario1civilcholula@dev.com",
-      "firstName" : "Pedro",
-      "lastName" : "Comisario Segundo Civil",
-      "email" : "comisario1civilcholula@dev.com",
-      "emailVerified" : true,
-      "createdTimestamp" : 1781997041906,
-      "enabled" : true,
-      "totp" : false,
-      "credentials" : [ {
-        "id" : "6680f81e-79cd-4302-85d5-cf1bd533a492",
-        "type" : "password",
-        "userLabel" : "My password",
-        "createdDate" : 1781998238609,
-        "secretData" : "{\"value\":\"BYN/eT5aMCn9JwvIWFF7zRTKKjyYKsuK16xoH0N1Bzg=\",\"salt\":\"K2D2RrEdb+4xoM+T+/98bA==\",\"additionalParameters\":{}}",
-        "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
-      } ],
-      "disableableCredentialTypes" : [ ],
-      "requiredActions" : [ ],
-      "realmRoles" : [ "default-roles-trials-realm", "COMISARIO" ],
-      "notBefore" : 0,
-      "groups" : [ ]
-    }, {
+     {
       "id" : "98bfb71e-6a31-46f4-bc60-f1f6e1f1aa05",
       "username" : "comisario1familiarcholula@dev.com",
       "firstName" : "Mario",
@@ -946,28 +737,6 @@
       "disableableCredentialTypes" : [ ],
       "requiredActions" : [ ],
       "realmRoles" : [ "default-roles-trials-realm", "COMISARIO" ],
-      "notBefore" : 0,
-      "groups" : [ ]
-    }, {
-      "id" : "7ea13d7d-33d0-4811-97ee-237a2ddccc52",
-      "username" : "comisariocentral@dev.com",
-      "firstName" : "Comisario",
-      "lastName" : "Central",
-      "email" : "comisariocentral@dev.com",
-      "emailVerified" : true,
-      "createdTimestamp" : 1781905376514,
-      "enabled" : true,
-      "totp" : false,
-      "credentials" : [ {
-        "id" : "40aee469-8cb4-4439-9d60-55d3ac51c0b9",
-        "type" : "password",
-        "createdDate" : 1782270595600,
-        "secretData" : "{\"value\":\"+E/10r0nIjFM0i53HOUuRYWfDGeHoE0JnoRrXxK+QQI=\",\"salt\":\"6k5P6BX9E0u031n6PTbmQg==\",\"additionalParameters\":{}}",
-        "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
-      } ],
-      "disableableCredentialTypes" : [ ],
-      "requiredActions" : [ ],
-      "realmRoles" : [ "default-roles-trials-realm", "COM_CENTRAL" ],
       "notBefore" : 0,
       "groups" : [ ]
     }, {
@@ -993,54 +762,7 @@
       "realmRoles" : [ "default-roles-trials-realm", "COMISARIO" ],
       "notBefore" : 0,
       "groups" : [ ]
-    },
-    {
-      "id" : "37d4fa07-0cc0-419f-a9f1-f749315120d3",
-      "username" : "juez1civilcholula@dev.com",
-      "firstName" : "Neto",
-      "lastName" : "Juez Primero Civil",
-      "email" : "juez1civilcholula@dev.com",
-      "emailVerified" : true,
-      "createdTimestamp" : 1781997858044,
-      "enabled" : true,
-      "totp" : false,
-      "credentials" : [ {
-        "id" : "1e7e714a-fc20-4131-ac86-18abb14dc772",
-        "type" : "password",
-        "userLabel" : "My password",
-        "createdDate" : 1781998313682,
-        "secretData" : "{\"value\":\"Aax3PdJlXBGO7HK2YL/Okk/wHYJhamYRbbeEG3Cz9i4=\",\"salt\":\"DyOnlUCFuE0GSB3wCVYBwg==\",\"additionalParameters\":{}}",
-        "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
-      } ],
-      "disableableCredentialTypes" : [ ],
-      "requiredActions" : [ ],
-      "realmRoles" : [ "default-roles-trials-realm", "JUEZ" ],
-      "notBefore" : 0,
-      "groups" : [ ]
-    }, {
-      "id" : "10367cc8-b3e8-48a2-be14-ca9b5f27a0ca",
-      "username" : "juez1familiarcholula@dev.com",
-      "firstName" : "Neto",
-      "lastName" : "Juez Primero Familiar",
-      "email" : "juez1familiarcholula@dev.com",
-      "emailVerified" : true,
-      "createdTimestamp" : 1781997915496,
-      "enabled" : true,
-      "totp" : false,
-      "credentials" : [ {
-        "id" : "fc3fd7c3-05aa-49d7-881f-88d29ebd048b",
-        "type" : "password",
-        "userLabel" : "My password",
-        "createdDate" : 1781998329938,
-        "secretData" : "{\"value\":\"kmZplAfWnYM9CLU813iAH7PKVKTblXjYXa+Z0p03F1Q=\",\"salt\":\"95b/8XPMwVdSxBPkN2zfMw==\",\"additionalParameters\":{}}",
-        "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
-      } ],
-      "disableableCredentialTypes" : [ ],
-      "requiredActions" : [ ],
-      "realmRoles" : [ "default-roles-trials-realm", "JUEZ" ],
-      "notBefore" : 0,
-      "groups" : [ ]
-    }, {
+    },  {
       "id" : "f8ec91ee-984c-4a7c-87d8-c126c1919dc9",
       "username" : "juezoralfamcholula@dev.com",
       "firstName" : "Neto",
@@ -1064,29 +786,6 @@
       "notBefore" : 0,
       "groups" : [ ]
     }, {
-      "id" : "da3c146a-a5cf-4307-bfd0-f8fec0700525",
-      "username" : "oficial1civilcholula@dev.com",
-      "firstName" : "Jose",
-      "lastName" : "Oficial Primero Civil Cholula",
-      "email" : "oficial1civilcholula@dev.com",
-      "emailVerified" : true,
-      "createdTimestamp" : 1781996880808,
-      "enabled" : true,
-      "totp" : false,
-      "credentials" : [ {
-        "id" : "998f5ccf-2fad-485b-a3fb-c49693140766",
-        "type" : "password",
-        "userLabel" : "My password",
-        "createdDate" : 1781998399875,
-        "secretData" : "{\"value\":\"rPcIBXOclW2GA1Qp2GNL37CyqQbGCVDisNg6VXOryro=\",\"salt\":\"45Iqk/FtFql2iKW90iKwfw==\",\"additionalParameters\":{}}",
-        "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
-      } ],
-      "disableableCredentialTypes" : [ ],
-      "requiredActions" : [ ],
-      "realmRoles" : [ "OFICIAL_MAYOR_JUZGADO", "default-roles-trials-realm" ],
-      "notBefore" : 0,
-      "groups" : [ ]
-    }, {
       "id" : "872830b0-4f56-463a-a71f-7e4c94d71781",
       "username" : "oficial1familiarcholula@dev.com",
       "firstName" : "Jose",
@@ -1102,30 +801,6 @@
         "userLabel" : "My password",
         "createdDate" : 1781998415162,
         "secretData" : "{\"value\":\"TRr0iRUZ7zGBsdLYo8zMiBEMJoofkE8MkEJNTOWNJ/g=\",\"salt\":\"CmCbj9ajvQvdRNgo9G0+8w==\",\"additionalParameters\":{}}",
-        "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
-      } ],
-      "disableableCredentialTypes" : [ ],
-      "requiredActions" : [ ],
-      "realmRoles" : [ "OFICIAL_MAYOR_JUZGADO", "default-roles-trials-realm" ],
-      "notBefore" : 0,
-      "groups" : [ ]
-    },
-    {
-      "id" : "480b8c3c-f235-4a50-9920-75d25811be04",
-      "username" : "oficialoralfamcholula@dev.com",
-      "firstName" : "Pedro",
-      "lastName" : "Oficial Oral Familiar",
-      "email" : "oficialoralfamcholula@dev.com",
-      "emailVerified" : true,
-      "createdTimestamp" : 1781997602434,
-      "enabled" : true,
-      "totp" : false,
-      "credentials" : [ {
-        "id" : "68171170-cd00-4429-a965-eeab1970fbe9",
-        "type" : "password",
-        "userLabel" : "My password",
-        "createdDate" : 1781998430822,
-        "secretData" : "{\"value\":\"tXOpJNqZqPrSHuQXii/7bU+hwBS2f3tx1133QBfoURQ=\",\"salt\":\"VSe5r3KJUZEgYCcFKN3GgA==\",\"additionalParameters\":{}}",
         "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
       } ],
       "disableableCredentialTypes" : [ ],
